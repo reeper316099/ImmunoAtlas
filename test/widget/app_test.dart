@@ -100,7 +100,7 @@ void main() {
     expect(find.textContaining('not yet checked'), findsOneWidget);
   });
 
-  testWidgets('glossary, lineage, disease banner, sources differ, About, later sections', (tester) async {
+  testWidgets('glossary, lineage, disease banner, sources differ, About', (tester) async {
     await pumpApp(tester);
     await tester.tap(find.text('Show lineage'));
     await tester.pumpAndSettle();
@@ -130,9 +130,6 @@ void main() {
     await tester.tap(nav('About'));
     await tester.pumpAndSettle();
     expect(find.textContaining('single review article'), findsOneWidget);
-    await tester.tap(nav('Study'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('later version'), findsOneWidget);
   });
 
   for (final scale in [1.5, 2.0]) {

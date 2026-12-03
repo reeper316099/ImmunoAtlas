@@ -52,6 +52,14 @@
         "marshall-conclusion"
       ],
       "simplified": false
+    },
+    {
+      "id": "innate-immunity.f5",
+      "statement": "The skin and mucous membranes are anatomic barriers of innate defence.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
     }
   ],
   "relations": [],

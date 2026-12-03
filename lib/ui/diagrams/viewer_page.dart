@@ -192,7 +192,7 @@ class _DiagramViewerPageState extends State<DiagramViewerPage> {
                             progress: progress,
                             textScaler: MediaQuery.textScalerOf(context),
                             fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily,
-                            highlight: _hovered ?? _focused ?? _selected,
+                            highlight: {?_hovered ?? _focused ?? _selected},
                           ),
                         ),
                       ),

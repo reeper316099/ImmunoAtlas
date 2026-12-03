@@ -19,3 +19,9 @@ This is a self-check, not an independent review. No person has checked any entry
   from the source text and checked for runs of eight words shared with it. No person has reviewed them.
 - Immune organs topic page and the antibody structure, lymphoid organ, complement and primary/secondary response
   diagrams were not made: the current source does not support them.
+
+## Milestone C additions (2026-12-03)
+- 103 flashcards (target 150): each back is one cited fact, word for word. Fronts were written with AI help.
+- 31 quiz questions (target 100): 12 multiple choice, 10 true/false, 4 matching, 5 diagram labelling. No templated
+  questions: content/quiz_rules.json has no pairs a person has signed off. Wrong options have not been checked by a person.
+- 3 walkthroughs: step text is cited facts word for word. "A cut in the skin" is our framing.

@@ -9,6 +9,7 @@ import '../../data/content_loader.dart';
 import '../../domain/models/bundle.dart';
 import '../../domain/navigation/history.dart';
 import '../../domain/navigation/routes.dart';
+import '../../domain/progress/progress.dart';
 import '../../domain/search/search_index.dart';
 import '../about/about_page.dart';
 import '../diagrams/gallery_page.dart';
@@ -19,13 +20,17 @@ import '../encyclopedia/entry_page.dart';
 import '../encyclopedia/glossary_page.dart';
 import '../encyclopedia/search_results.dart';
 import '../theme/theme.dart';
+import '../study/study_page.dart';
 import '../topics/topic_pages.dart';
+import '../walkthroughs/walkthrough_pages.dart';
 
 /// Hosts the current page.
 class Shell extends StatefulWidget {
   const Shell({
     super.key,
     required this.content,
+    required this.progress,
+    required this.onProgress,
     required this.onToggleDark,
     required this.openLink,
     required this.savePng,
@@ -33,6 +38,8 @@ class Shell extends StatefulWidget {
   });
 
   final ContentState content;
+  final Progress progress;
+  final ValueChanged<Progress> onProgress;
   final VoidCallback onToggleDark;
   final Future<bool> Function(String url) openLink;
 
@@ -93,6 +100,7 @@ class _ShellState extends State<Shell> {
     EntryRoute() || GlossaryRoute() => Destination.encyclopedia,
     DiagramRoute() => Destination.diagrams,
     TopicRoute() => Destination.topics,
+    WalkthroughRoute() => Destination.walkthroughs,
   };
 
   /// Builds the frame.
@@ -259,6 +267,16 @@ class _ShellState extends State<Shell> {
                 onOpenDiagram: (id) => _go(DiagramRoute(id)),
                 openLink: widget.openLink,
               );
+      case WalkthroughRoute(:final walkthroughId):
+        final walkthrough = bundle.walkthroughs.where((w) => w.id == walkthroughId).firstOrNull;
+        return walkthrough == null
+            ? _message('Not found', 'That walkthrough is not in this version.')
+            : WalkthroughPlayerPage(
+                key: ValueKey(walkthroughId),
+                walkthrough: walkthrough,
+                bundle: bundle,
+                openLink: widget.openLink,
+              );
       case GlossaryRoute():
         return GlossaryPage(entries: bundle.entries, onOpen: _open);
       case PlaceRoute(:final destination):
@@ -272,8 +290,18 @@ class _ShellState extends State<Shell> {
           Destination.topics => TopicListPage(topics: bundle.topics, onOpen: (id) => _go(TopicRoute(id))),
           Destination.about => AboutPage(bundle: bundle, openLink: widget.openLink),
           Destination.diagrams => DiagramGalleryPage(diagrams: bundle.diagrams, onOpen: (id) => _go(DiagramRoute(id))),
-          Destination.walkthroughs => _message('Walkthroughs', 'Step-through walkthroughs arrive in a later version.'),
-          Destination.study => _message('Study', 'Flashcards and quizzes arrive in a later version.'),
+          Destination.walkthroughs => WalkthroughListPage(
+            walkthroughs: bundle.walkthroughs,
+            onOpen: (id) => _go(WalkthroughRoute(id)),
+          ),
+          Destination.study => StudyPage(
+            bundle: bundle,
+            progress: widget.progress,
+            onProgress: widget.onProgress,
+            onOpenEntry: _open,
+            openLink: widget.openLink,
+            save: widget.savePng,
+          ),
         };
     }
   }

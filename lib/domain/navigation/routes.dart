@@ -80,6 +80,21 @@ final class TopicRoute extends AppRoute {
   int get hashCode => topicId.hashCode;
 }
 
+/// One walkthrough.
+final class WalkthroughRoute extends AppRoute {
+  const WalkthroughRoute(this.walkthroughId);
+
+  final String walkthroughId;
+
+  /// Equal when the walkthrough is equal.
+  @override
+  bool operator ==(Object other) => other is WalkthroughRoute && other.walkthroughId == walkthroughId;
+
+  /// Matches [==].
+  @override
+  int get hashCode => walkthroughId.hashCode;
+}
+
 /// The alphabetical glossary.
 final class GlossaryRoute extends AppRoute {
   const GlossaryRoute();

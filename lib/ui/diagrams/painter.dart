@@ -61,7 +61,7 @@ class DiagramPainter extends CustomPainter {
     required this.progress,
     required this.textScaler,
     this.fontFamily,
-    this.highlight,
+    this.highlight = const {},
   });
 
   final Diagram diagram;
@@ -71,8 +71,8 @@ class DiagramPainter extends CustomPainter {
   final TextScaler textScaler;
   final String? fontFamily;
 
-  /// Element to ring, for hover, focus and selection.
-  final String? highlight;
+  /// Elements to ring, for hover, focus, selection and walkthrough steps.
+  final Set<String> highlight;
 
   /// Draws elements in file order, scaled from diagram units to the canvas.
   @override
@@ -85,7 +85,7 @@ class DiagramPainter extends CustomPainter {
       _draw(canvas, e, alpha);
     }
     for (final e in diagram.elements) {
-      if (e.id != highlight) continue;
+      if (!highlight.contains(e.id)) continue;
       canvas.drawRRect(
         RRect.fromRectAndRadius(rectOf(e).inflate(6), const Radius.circular(12)),
         Paint()
@@ -149,7 +149,8 @@ class DiagramPainter extends CustomPainter {
       old.diagram != diagram ||
       old.tokens != tokens ||
       old.progress != progress ||
-      old.highlight != highlight ||
+      old.highlight.length != highlight.length ||
+      !old.highlight.containsAll(highlight) ||
       old.textScaler != textScaler ||
       !old.hidden.containsAll(hidden) ||
       !hidden.containsAll(old.hidden);

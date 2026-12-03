@@ -1,0 +1,98 @@
+{
+ "id": "bacteria",
+ "title": "Bacteria get in through a cut in the skin",
+ "steps": [
+  {
+   "text": "The skin and mucous membranes are anatomic barriers of innate defence.",
+   "simplified": "The cut itself is not drawn. A break in the skin is our framing for the story.",
+   "factIds": [
+    "innate-immunity.f5"
+   ],
+   "diagramId": "innate-vs-adaptive",
+   "highlight": [],
+   "seconds": 9
+  },
+  {
+   "text": "Innate immunity relies on pattern recognition receptors, which let a limited range of immune cells detect pathogen-associated molecular patterns (PAMPs). Examples of PAMPs include bacterial lipopolysaccharide and double-stranded RNA made during viral infection.",
+   "simplified": "Only some cells that detect these patterns are highlighted.",
+   "factIds": [
+    "pattern-recognition-receptor.f1",
+    "pattern-recognition-receptor.f2"
+   ],
+   "diagramId": "innate-vs-adaptive",
+   "highlight": [
+    "macrophage",
+    "dendritic"
+   ],
+   "seconds": 12
+  },
+  {
+   "text": "TNF, IL-1 and IL-6 are key inflammatory cytokines released early in response to bacterial infection. Mast cells act as sentinels and release cytokines early in response to infection or injury.",
+   "simplified": "Many more signals are involved than the three named.",
+   "factIds": [
+    "cytokine.f2",
+    "mast-cell.f3"
+   ],
+   "diagramId": "inflammation-steps",
+   "highlight": [
+    "signals"
+   ],
+   "seconds": 11
+  },
+  {
+   "text": "Inflammation is driven by signalling proteins (including TNF, IL-1 and IL-6) and by incoming cells such as monocytes and neutrophils. Heat, pain, redness and swelling are the traditional signs of inflammation.",
+   "simplified": "Stages overlap; they are not a strict sequence.",
+   "factIds": [
+    "inflammation.f2",
+    "inflammation.f1"
+   ],
+   "diagramId": "inflammation-steps",
+   "highlight": [
+    "neut",
+    "signs"
+   ],
+   "seconds": 11
+  },
+  {
+   "text": "Neutrophils are phagocytes: they engulf microbes and kill them by several routes. In phagocytosis, an immune cell takes in microbes or cell debris by engulfing them.",
+   "simplified": "A macrophage is drawn; neutrophils engulf microbes too.",
+   "factIds": [
+    "neutrophil.f1",
+    "phagocytosis.f1"
+   ],
+   "diagramId": "phagocytosis",
+   "highlight": [
+    "pocket"
+   ],
+   "seconds": 11
+  },
+  {
+   "text": "Dendritic cells act as messengers between innate and adaptive immunity. Phagocytic activity can activate adaptive immunity by mobilizing antigen-presenting cells.",
+   "simplified": "Travel to the lymph node is not animated.",
+   "factIds": [
+    "dendritic-cell.f2",
+    "phagocytosis.f2"
+   ],
+   "diagramId": "t-cell-journey",
+   "highlight": [
+    "apc",
+    "node"
+   ],
+   "seconds": 11
+  },
+  {
+   "text": "Activated B cells proliferate and differentiate into plasma cells or memory B cells. Secreted antibodies bind antigens on pathogens, marking them for complement activation, opsonization and removal.",
+   "simplified": "Timing, which takes much longer than the earlier steps, is not to scale.",
+   "factIds": [
+    "b-cell.f4",
+    "antibody.f3"
+   ],
+   "diagramId": "b-cell-activation",
+   "highlight": [
+    "plasma",
+    "antibody"
+   ],
+   "seconds": 12
+  }
+ ]
+}

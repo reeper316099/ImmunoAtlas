@@ -4,7 +4,7 @@ library;
 import 'package:material_ui/material_ui.dart';
 
 import 'data/content_loader.dart';
-import 'data/png_saver.dart';
+import 'data/file_saver.dart';
 import 'data/link_opener.dart';
 import 'data/progress_store.dart';
 import 'domain/progress/progress.dart';
@@ -20,7 +20,7 @@ class ImmunoAtlasApp extends StatefulWidget {
     this.store,
     this.progress = const Progress(),
     this.openLink = openExternalLink,
-    this.savePng = savePngWithDialog,
+    this.savePng = saveWithDialog,
     this.startupNotice,
   });
 
@@ -47,15 +47,20 @@ class _ImmunoAtlasAppState extends State<ImmunoAtlasApp> {
     super.dispose();
   }
 
-  /// Flips the theme and saves the choice. A failed save only means it is not remembered.
-  Future<void> _toggleDark(bool currentlyDark) async {
-    final p = _progress.value;
-    _progress.value = Progress(cards: p.cards, history: p.history, darkMode: !currentlyDark);
+  /// Replaces progress and saves it. A failed save only means it is not remembered.
+  Future<void> _update(Progress next) async {
+    _progress.value = next;
     try {
       await widget.store?.save(_progress.value);
     } on Exception catch (e) {
-      debugPrint('could not save settings: $e');
+      debugPrint('could not save progress: $e');
     }
+  }
+
+  /// Flips the theme.
+  Future<void> _toggleDark(bool currentlyDark) {
+    final p = _progress.value;
+    return _update(Progress(cards: p.cards, history: p.history, darkMode: !currentlyDark));
   }
 
   /// Rebuilds when settings change.
@@ -75,6 +80,8 @@ class _ImmunoAtlasAppState extends State<ImmunoAtlasApp> {
       home: Builder(
         builder: (context) => Shell(
           content: widget.content,
+          progress: progress,
+          onProgress: _update,
           openLink: widget.openLink,
           savePng: widget.savePng,
           startupNotice: widget.startupNotice,

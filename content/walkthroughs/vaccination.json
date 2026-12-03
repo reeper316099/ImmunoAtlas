@@ -1,0 +1,69 @@
+{
+ "id": "vaccination",
+ "title": "Vaccination and memory",
+ "steps": [
+  {
+   "text": "Active immunization is the production of antibodies after exposure to an antigen, through natural infection or vaccination. What a vaccine contains varies: a weakened pathogen, an inactivated organism, or particular proteins or carbohydrates.",
+   "simplified": "Different vaccine kinds work in more varied ways than one picture shows.",
+   "factIds": [
+    "immunization.f2",
+    "immunization.f3"
+   ],
+   "diagramId": "b-cell-activation",
+   "highlight": [
+    "bcell"
+   ],
+   "seconds": 12
+  },
+  {
+   "text": "Adjuvants are often needed to improve the response to an injected antigen.",
+   "simplified": "Adjuvants are not drawn.",
+   "factIds": [
+    "immunization.f4"
+   ],
+   "diagramId": "b-cell-activation",
+   "highlight": [],
+   "seconds": 8
+  },
+  {
+   "text": "Cytokines from nearby helper T cells help a B cell multiply and influence which type of antibody it will make.",
+   "simplified": "Contact between the two cells is not shown.",
+   "factIds": [
+    "b-cell.f6"
+   ],
+   "diagramId": "b-cell-activation",
+   "highlight": [
+    "helper"
+   ],
+   "seconds": 9
+  },
+  {
+   "text": "Activated B cells proliferate and differentiate into plasma cells or memory B cells. Plasma cells produce large amounts of antibody that enters the circulation and tissues.",
+   "simplified": "Cell numbers are far larger than drawn.",
+   "factIds": [
+    "b-cell.f4",
+    "plasma-cell.f2"
+   ],
+   "diagramId": "b-cell-activation",
+   "highlight": [
+    "plasma",
+    "antibody"
+   ],
+   "seconds": 11
+  },
+  {
+   "text": "After an infection, long-lived memory B cells remain and keep their antigen receptors. On re-exposure, memory B cells can respond quickly by producing antibodies. Memory lets adaptive immunity respond faster and more efficiently on later exposure.",
+   "simplified": "How long memory lasts differs and is not covered here.",
+   "factIds": [
+    "memory-b-cell.f1",
+    "memory-b-cell.f2",
+    "adaptive-immunity.f2"
+   ],
+   "diagramId": "b-cell-activation",
+   "highlight": [
+    "memory"
+   ],
+   "seconds": 12
+  }
+ ]
+}

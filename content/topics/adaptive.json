@@ -68,7 +68,12 @@
         "cytotoxic-t-cell",
         "helper-t-cell",
         "regulatory-t-cell",
-        "b-cell"
+        "b-cell",
+        "mhc-class-i",
+        "mhc-class-ii",
+        "t-cell-receptor",
+        "thymus",
+        "lymph-node"
       ]
     }
   ]

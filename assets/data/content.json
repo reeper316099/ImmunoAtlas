@@ -2432,6 +2432,14 @@
       "marshall-conclusion"
      ],
      "simplified": false
+    },
+    {
+     "id": "innate-immunity.f5",
+     "statement": "The skin and mucous membranes are anatomic barriers of innate defence.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
     }
    ],
    "relations": [],
@@ -6158,7 +6166,12 @@
       "cytotoxic-t-cell",
       "helper-t-cell",
       "regulatory-t-cell",
-      "b-cell"
+      "b-cell",
+      "mhc-class-i",
+      "mhc-class-ii",
+      "t-cell-receptor",
+      "thymus",
+      "lymph-node"
      ]
     }
    ]
@@ -6240,7 +6253,8 @@
      "ids": [
       "innate-immunity.f1",
       "innate-immunity.f2",
-      "innate-immunity.f3"
+      "innate-immunity.f3",
+      "innate-immunity.f4"
      ]
     },
     {
@@ -6305,7 +6319,13 @@
       "macrophage",
       "dendritic-cell",
       "natural-killer-cell",
-      "complement-system"
+      "complement-system",
+      "mast-cell",
+      "basophil",
+      "eosinophil",
+      "innate-lymphoid-cell",
+      "cytokine",
+      "inflammation"
      ]
     }
    ]
@@ -6372,9 +6392,1678 @@
    ]
   }
  ],
- "flashcards": [],
- "questions": [],
- "walkthroughs": [],
+ "flashcards": [
+  {
+   "id": "c.adaptive-immunity.f1",
+   "entryId": "adaptive-immunity",
+   "factId": "adaptive-immunity.f1",
+   "front": "What is adaptive immunity specific to, and how quickly does it peak?",
+   "back": "Adaptive immunity is antigen-specific and has a lag between exposure and maximal response.",
+   "source": "authored"
+  },
+  {
+   "id": "c.adaptive-immunity.f2",
+   "entryId": "adaptive-immunity",
+   "factId": "adaptive-immunity.f2",
+   "front": "What does memory change about adaptive immunity on later exposure?",
+   "back": "Memory lets adaptive immunity respond faster and more efficiently on later exposure.",
+   "source": "authored"
+  },
+  {
+   "id": "c.adaptive-immunity.f3",
+   "entryId": "adaptive-immunity",
+   "factId": "adaptive-immunity.f3",
+   "front": "How do innate and adaptive immunity relate to each other?",
+   "back": "Innate and adaptive immunity are complementary, and defects in either leave the host vulnerable.",
+   "source": "authored"
+  },
+  {
+   "id": "c.adaptive-immunity.f4",
+   "entryId": "adaptive-immunity",
+   "factId": "adaptive-immunity.f4",
+   "front": "Which cells belong to adaptive immunity?",
+   "back": "The cells of adaptive immunity include antigen-specific T cells, and B cells that differentiate into antibody-producing plasma cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.innate-immunity.f1",
+   "entryId": "innate-immunity",
+   "factId": "innate-immunity.f1",
+   "front": "How soon does innate immunity act, and does it depend on a particular antigen?",
+   "back": "Innate immunity is an antigen-independent defence used immediately or within hours of meeting an antigen.",
+   "source": "authored"
+  },
+  {
+   "id": "c.innate-immunity.f2",
+   "entryId": "innate-immunity",
+   "factId": "innate-immunity.f2",
+   "front": "Does the innate response have immunologic memory?",
+   "back": "The innate response has no immunologic memory.",
+   "source": "authored"
+  },
+  {
+   "id": "c.innate-immunity.f3",
+   "entryId": "innate-immunity",
+   "factId": "innate-immunity.f3",
+   "front": "What kinds of barriers make up innate defences?",
+   "back": "Innate defences include anatomic, physiologic, phagocytic and inflammatory barriers.",
+   "source": "authored"
+  },
+  {
+   "id": "c.innate-immunity.f4",
+   "entryId": "innate-immunity",
+   "factId": "innate-immunity.f4",
+   "front": "Which cells and systems take part in the innate response?",
+   "back": "The innate response involves phagocytes (neutrophils and macrophages), mast cells, basophils, eosinophils, dendritic cells, natural killer cells, innate lymphoid cells and complement.",
+   "source": "authored"
+  },
+  {
+   "id": "c.b-cell.f1",
+   "entryId": "b-cell",
+   "factId": "b-cell.f1",
+   "front": "Where do B cells originate?",
+   "back": "B cells originate in the bone marrow from hematopoietic stem cells and, once mature, exit the marrow with their own antigen receptor on the surface.",
+   "source": "authored"
+  },
+  {
+   "id": "c.b-cell.f2",
+   "entryId": "b-cell",
+   "factId": "b-cell.f2",
+   "front": "What is the main function of B cells?",
+   "back": "The main function of B cells is producing antibodies, which requires further differentiation.",
+   "source": "authored"
+  },
+  {
+   "id": "c.b-cell.f3",
+   "entryId": "b-cell",
+   "factId": "b-cell.f3",
+   "front": "Do B cells need antigen-presenting cells to recognize antigen?",
+   "back": "Unlike T cells, B cells can recognize antigen directly, without antigen-presenting cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.b-cell.f4",
+   "entryId": "b-cell",
+   "factId": "b-cell.f4",
+   "front": "What do activated B cells become?",
+   "back": "Activated B cells proliferate and differentiate into plasma cells or memory B cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.b-cell.f5",
+   "entryId": "b-cell",
+   "factId": "b-cell.f5",
+   "front": "Which other role can B cells sometimes take on?",
+   "back": "Under some circumstances B cells can act as antigen-presenting cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.b-cell.f6",
+   "entryId": "b-cell",
+   "factId": "b-cell.f6",
+   "front": "How do helper T cell cytokines affect a B cell?",
+   "back": "Cytokines from nearby helper T cells help a B cell multiply and influence which type of antibody it will make.",
+   "source": "authored"
+  },
+  {
+   "id": "c.t-cell.f1",
+   "entryId": "t-cell",
+   "factId": "t-cell.f1",
+   "front": "Which cells does the T cell lineage start from?",
+   "back": "The T cell lineage starts with blood-forming (hematopoietic) stem cells of the marrow.",
+   "source": "authored"
+  },
+  {
+   "id": "c.t-cell.f2",
+   "entryId": "t-cell",
+   "factId": "t-cell.f2",
+   "front": "Where do T cells mature?",
+   "back": "T cells migrate to the thymus, where they mature.",
+   "source": "authored"
+  },
+  {
+   "id": "c.t-cell.f3",
+   "entryId": "t-cell",
+   "factId": "t-cell.f3",
+   "front": "How many kinds of receptor does one T cell carry?",
+   "back": "A given T cell carries receptors of only one kind.",
+   "source": "authored"
+  },
+  {
+   "id": "c.t-cell.f4",
+   "entryId": "t-cell",
+   "factId": "t-cell.f4",
+   "front": "What activates a T cell?",
+   "back": "A T cell is activated when an antigen-presenting cell displays the right peptide on its MHC molecules.",
+   "source": "authored"
+  },
+  {
+   "id": "c.t-cell.f5",
+   "entryId": "t-cell",
+   "factId": "t-cell.f5",
+   "front": "What happens to self-reactive T cells during development?",
+   "back": "During development, T cells that would react to the body's own antigens are largely eliminated.",
+   "source": "authored"
+  },
+  {
+   "id": "c.t-cell.f6",
+   "entryId": "t-cell",
+   "factId": "t-cell.f6",
+   "front": "Where do T cells gather with antigen-presenting cells?",
+   "back": "T cells circulate through lymph and blood and gather with antigen-presenting cells in lymph nodes.",
+   "source": "authored"
+  },
+  {
+   "id": "c.cytotoxic-t-cell.f1",
+   "entryId": "cytotoxic-t-cell",
+   "factId": "cytotoxic-t-cell.f1",
+   "front": "What do CD8+ cytotoxic T cells mainly destroy?",
+   "back": "CD8+ cytotoxic T cells mainly destroy cells infected by agents such as viruses, and tumour cells that express suitable antigens.",
+   "source": "authored"
+  },
+  {
+   "id": "c.cytotoxic-t-cell.f2",
+   "entryId": "cytotoxic-t-cell",
+   "factId": "cytotoxic-t-cell.f2",
+   "front": "Which MHC class activates cytotoxic T cells?",
+   "back": "Cytotoxic T cells are activated when their receptor engages peptide bound to MHC class I.",
+   "source": "authored"
+  },
+  {
+   "id": "c.cytotoxic-t-cell.f3",
+   "entryId": "cytotoxic-t-cell",
+   "factId": "cytotoxic-t-cell.f3",
+   "front": "How do effector cytotoxic T cells kill their targets?",
+   "back": "Effector cytotoxic T cells release substances that induce apoptosis in target cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.cytotoxic-t-cell.f4",
+   "entryId": "cytotoxic-t-cell",
+   "factId": "cytotoxic-t-cell.f4",
+   "front": "What happens to effector cytotoxic T cells after infection resolves?",
+   "back": "After an infection resolves most effector cells die, but a few remain as memory cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.helper-t-cell.f1",
+   "entryId": "helper-t-cell",
+   "factId": "helper-t-cell.f1",
+   "front": "What is the role of CD4+ helper T cells?",
+   "back": "CD4+ helper T cells help establish and maximize immune responses.",
+   "source": "authored"
+  },
+  {
+   "id": "c.helper-t-cell.f2",
+   "entryId": "helper-t-cell",
+   "factId": "helper-t-cell.f2",
+   "front": "Do helper T cells kill infected cells themselves?",
+   "back": "Helper T cells do not kill infected cells themselves; they direct other cells to do so.",
+   "source": "authored"
+  },
+  {
+   "id": "c.helper-t-cell.f3",
+   "entryId": "helper-t-cell",
+   "factId": "helper-t-cell.f3",
+   "front": "Which MHC class activates helper T cells?",
+   "back": "Helper T cells are activated by recognizing antigen bound to MHC class II molecules.",
+   "source": "authored"
+  },
+  {
+   "id": "c.helper-t-cell.f4",
+   "entryId": "helper-t-cell",
+   "factId": "helper-t-cell.f4",
+   "front": "What are the most frequent helper T cell response types?",
+   "back": "The most frequent helper T cell response types are Th1, Th2 and Th17.",
+   "source": "authored"
+  },
+  {
+   "id": "c.helper-t-cell.f5",
+   "entryId": "helper-t-cell",
+   "factId": "helper-t-cell.f5",
+   "front": "What does the Th1 response produce, and what does it boost?",
+   "back": "The Th1 response produces interferon-gamma, which boosts the bacteria-killing activity of macrophages.",
+   "source": "authored"
+  },
+  {
+   "id": "c.helper-t-cell.f6",
+   "entryId": "helper-t-cell",
+   "factId": "helper-t-cell.f6",
+   "front": "Which cytokines does the Th2 response release?",
+   "back": "The Th2 response releases IL-4, IL-5 and IL-13, which support IgE-producing B cells and the recruitment of mast cells and eosinophils.",
+   "source": "authored"
+  },
+  {
+   "id": "c.helper-t-cell.f7",
+   "entryId": "helper-t-cell",
+   "factId": "helper-t-cell.f7",
+   "front": "What marks the Th17 response?",
+   "back": "The Th17 response is marked by IL-17 family cytokines and is associated with ongoing inflammation.",
+   "source": "authored"
+  },
+  {
+   "id": "c.regulatory-t-cell.f1",
+   "entryId": "regulatory-t-cell",
+   "factId": "regulatory-t-cell.f1",
+   "front": "What do regulatory T cells do?",
+   "back": "Regulatory T cells are a subset of CD4+ T cells that limit and suppress immune responses.",
+   "source": "authored"
+  },
+  {
+   "id": "c.regulatory-t-cell.f2",
+   "entryId": "regulatory-t-cell",
+   "factId": "regulatory-t-cell.f2",
+   "front": "How might regulatory T cells relate to autoimmune disease?",
+   "back": "Regulatory T cells may help control abnormal responses to self-antigens and so the development of autoimmune disease.",
+   "source": "authored"
+  },
+  {
+   "id": "c.regulatory-t-cell.f3",
+   "entryId": "regulatory-t-cell",
+   "factId": "regulatory-t-cell.f3",
+   "front": "Why do regulatory T cells matter for food antigens?",
+   "back": "Regulatory T cells are critical for developing tolerance to some foreign antigens, such as those in food.",
+   "source": "authored"
+  },
+  {
+   "id": "c.dendritic-cell.f1",
+   "entryId": "dendritic-cell",
+   "factId": "dendritic-cell.f1",
+   "front": "What two things do dendritic cells do with what they encounter?",
+   "back": "Dendritic cells phagocytose and act as antigen-presenting cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.dendritic-cell.f2",
+   "entryId": "dendritic-cell",
+   "factId": "dendritic-cell.f2",
+   "front": "Which two arms of immunity do dendritic cells link?",
+   "back": "Dendritic cells act as messengers between innate and adaptive immunity.",
+   "source": "authored"
+  },
+  {
+   "id": "c.dendritic-cell.f3",
+   "entryId": "dendritic-cell",
+   "factId": "dendritic-cell.f3",
+   "front": "Which cell do T cells usually depend on for antigen presentation?",
+   "back": "T cells usually depend on dendritic cells to present antigen to them, although other cell types can also do this.",
+   "source": "authored"
+  },
+  {
+   "id": "c.macrophage.f1",
+   "entryId": "macrophage",
+   "factId": "macrophage.f1",
+   "front": "What do macrophages do to microbes?",
+   "back": "Macrophages are phagocytes: they engulf microbes and kill them by several routes.",
+   "source": "authored"
+  },
+  {
+   "id": "c.macrophage.f2",
+   "entryId": "macrophage",
+   "factId": "macrophage.f2",
+   "front": "Are macrophages short-lived or long-lived?",
+   "back": "Macrophages are long-lived cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.macrophage.f3",
+   "entryId": "macrophage",
+   "factId": "macrophage.f3",
+   "front": "Which role do macrophages play for T cells?",
+   "back": "Macrophages take part in presenting antigen to T cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.neutrophil.f1",
+   "entryId": "neutrophil",
+   "factId": "neutrophil.f1",
+   "front": "What do neutrophils do to microbes?",
+   "back": "Neutrophils are phagocytes: they engulf microbes and kill them by several routes.",
+   "source": "authored"
+  },
+  {
+   "id": "c.neutrophil.f2",
+   "entryId": "neutrophil",
+   "factId": "neutrophil.f2",
+   "front": "What do neutrophils contain that helps eliminate microbes?",
+   "back": "Neutrophils contain granules and enzyme pathways that help eliminate pathogenic microbes.",
+   "source": "authored"
+  },
+  {
+   "id": "c.neutrophil.f3",
+   "entryId": "neutrophil",
+   "factId": "neutrophil.f3",
+   "front": "Are neutrophils short-lived or long-lived?",
+   "back": "Neutrophils are short-lived cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.mast-cell.f1",
+   "entryId": "mast-cell",
+   "factId": "mast-cell.f1",
+   "front": "Which responses do mast cells help initiate?",
+   "back": "Mast cells help initiate acute inflammatory responses, such as those in allergy and asthma.",
+   "source": "authored"
+  },
+  {
+   "id": "c.mast-cell.f2",
+   "entryId": "mast-cell",
+   "factId": "mast-cell.f2",
+   "front": "Where do mast cells generally live?",
+   "back": "Mast cells generally live in connective tissue around blood vessels and are especially common at mucosal surfaces.",
+   "source": "authored"
+  },
+  {
+   "id": "c.mast-cell.f3",
+   "entryId": "mast-cell",
+   "factId": "mast-cell.f3",
+   "front": "How do mast cells act as sentinels?",
+   "back": "Mast cells act as sentinels and release cytokines early in response to infection or injury.",
+   "source": "authored"
+  },
+  {
+   "id": "c.mast-cell.f4",
+   "entryId": "mast-cell",
+   "factId": "mast-cell.f4",
+   "front": "What happens to IgE-bound mast cells when an allergen arrives?",
+   "back": "In type I hypersensitivity, IgE bound to mast cells is cross-linked by an allergen and the cells release mediators such as histamine.",
+   "source": "authored"
+  },
+  {
+   "id": "c.basophil.f1",
+   "entryId": "basophil",
+   "factId": "basophil.f1",
+   "front": "Which cell do basophils resemble?",
+   "back": "Basophils share many features with mast cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.basophil.f2",
+   "entryId": "basophil",
+   "factId": "basophil.f2",
+   "front": "Where do basophils reside?",
+   "back": "Basophils reside in the circulation.",
+   "source": "authored"
+  },
+  {
+   "id": "c.eosinophil.f2",
+   "entryId": "eosinophil",
+   "factId": "eosinophil.f2",
+   "front": "Which large targets are eosinophils important against?",
+   "back": "Parasites are frequently too big for phagocytosis, and eosinophils are important in destroying them.",
+   "source": "authored"
+  },
+  {
+   "id": "c.natural-killer-cell.f1",
+   "entryId": "natural-killer-cell",
+   "factId": "natural-killer-cell.f1",
+   "front": "What are natural killer cells mainly responsible for destroying?",
+   "back": "Natural killer cells have a major role in destroying virus-infected cells and rejecting tumours.",
+   "source": "authored"
+  },
+  {
+   "id": "c.natural-killer-cell.f2",
+   "entryId": "natural-killer-cell",
+   "factId": "natural-killer-cell.f2",
+   "front": "How do natural killer cells cause target cells to die?",
+   "back": "Natural killer cells release perforins and granzymes from granules, which leads target cells to die by apoptosis.",
+   "source": "authored"
+  },
+  {
+   "id": "c.natural-killer-cell.f3",
+   "entryId": "natural-killer-cell",
+   "factId": "natural-killer-cell.f3",
+   "front": "Which cytokine are natural killer cells an important source of?",
+   "back": "Natural killer cells are an important source of interferon-gamma, which helps mobilize antigen-presenting cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.innate-lymphoid-cell.f2",
+   "entryId": "innate-lymphoid-cell",
+   "factId": "innate-lymphoid-cell.f2",
+   "front": "What do innate lymphoid cells produce, depending on their type?",
+   "back": "Depending on their type (ILC-1, ILC-2 or ILC-3), innate lymphoid cells selectively produce cytokines such as IL-4, interferon-gamma and IL-17.",
+   "source": "authored"
+  },
+  {
+   "id": "c.plasma-cell.f1",
+   "entryId": "plasma-cell",
+   "factId": "plasma-cell.f1",
+   "front": "What are plasma cells and where do they come from?",
+   "back": "Plasma cells are antibody-secreting cells that differentiate from activated B cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.plasma-cell.f2",
+   "entryId": "plasma-cell",
+   "factId": "plasma-cell.f2",
+   "front": "Where does plasma cell antibody go?",
+   "back": "Plasma cells produce large amounts of antibody that enters the circulation and tissues.",
+   "source": "authored"
+  },
+  {
+   "id": "c.plasma-cell.f3",
+   "entryId": "plasma-cell",
+   "factId": "plasma-cell.f3",
+   "front": "How long do plasma cells tend to live?",
+   "back": "Plasma cells are relatively short-lived and often die by apoptosis once the trigger of the response is gone.",
+   "source": "authored"
+  },
+  {
+   "id": "c.memory-b-cell.f1",
+   "entryId": "memory-b-cell",
+   "factId": "memory-b-cell.f1",
+   "front": "What remains after an infection among B cells?",
+   "back": "After an infection, long-lived memory B cells remain and keep their antigen receptors.",
+   "source": "authored"
+  },
+  {
+   "id": "c.memory-b-cell.f2",
+   "entryId": "memory-b-cell",
+   "factId": "memory-b-cell.f2",
+   "front": "What can memory B cells do on re-exposure?",
+   "back": "On re-exposure, memory B cells can respond quickly by producing antibodies.",
+   "source": "authored"
+  },
+  {
+   "id": "c.antibody.f1",
+   "entryId": "antibody",
+   "factId": "antibody.f1",
+   "front": "Which cells produce antibodies?",
+   "back": "Antibodies are produced by B cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.antibody.f2",
+   "entryId": "antibody",
+   "factId": "antibody.f2",
+   "front": "What are the five major antibody classes?",
+   "back": "The five major antibody classes are IgA, IgD, IgE, IgG and IgM.",
+   "source": "authored"
+  },
+  {
+   "id": "c.antibody.f3",
+   "entryId": "antibody",
+   "factId": "antibody.f3",
+   "front": "What happens when secreted antibodies bind a pathogen?",
+   "back": "Secreted antibodies bind antigens on pathogens, marking them for complement activation, opsonization and removal.",
+   "source": "authored"
+  },
+  {
+   "id": "c.antibody.f4",
+   "entryId": "antibody",
+   "factId": "antibody.f4",
+   "front": "Which antibody class has distinct subclasses?",
+   "back": "IgG has structurally distinct subclasses with differing abilities.",
+   "source": "authored"
+  },
+  {
+   "id": "c.complement-system.f1",
+   "entryId": "complement-system",
+   "factId": "complement-system.f1",
+   "front": "What is complement and what does it do to pathogens?",
+   "back": "Complement is a chain of biochemical reactions that recognizes pathogens and coats them (opsonization).",
+   "source": "authored"
+  },
+  {
+   "id": "c.complement-system.f2",
+   "entryId": "complement-system",
+   "factId": "complement-system.f2",
+   "front": "Why does complement coating matter?",
+   "back": "Coating by complement makes a pathogen easier to phagocytose; complement can also destroy certain pathogens and infected cells itself.",
+   "source": "authored"
+  },
+  {
+   "id": "c.cytokine.f1",
+   "entryId": "cytokine",
+   "factId": "cytokine.f1",
+   "front": "What are cytokines and chemokines?",
+   "back": "Cytokines and chemokines are small proteins involved in communication between cells and in recruiting them.",
+   "source": "authored"
+  },
+  {
+   "id": "c.cytokine.f2",
+   "entryId": "cytokine",
+   "factId": "cytokine.f2",
+   "front": "Which cytokines are key early in bacterial infection?",
+   "back": "TNF, IL-1 and IL-6 are key inflammatory cytokines released early in response to bacterial infection.",
+   "source": "authored"
+  },
+  {
+   "id": "c.cytokine.f3",
+   "entryId": "cytokine",
+   "factId": "cytokine.f3",
+   "front": "Which body-wide response do inflammatory cytokines contribute to?",
+   "back": "These inflammatory cytokines also contribute to fever.",
+   "source": "authored"
+  },
+  {
+   "id": "c.mhc-class-i.f1",
+   "entryId": "mhc-class-i",
+   "factId": "mhc-class-i.f1",
+   "front": "Which cells carry MHC class I?",
+   "back": "MHC class I molecules are found on all nucleated cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.mhc-class-i.f2",
+   "entryId": "mhc-class-i",
+   "factId": "mhc-class-i.f2",
+   "front": "What kind of peptide does MHC class I present?",
+   "back": "MHC class I presents endogenous (intracellular) peptides.",
+   "source": "authored"
+  },
+  {
+   "id": "c.mhc-class-i.f3",
+   "entryId": "mhc-class-i",
+   "factId": "mhc-class-i.f3",
+   "front": "Which T cells does peptide on MHC class I activate?",
+   "back": "CD8+ cytotoxic T cells are activated by peptide bound to MHC class I.",
+   "source": "authored"
+  },
+  {
+   "id": "c.mhc-class-i.f4",
+   "entryId": "mhc-class-i",
+   "factId": "mhc-class-i.f4",
+   "front": "Which human genes are class I?",
+   "back": "In humans, class I includes HLA-A, HLA-B and HLA-C.",
+   "source": "authored"
+  },
+  {
+   "id": "c.mhc-class-ii.f1",
+   "entryId": "mhc-class-ii",
+   "factId": "mhc-class-ii.f1",
+   "front": "Which cells carry MHC class II?",
+   "back": "MHC class II molecules are found only on certain immune cells, including macrophages, dendritic cells and B cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.mhc-class-ii.f2",
+   "entryId": "mhc-class-ii",
+   "factId": "mhc-class-ii.f2",
+   "front": "What kind of peptide does MHC class II present?",
+   "back": "MHC class II presents exogenous (extracellular) peptides.",
+   "source": "authored"
+  },
+  {
+   "id": "c.mhc-class-ii.f3",
+   "entryId": "mhc-class-ii",
+   "factId": "mhc-class-ii.f3",
+   "front": "Which T cells recognize antigen on MHC class II?",
+   "back": "CD4+ helper T cells recognize antigen bound to MHC class II.",
+   "source": "authored"
+  },
+  {
+   "id": "c.mhc-class-ii.f4",
+   "entryId": "mhc-class-ii",
+   "factId": "mhc-class-ii.f4",
+   "front": "Which human genes are class II?",
+   "back": "In humans, class II includes HLA-DP, HLA-DQ and HLA-DR.",
+   "source": "authored"
+  },
+  {
+   "id": "c.pattern-recognition-receptor.f1",
+   "entryId": "pattern-recognition-receptor",
+   "factId": "pattern-recognition-receptor.f1",
+   "front": "What do pattern recognition receptors detect?",
+   "back": "Innate immunity relies on pattern recognition receptors, which let a limited range of immune cells detect pathogen-associated molecular patterns (PAMPs).",
+   "source": "authored"
+  },
+  {
+   "id": "c.pattern-recognition-receptor.f2",
+   "entryId": "pattern-recognition-receptor",
+   "factId": "pattern-recognition-receptor.f2",
+   "front": "Give examples of PAMPs.",
+   "back": "Examples of PAMPs include bacterial lipopolysaccharide and double-stranded RNA made during viral infection.",
+   "source": "authored"
+  },
+  {
+   "id": "c.t-cell-receptor.f1",
+   "entryId": "t-cell-receptor",
+   "factId": "t-cell-receptor.f1",
+   "front": "What do T cells express to bind antigen?",
+   "back": "T cells express antigen-binding T cell receptors on their membrane.",
+   "source": "authored"
+  },
+  {
+   "id": "c.t-cell-receptor.f2",
+   "entryId": "t-cell-receptor",
+   "factId": "t-cell-receptor.f2",
+   "front": "What does the variety of T cell receptors allow?",
+   "back": "The wide range of T cell receptors allows binding to specific foreign peptides.",
+   "source": "authored"
+  },
+  {
+   "id": "c.antigen-presentation.f1",
+   "entryId": "antigen-presentation",
+   "factId": "antigen-presentation.f1",
+   "front": "When do MHC molecules display peptides?",
+   "back": "MHC molecules display peptides when a cell is infected from within or has phagocytosed foreign material.",
+   "source": "authored"
+  },
+  {
+   "id": "c.antigen-presentation.f2",
+   "entryId": "antigen-presentation",
+   "factId": "antigen-presentation.f2",
+   "front": "What do T cells mainly become after antigen presentation?",
+   "back": "Antigen presentation stimulates T cells to differentiate mainly into cytotoxic T cells or helper T cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.phagocytosis.f1",
+   "entryId": "phagocytosis",
+   "factId": "phagocytosis.f1",
+   "front": "What is phagocytosis?",
+   "back": "In phagocytosis, an immune cell takes in microbes or cell debris by engulfing them.",
+   "source": "authored"
+  },
+  {
+   "id": "c.phagocytosis.f2",
+   "entryId": "phagocytosis",
+   "factId": "phagocytosis.f2",
+   "front": "How can phagocytosis activate adaptive immunity?",
+   "back": "Phagocytic activity can activate adaptive immunity by mobilizing antigen-presenting cells.",
+   "source": "authored"
+  },
+  {
+   "id": "c.inflammation.f1",
+   "entryId": "inflammation",
+   "factId": "inflammation.f1",
+   "front": "What are the traditional signs of inflammation?",
+   "back": "Heat, pain, redness and swelling are the traditional signs of inflammation.",
+   "source": "authored"
+  },
+  {
+   "id": "c.inflammation.f2",
+   "entryId": "inflammation",
+   "factId": "inflammation.f2",
+   "front": "What drives inflammation?",
+   "back": "Inflammation is driven by signalling proteins (including TNF, IL-1 and IL-6) and by incoming cells such as monocytes and neutrophils.",
+   "source": "authored"
+  },
+  {
+   "id": "c.inflammation.f3",
+   "entryId": "inflammation",
+   "factId": "inflammation.f3",
+   "front": "Is inflammation helpful or harmful?",
+   "back": "Inflammation can be a necessary part of clearing pathogens, or become uncontrolled and lead to chronic disease.",
+   "source": "authored"
+  },
+  {
+   "id": "c.inflammation.f4",
+   "entryId": "inflammation",
+   "factId": "inflammation.f4",
+   "front": "What do mediators from recruited cells change?",
+   "back": "Immune cells that arrive and become active release further mediators, which alter how leaky blood vessels are and how sensitive to pain the area is.",
+   "source": "authored"
+  },
+  {
+   "id": "c.immunization.f1",
+   "entryId": "immunization",
+   "factId": "immunization.f1",
+   "front": "What is passive immunization?",
+   "back": "In passive immunization, antibodies already made by one individual are given to another, as happens across the placenta.",
+   "source": "authored"
+  },
+  {
+   "id": "c.immunization.f2",
+   "entryId": "immunization",
+   "factId": "immunization.f2",
+   "front": "What is active immunization?",
+   "back": "Active immunization is the production of antibodies after exposure to an antigen, through natural infection or vaccination.",
+   "source": "authored"
+  },
+  {
+   "id": "c.immunization.f3",
+   "entryId": "immunization",
+   "factId": "immunization.f3",
+   "front": "What can a vaccine contain?",
+   "back": "What a vaccine contains varies: a weakened pathogen, an inactivated organism, or particular proteins or carbohydrates.",
+   "source": "authored"
+  },
+  {
+   "id": "c.immunization.f4",
+   "entryId": "immunization",
+   "factId": "immunization.f4",
+   "front": "What are adjuvants for?",
+   "back": "Adjuvants are often needed to improve the response to an injected antigen.",
+   "source": "authored"
+  },
+  {
+   "id": "c.hypersensitivity.f1",
+   "entryId": "hypersensitivity",
+   "factId": "hypersensitivity.f1",
+   "front": "What is a hypersensitivity reaction?",
+   "back": "A hypersensitivity reaction is an unwanted response mounted by an immune system that is otherwise normal.",
+   "source": "authored"
+  },
+  {
+   "id": "c.hypersensitivity.f2",
+   "entryId": "hypersensitivity",
+   "factId": "hypersensitivity.f2",
+   "front": "Name the four types of hypersensitivity.",
+   "back": "The four types are immediate (I), cytotoxic or antibody-dependent (II), immune complex (III) and delayed-type (IV).",
+   "source": "authored"
+  },
+  {
+   "id": "c.hypersensitivity.f3",
+   "entryId": "hypersensitivity",
+   "factId": "hypersensitivity.f3",
+   "front": "What is type I hypersensitivity?",
+   "back": "Type I is an IgE-mediated allergic reaction on re-exposure to an allergen.",
+   "source": "authored"
+  },
+  {
+   "id": "c.hypersensitivity.f4",
+   "entryId": "hypersensitivity",
+   "factId": "hypersensitivity.f4",
+   "front": "What happens in type II hypersensitivity?",
+   "back": "Type II involves IgG and IgM binding the body's own cell-surface molecules and activating complement.",
+   "source": "authored"
+  },
+  {
+   "id": "c.hypersensitivity.f5",
+   "entryId": "hypersensitivity",
+   "factId": "hypersensitivity.f5",
+   "front": "What happens in type III hypersensitivity?",
+   "back": "Type III involves immune complexes with soluble proteins that deposit in tissues.",
+   "source": "authored"
+  },
+  {
+   "id": "c.hypersensitivity.f6",
+   "entryId": "hypersensitivity",
+   "factId": "hypersensitivity.f6",
+   "front": "What drives type IV hypersensitivity?",
+   "back": "Type IV is driven by T cells and monocytes or macrophages, not antibodies.",
+   "source": "authored"
+  },
+  {
+   "id": "c.autoimmunity.f1",
+   "entryId": "autoimmunity",
+   "factId": "autoimmunity.f1",
+   "front": "What is autoimmunity?",
+   "back": "Autoimmunity is a loss of normal immune balance that produces an abnormal response to the body's own tissue.",
+   "source": "authored"
+  },
+  {
+   "id": "c.autoimmunity.f2",
+   "entryId": "autoimmunity",
+   "factId": "autoimmunity.f2",
+   "front": "What are the hallmarks of autoimmunity?",
+   "back": "Its hallmarks are self-reactive T cells, autoantibodies and inflammation.",
+   "source": "authored"
+  },
+  {
+   "id": "c.immunodeficiency.f1",
+   "entryId": "immunodeficiency",
+   "factId": "immunodeficiency.f1",
+   "front": "What is immunodeficiency?",
+   "back": "In immunodeficiency, defence against infectious disease is weakened or missing altogether.",
+   "source": "authored"
+  },
+  {
+   "id": "c.immunodeficiency.f2",
+   "entryId": "immunodeficiency",
+   "factId": "immunodeficiency.f2",
+   "front": "How do primary and secondary immunodeficiency differ?",
+   "back": "Primary immunodeficiency comes from a genetic defect; secondary immunodeficiency is acquired from another cause.",
+   "source": "authored"
+  },
+  {
+   "id": "c.thymus.f1",
+   "entryId": "thymus",
+   "factId": "thymus.f1",
+   "front": "What matures in the thymus?",
+   "back": "T cells mature in the thymus.",
+   "source": "authored"
+  }
+ ],
+ "questions": [
+  {
+   "id": "mcq.mature",
+   "type": "mcq",
+   "stem": "Where do T cells mature?",
+   "options": [
+    "Thymus",
+    "Bone marrow",
+    "Lymph node",
+    "Blood"
+   ],
+   "answer": 0,
+   "entryIds": [
+    "t-cell"
+   ],
+   "factIds": [
+    "t-cell.f2"
+   ],
+   "explanation": "T cells migrate to the thymus, where they mature.",
+   "source": "authored"
+  },
+  {
+   "id": "mcq.mhc1",
+   "type": "mcq",
+   "stem": "Which cells carry MHC class I?",
+   "options": [
+    "Only dendritic cells",
+    "Only B cells",
+    "All nucleated cells",
+    "Only macrophages"
+   ],
+   "answer": 2,
+   "entryIds": [
+    "mhc-class-i"
+   ],
+   "factIds": [
+    "mhc-class-i.f1"
+   ],
+   "explanation": "MHC class I molecules are found on all nucleated cells.",
+   "source": "authored"
+  },
+  {
+   "id": "mcq.mhc2pep",
+   "type": "mcq",
+   "stem": "MHC class II mainly presents which peptides?",
+   "options": [
+    "Peptides made inside the cell",
+    "Peptides from outside the cell"
+   ],
+   "answer": 1,
+   "entryIds": [
+    "mhc-class-ii"
+   ],
+   "factIds": [
+    "mhc-class-ii.f2"
+   ],
+   "explanation": "MHC class II presents exogenous (extracellular) peptides.",
+   "source": "authored"
+  },
+  {
+   "id": "mcq.cd8",
+   "type": "mcq",
+   "stem": "Which MHC molecule activates CD8+ cytotoxic T cells?",
+   "options": [
+    "MHC class I",
+    "MHC class II"
+   ],
+   "answer": 0,
+   "entryIds": [
+    "mhc-class-i"
+   ],
+   "factIds": [
+    "mhc-class-i.f3"
+   ],
+   "explanation": "CD8+ cytotoxic T cells are activated by peptide bound to MHC class I.",
+   "source": "authored"
+  },
+  {
+   "id": "mcq.plasma",
+   "type": "mcq",
+   "stem": "Which cell secretes large amounts of antibody?",
+   "options": [
+    "Neutrophil",
+    "Natural killer cell",
+    "Cytotoxic T cell",
+    "Plasma cell"
+   ],
+   "answer": 3,
+   "entryIds": [
+    "plasma-cell"
+   ],
+   "factIds": [
+    "plasma-cell.f1",
+    "plasma-cell.f2"
+   ],
+   "explanation": "Plasma cells are antibody-secreting cells that differentiate from activated B cells. Plasma cells produce large amounts of antibody that enters the circulation and tissues.",
+   "source": "authored"
+  },
+  {
+   "id": "mcq.short",
+   "type": "mcq",
+   "stem": "Which of these phagocytes is short-lived?",
+   "options": [
+    "Macrophage",
+    "Neutrophil"
+   ],
+   "answer": 1,
+   "entryIds": [
+    "macrophage",
+    "neutrophil"
+   ],
+   "factIds": [
+    "neutrophil.f3",
+    "macrophage.f2"
+   ],
+   "explanation": "Neutrophils are short-lived cells. Macrophages are long-lived cells.",
+   "source": "authored"
+  },
+  {
+   "id": "mcq.circ",
+   "type": "mcq",
+   "stem": "Which of these resides in the circulation?",
+   "options": [
+    "Basophil",
+    "Mast cell"
+   ],
+   "answer": 0,
+   "entryIds": [
+    "basophil",
+    "mast-cell"
+   ],
+   "factIds": [
+    "basophil.f2",
+    "mast-cell.f2"
+   ],
+   "explanation": "Basophils reside in the circulation. Mast cells generally live in connective tissue around blood vessels and are especially common at mucosal surfaces.",
+   "source": "authored"
+  },
+  {
+   "id": "mcq.nk",
+   "type": "mcq",
+   "stem": "How do natural killer cells destroy infected cells?",
+   "options": [
+    "Secreting antibodies",
+    "Presenting antigen on MHC class II",
+    "Perforins and granzymes lead to apoptosis"
+   ],
+   "answer": 2,
+   "entryIds": [
+    "natural-killer-cell"
+   ],
+   "factIds": [
+    "natural-killer-cell.f2"
+   ],
+   "explanation": "Natural killer cells release perforins and granzymes from granules, which leads target cells to die by apoptosis.",
+   "source": "authored"
+  },
+  {
+   "id": "mcq.th1",
+   "type": "mcq",
+   "stem": "Which cytokine from the Th1 response boosts macrophage killing?",
+   "options": [
+    "IL-4",
+    "Interferon-gamma",
+    "IL-17"
+   ],
+   "answer": 1,
+   "entryIds": [
+    "helper-t-cell"
+   ],
+   "factIds": [
+    "helper-t-cell.f5"
+   ],
+   "explanation": "The Th1 response produces interferon-gamma, which boosts the bacteria-killing activity of macrophages.",
+   "source": "authored"
+  },
+  {
+   "id": "mcq.hs4",
+   "type": "mcq",
+   "stem": "Which hypersensitivity type does not rely on antibodies?",
+   "options": [
+    "Type I",
+    "Type II",
+    "Type III",
+    "Type IV"
+   ],
+   "answer": 3,
+   "entryIds": [
+    "hypersensitivity"
+   ],
+   "factIds": [
+    "hypersensitivity.f6"
+   ],
+   "explanation": "Type IV is driven by T cells and monocytes or macrophages, not antibodies.",
+   "source": "authored"
+  },
+  {
+   "id": "mcq.hs1",
+   "type": "mcq",
+   "stem": "Which antibody class drives type I hypersensitivity?",
+   "options": [
+    "IgA",
+    "IgD",
+    "IgE",
+    "IgM"
+   ],
+   "answer": 2,
+   "entryIds": [
+    "hypersensitivity"
+   ],
+   "factIds": [
+    "hypersensitivity.f3"
+   ],
+   "explanation": "Type I is an IgE-mediated allergic reaction on re-exposure to an allergen.",
+   "source": "authored"
+  },
+  {
+   "id": "mcq.passive",
+   "type": "mcq",
+   "stem": "Antibodies crossing the placenta are an example of what?",
+   "options": [
+    "Active immunization",
+    "Passive immunization"
+   ],
+   "answer": 1,
+   "entryIds": [
+    "immunization"
+   ],
+   "factIds": [
+    "immunization.f1"
+   ],
+   "explanation": "In passive immunization, antibodies already made by one individual are given to another, as happens across the placenta.",
+   "source": "authored"
+  },
+  {
+   "id": "tf.memory",
+   "type": "trueFalse",
+   "stem": "Memory lets adaptive immunity respond faster on later exposure.",
+   "answer": true,
+   "entryIds": [
+    "adaptive-immunity"
+   ],
+   "factIds": [
+    "adaptive-immunity.f2"
+   ],
+   "explanation": "Memory lets adaptive immunity respond faster and more efficiently on later exposure.",
+   "source": "authored"
+  },
+  {
+   "id": "tf.innate",
+   "type": "trueFalse",
+   "stem": "Innate immunity takes much longer than adaptive immunity to start acting.",
+   "answer": false,
+   "entryIds": [
+    "adaptive-immunity",
+    "innate-immunity"
+   ],
+   "factIds": [
+    "innate-immunity.f1",
+    "adaptive-immunity.f1"
+   ],
+   "explanation": "Innate immunity is an antigen-independent defence used immediately or within hours of meeting an antigen. Adaptive immunity is antigen-specific and has a lag between exposure and maximal response.",
+   "source": "authored"
+  },
+  {
+   "id": "tf.bapc",
+   "type": "trueFalse",
+   "stem": "B cells can only recognize antigen after another cell presents it to them.",
+   "answer": false,
+   "entryIds": [
+    "b-cell"
+   ],
+   "factIds": [
+    "b-cell.f3"
+   ],
+   "explanation": "Unlike T cells, B cells can recognize antigen directly, without antigen-presenting cells.",
+   "source": "authored"
+  },
+  {
+   "id": "tf.helper",
+   "type": "trueFalse",
+   "stem": "Helper T cells directly kill infected cells.",
+   "answer": false,
+   "entryIds": [
+    "helper-t-cell"
+   ],
+   "factIds": [
+    "helper-t-cell.f2"
+   ],
+   "explanation": "Helper T cells do not kill infected cells themselves; they direct other cells to do so.",
+   "source": "authored"
+  },
+  {
+   "id": "tf.treg",
+   "type": "trueFalse",
+   "stem": "Regulatory T cells limit and suppress immune responses.",
+   "answer": true,
+   "entryIds": [
+    "regulatory-t-cell"
+   ],
+   "factIds": [
+    "regulatory-t-cell.f1"
+   ],
+   "explanation": "Regulatory T cells are a subset of CD4+ T cells that limit and suppress immune responses.",
+   "source": "authored"
+  },
+  {
+   "id": "tf.self",
+   "type": "trueFalse",
+   "stem": "T cells that would react to the body's own antigens are largely removed during development.",
+   "answer": true,
+   "entryIds": [
+    "t-cell"
+   ],
+   "factIds": [
+    "t-cell.f5"
+   ],
+   "explanation": "During development, T cells that would react to the body's own antigens are largely eliminated.",
+   "source": "authored"
+  },
+  {
+   "id": "tf.ln",
+   "type": "trueFalse",
+   "stem": "T cells and antigen-presenting cells gather in lymph nodes.",
+   "answer": true,
+   "entryIds": [
+    "lymph-node"
+   ],
+   "factIds": [
+    "lymph-node.f1"
+   ],
+   "explanation": "T cells and antigen-presenting cells accumulate in lymph nodes, which makes it more likely that a matching pair meets.",
+   "source": "authored"
+  },
+  {
+   "id": "tf.comp",
+   "type": "trueFalse",
+   "stem": "Complement coating makes a pathogen harder to phagocytose.",
+   "answer": false,
+   "entryIds": [
+    "complement-system"
+   ],
+   "factIds": [
+    "complement-system.f2"
+   ],
+   "explanation": "Coating by complement makes a pathogen easier to phagocytose; complement can also destroy certain pathogens and infected cells itself.",
+   "source": "authored"
+  },
+  {
+   "id": "tf.primary",
+   "type": "trueFalse",
+   "stem": "Primary immunodeficiency is caused by a genetic defect.",
+   "answer": true,
+   "entryIds": [
+    "immunodeficiency"
+   ],
+   "factIds": [
+    "immunodeficiency.f2"
+   ],
+   "explanation": "Primary immunodeficiency comes from a genetic defect; secondary immunodeficiency is acquired from another cause.",
+   "source": "authored"
+  },
+  {
+   "id": "tf.adj",
+   "type": "trueFalse",
+   "stem": "Adjuvants are used to weaken the response to an injected antigen.",
+   "answer": false,
+   "entryIds": [
+    "immunization"
+   ],
+   "factIds": [
+    "immunization.f4"
+   ],
+   "explanation": "Adjuvants are often needed to improve the response to an injected antigen.",
+   "source": "authored"
+  },
+  {
+   "id": "match.mhc",
+   "type": "match",
+   "stem": "Match each molecule to the T cell it works with.",
+   "pairs": [
+    {
+     "left": "MHC class I",
+     "right": "CD8+ cytotoxic T cell"
+    },
+    {
+     "left": "MHC class II",
+     "right": "CD4+ helper T cell"
+    }
+   ],
+   "entryIds": [
+    "mhc-class-i",
+    "mhc-class-ii"
+   ],
+   "factIds": [
+    "mhc-class-i.f3",
+    "mhc-class-ii.f3"
+   ],
+   "explanation": "CD8+ cytotoxic T cells are activated by peptide bound to MHC class I. CD4+ helper T cells recognize antigen bound to MHC class II.",
+   "source": "authored"
+  },
+  {
+   "id": "match.hs",
+   "type": "match",
+   "stem": "Match each hypersensitivity type to its description.",
+   "pairs": [
+    {
+     "left": "Type I",
+     "right": "IgE-mediated allergy"
+    },
+    {
+     "left": "Type II",
+     "right": "Antibodies bind the body's own cell surfaces"
+    },
+    {
+     "left": "Type III",
+     "right": "Immune complexes deposit in tissues"
+    },
+    {
+     "left": "Type IV",
+     "right": "Driven by T cells and macrophages"
+    }
+   ],
+   "entryIds": [
+    "hypersensitivity"
+   ],
+   "factIds": [
+    "hypersensitivity.f3",
+    "hypersensitivity.f4",
+    "hypersensitivity.f5",
+    "hypersensitivity.f6"
+   ],
+   "explanation": "Type I is an IgE-mediated allergic reaction on re-exposure to an allergen. Type II involves IgG and IgM binding the body's own cell-surface molecules and activating complement. Type III involves immune complexes with soluble proteins that deposit in tissues. Type IV is driven by T cells and monocytes or macrophages, not antibodies.",
+   "source": "authored"
+  },
+  {
+   "id": "match.th",
+   "type": "match",
+   "stem": "Match each helper T cell response to its cytokines.",
+   "pairs": [
+    {
+     "left": "Th1",
+     "right": "Interferon-gamma"
+    },
+    {
+     "left": "Th2",
+     "right": "IL-4, IL-5 and IL-13"
+    },
+    {
+     "left": "Th17",
+     "right": "IL-17 family"
+    }
+   ],
+   "entryIds": [
+    "helper-t-cell"
+   ],
+   "factIds": [
+    "helper-t-cell.f5",
+    "helper-t-cell.f6",
+    "helper-t-cell.f7"
+   ],
+   "explanation": "The Th1 response produces interferon-gamma, which boosts the bacteria-killing activity of macrophages. The Th2 response releases IL-4, IL-5 and IL-13, which support IgE-producing B cells and the recruitment of mast cells and eosinophils. The Th17 response is marked by IL-17 family cytokines and is associated with ongoing inflammation.",
+   "source": "authored"
+  },
+  {
+   "id": "match.immun",
+   "type": "match",
+   "stem": "Match each term to an example.",
+   "pairs": [
+    {
+     "left": "Passive immunization",
+     "right": "Antibodies passed across the placenta"
+    },
+    {
+     "left": "Active immunization",
+     "right": "Making antibodies after vaccination"
+    }
+   ],
+   "entryIds": [
+    "immunization"
+   ],
+   "factIds": [
+    "immunization.f1",
+    "immunization.f2"
+   ],
+   "explanation": "In passive immunization, antibodies already made by one individual are given to another, as happens across the placenta. Active immunization is the production of antibodies after exposure to an antigen, through natural infection or vaccination.",
+   "source": "authored"
+  },
+  {
+   "id": "label.antigen-presentation",
+   "type": "labelDiagram",
+   "stem": "Label the numbered parts: Antigen presentation: MHC class I and class II",
+   "diagramId": "antigen-presentation",
+   "entryIds": [
+    "antigen-presentation",
+    "mhc-class-i",
+    "mhc-class-ii",
+    "t-cell-receptor"
+   ],
+   "factIds": [
+    "mhc-class-i.f1",
+    "mhc-class-i.f2",
+    "mhc-class-i.f3",
+    "mhc-class-ii.f1",
+    "mhc-class-ii.f2",
+    "mhc-class-ii.f3",
+    "t-cell-receptor.f1",
+    "antigen-presentation.f1"
+   ],
+   "explanation": "MHC class I molecules are found on all nucleated cells. MHC class I presents endogenous (intracellular) peptides. CD8+ cytotoxic T cells are activated by peptide bound to MHC class I. MHC class II molecules are found only on certain immune cells, including macrophages, dendritic cells and B cells. MHC class II presents exogenous (extracellular) peptides. CD4+ helper T cells recognize antigen bound to MHC class II. T cells express antigen-binding T cell receptors on their membrane. MHC molecules display peptides when a cell is infected from within or has phagocytosed foreign material.",
+   "source": "authored"
+  },
+  {
+   "id": "label.b-cell-activation",
+   "type": "labelDiagram",
+   "stem": "Label the numbered parts: B cell activation",
+   "diagramId": "b-cell-activation",
+   "entryIds": [
+    "antibody",
+    "b-cell",
+    "memory-b-cell",
+    "plasma-cell"
+   ],
+   "factIds": [
+    "b-cell.f3",
+    "b-cell.f4",
+    "b-cell.f6",
+    "plasma-cell.f1",
+    "plasma-cell.f2",
+    "memory-b-cell.f1",
+    "antibody.f1"
+   ],
+   "explanation": "Unlike T cells, B cells can recognize antigen directly, without antigen-presenting cells. Activated B cells proliferate and differentiate into plasma cells or memory B cells. Cytokines from nearby helper T cells help a B cell multiply and influence which type of antibody it will make. Plasma cells are antibody-secreting cells that differentiate from activated B cells. Plasma cells produce large amounts of antibody that enters the circulation and tissues. After an infection, long-lived memory B cells remain and keep their antigen receptors. Antibodies are produced by B cells.",
+   "source": "authored"
+  },
+  {
+   "id": "label.hypersensitivity-types",
+   "type": "labelDiagram",
+   "stem": "Label the numbered parts: Four types of hypersensitivity",
+   "diagramId": "hypersensitivity-types",
+   "entryIds": [
+    "basophil",
+    "hypersensitivity",
+    "mast-cell"
+   ],
+   "factIds": [
+    "hypersensitivity.f2",
+    "hypersensitivity.f3",
+    "hypersensitivity.f4",
+    "hypersensitivity.f5",
+    "hypersensitivity.f6",
+    "mast-cell.f4",
+    "basophil.f4",
+    "hypersensitivity.f7",
+    "hypersensitivity.f8",
+    "hypersensitivity.f9"
+   ],
+   "explanation": "The four types are immediate (I), cytotoxic or antibody-dependent (II), immune complex (III) and delayed-type (IV). Type I is an IgE-mediated allergic reaction on re-exposure to an allergen. Type II involves IgG and IgM binding the body's own cell-surface molecules and activating complement. Type III involves immune complexes with soluble proteins that deposit in tissues. Type IV is driven by T cells and monocytes or macrophages, not antibodies. In type I hypersensitivity, IgE bound to mast cells is cross-linked by an allergen and the cells release mediators such as histamine. In type I hypersensitivity, IgE binds receptors on blood basophils and sensitizes them. In type II, the complement that gets activated can lead to cells being coated, red blood cells clumping, and cells bursting. Deposited immune complexes in type III can set off complement, inflammation, an influx of neutrophils and release from mast cells. In type IV, overstimulated T cells and macrophages release cytokines that damage tissue.",
+   "source": "authored"
+  },
+  {
+   "id": "label.innate-vs-adaptive",
+   "type": "labelDiagram",
+   "stem": "Label the numbered parts: Innate and adaptive immunity",
+   "diagramId": "innate-vs-adaptive",
+   "entryIds": [
+    "adaptive-immunity",
+    "dendritic-cell",
+    "innate-immunity",
+    "plasma-cell"
+   ],
+   "factIds": [
+    "innate-immunity.f1",
+    "innate-immunity.f2",
+    "innate-immunity.f4",
+    "adaptive-immunity.f1",
+    "adaptive-immunity.f2",
+    "adaptive-immunity.f4",
+    "dendritic-cell.f2",
+    "dendritic-cell.f3",
+    "plasma-cell.f2"
+   ],
+   "explanation": "Innate immunity is an antigen-independent defence used immediately or within hours of meeting an antigen. The innate response has no immunologic memory. The innate response involves phagocytes (neutrophils and macrophages), mast cells, basophils, eosinophils, dendritic cells, natural killer cells, innate lymphoid cells and complement. Adaptive immunity is antigen-specific and has a lag between exposure and maximal response. Memory lets adaptive immunity respond faster and more efficiently on later exposure. The cells of adaptive immunity include antigen-specific T cells, and B cells that differentiate into antibody-producing plasma cells. Dendritic cells act as messengers between innate and adaptive immunity. T cells usually depend on dendritic cells to present antigen to them, although other cell types can also do this. Plasma cells produce large amounts of antibody that enters the circulation and tissues.",
+   "source": "authored"
+  },
+  {
+   "id": "label.t-cell-journey",
+   "type": "labelDiagram",
+   "stem": "Label the numbered parts: T cell development and activation",
+   "diagramId": "t-cell-journey",
+   "entryIds": [
+    "antigen-presentation",
+    "dendritic-cell",
+    "t-cell"
+   ],
+   "factIds": [
+    "t-cell.f1",
+    "t-cell.f2",
+    "t-cell.f5",
+    "t-cell.f6",
+    "t-cell.f4",
+    "dendritic-cell.f3",
+    "antigen-presentation.f2"
+   ],
+   "explanation": "The T cell lineage starts with blood-forming (hematopoietic) stem cells of the marrow. T cells migrate to the thymus, where they mature. During development, T cells that would react to the body's own antigens are largely eliminated. T cells circulate through lymph and blood and gather with antigen-presenting cells in lymph nodes. A T cell is activated when an antigen-presenting cell displays the right peptide on its MHC molecules. T cells usually depend on dendritic cells to present antigen to them, although other cell types can also do this. Antigen presentation stimulates T cells to differentiate mainly into cytotoxic T cells or helper T cells.",
+   "source": "authored"
+  }
+ ],
+ "walkthroughs": [
+  {
+   "id": "bacteria",
+   "title": "Bacteria get in through a cut in the skin",
+   "steps": [
+    {
+     "text": "The skin and mucous membranes are anatomic barriers of innate defence.",
+     "simplified": "The cut itself is not drawn. A break in the skin is our framing for the story.",
+     "factIds": [
+      "innate-immunity.f5"
+     ],
+     "diagramId": "innate-vs-adaptive",
+     "highlight": [],
+     "seconds": 9
+    },
+    {
+     "text": "Innate immunity relies on pattern recognition receptors, which let a limited range of immune cells detect pathogen-associated molecular patterns (PAMPs). Examples of PAMPs include bacterial lipopolysaccharide and double-stranded RNA made during viral infection.",
+     "simplified": "Only some cells that detect these patterns are highlighted.",
+     "factIds": [
+      "pattern-recognition-receptor.f1",
+      "pattern-recognition-receptor.f2"
+     ],
+     "diagramId": "innate-vs-adaptive",
+     "highlight": [
+      "macrophage",
+      "dendritic"
+     ],
+     "seconds": 12
+    },
+    {
+     "text": "TNF, IL-1 and IL-6 are key inflammatory cytokines released early in response to bacterial infection. Mast cells act as sentinels and release cytokines early in response to infection or injury.",
+     "simplified": "Many more signals are involved than the three named.",
+     "factIds": [
+      "cytokine.f2",
+      "mast-cell.f3"
+     ],
+     "diagramId": "inflammation-steps",
+     "highlight": [
+      "signals"
+     ],
+     "seconds": 11
+    },
+    {
+     "text": "Inflammation is driven by signalling proteins (including TNF, IL-1 and IL-6) and by incoming cells such as monocytes and neutrophils. Heat, pain, redness and swelling are the traditional signs of inflammation.",
+     "simplified": "Stages overlap; they are not a strict sequence.",
+     "factIds": [
+      "inflammation.f2",
+      "inflammation.f1"
+     ],
+     "diagramId": "inflammation-steps",
+     "highlight": [
+      "neut",
+      "signs"
+     ],
+     "seconds": 11
+    },
+    {
+     "text": "Neutrophils are phagocytes: they engulf microbes and kill them by several routes. In phagocytosis, an immune cell takes in microbes or cell debris by engulfing them.",
+     "simplified": "A macrophage is drawn; neutrophils engulf microbes too.",
+     "factIds": [
+      "neutrophil.f1",
+      "phagocytosis.f1"
+     ],
+     "diagramId": "phagocytosis",
+     "highlight": [
+      "pocket"
+     ],
+     "seconds": 11
+    },
+    {
+     "text": "Dendritic cells act as messengers between innate and adaptive immunity. Phagocytic activity can activate adaptive immunity by mobilizing antigen-presenting cells.",
+     "simplified": "Travel to the lymph node is not animated.",
+     "factIds": [
+      "dendritic-cell.f2",
+      "phagocytosis.f2"
+     ],
+     "diagramId": "t-cell-journey",
+     "highlight": [
+      "apc",
+      "node"
+     ],
+     "seconds": 11
+    },
+    {
+     "text": "Activated B cells proliferate and differentiate into plasma cells or memory B cells. Secreted antibodies bind antigens on pathogens, marking them for complement activation, opsonization and removal.",
+     "simplified": "Timing, which takes much longer than the earlier steps, is not to scale.",
+     "factIds": [
+      "b-cell.f4",
+      "antibody.f3"
+     ],
+     "diagramId": "b-cell-activation",
+     "highlight": [
+      "plasma",
+      "antibody"
+     ],
+     "seconds": 12
+    }
+   ]
+  },
+  {
+   "id": "vaccination",
+   "title": "Vaccination and memory",
+   "steps": [
+    {
+     "text": "Active immunization is the production of antibodies after exposure to an antigen, through natural infection or vaccination. What a vaccine contains varies: a weakened pathogen, an inactivated organism, or particular proteins or carbohydrates.",
+     "simplified": "Different vaccine kinds work in more varied ways than one picture shows.",
+     "factIds": [
+      "immunization.f2",
+      "immunization.f3"
+     ],
+     "diagramId": "b-cell-activation",
+     "highlight": [
+      "bcell"
+     ],
+     "seconds": 12
+    },
+    {
+     "text": "Adjuvants are often needed to improve the response to an injected antigen.",
+     "simplified": "Adjuvants are not drawn.",
+     "factIds": [
+      "immunization.f4"
+     ],
+     "diagramId": "b-cell-activation",
+     "highlight": [],
+     "seconds": 8
+    },
+    {
+     "text": "Cytokines from nearby helper T cells help a B cell multiply and influence which type of antibody it will make.",
+     "simplified": "Contact between the two cells is not shown.",
+     "factIds": [
+      "b-cell.f6"
+     ],
+     "diagramId": "b-cell-activation",
+     "highlight": [
+      "helper"
+     ],
+     "seconds": 9
+    },
+    {
+     "text": "Activated B cells proliferate and differentiate into plasma cells or memory B cells. Plasma cells produce large amounts of antibody that enters the circulation and tissues.",
+     "simplified": "Cell numbers are far larger than drawn.",
+     "factIds": [
+      "b-cell.f4",
+      "plasma-cell.f2"
+     ],
+     "diagramId": "b-cell-activation",
+     "highlight": [
+      "plasma",
+      "antibody"
+     ],
+     "seconds": 11
+    },
+    {
+     "text": "After an infection, long-lived memory B cells remain and keep their antigen receptors. On re-exposure, memory B cells can respond quickly by producing antibodies. Memory lets adaptive immunity respond faster and more efficiently on later exposure.",
+     "simplified": "How long memory lasts differs and is not covered here.",
+     "factIds": [
+      "memory-b-cell.f1",
+      "memory-b-cell.f2",
+      "adaptive-immunity.f2"
+     ],
+     "diagramId": "b-cell-activation",
+     "highlight": [
+      "memory"
+     ],
+     "seconds": 12
+    }
+   ]
+  },
+  {
+   "id": "virus",
+   "title": "A virus infects a cell",
+   "steps": [
+    {
+     "text": "Natural killer cells have a major role in destroying virus-infected cells and rejecting tumours. Natural killer cells release perforins and granzymes from granules, which leads target cells to die by apoptosis.",
+     "simplified": "Other early antiviral defences are left out.",
+     "factIds": [
+      "natural-killer-cell.f1",
+      "natural-killer-cell.f2"
+     ],
+     "diagramId": "innate-vs-adaptive",
+     "highlight": [
+      "nk"
+     ],
+     "seconds": 12
+    },
+    {
+     "text": "MHC molecules display peptides when a cell is infected from within or has phagocytosed foreign material. MHC class I presents endogenous (intracellular) peptides.",
+     "simplified": "How peptides are prepared inside the cell is not shown.",
+     "factIds": [
+      "antigen-presentation.f1",
+      "mhc-class-i.f2"
+     ],
+     "diagramId": "antigen-presentation",
+     "highlight": [
+      "mhc1"
+     ],
+     "seconds": 11
+    },
+    {
+     "text": "Cytotoxic T cells are activated when their receptor engages peptide bound to MHC class I. A T cell is activated when an antigen-presenting cell displays the right peptide on its MHC molecules.",
+     "simplified": "Extra activation signals are left out.",
+     "factIds": [
+      "cytotoxic-t-cell.f2",
+      "t-cell.f4"
+     ],
+     "diagramId": "antigen-presentation",
+     "highlight": [
+      "cd8"
+     ],
+     "seconds": 11
+    },
+    {
+     "text": "Effector cytotoxic T cells release substances that induce apoptosis in target cells.",
+     "simplified": "The death of the target cell is not drawn.",
+     "factIds": [
+      "cytotoxic-t-cell.f3"
+     ],
+     "diagramId": "antigen-presentation",
+     "highlight": [
+      "cd8"
+     ],
+     "seconds": 9
+    },
+    {
+     "text": "After an infection resolves most effector cells die, but a few remain as memory cells.",
+     "simplified": "The proportion of cells that remain is not shown.",
+     "factIds": [
+      "cytotoxic-t-cell.f4"
+     ],
+     "diagramId": "t-cell-journey",
+     "highlight": [
+      "cd8"
+     ],
+     "seconds": 10
+    }
+   ]
+  }
+ ],
  "ontology": [
   {
    "id": "CL:0000037",

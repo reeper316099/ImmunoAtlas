@@ -1,0 +1,69 @@
+{
+ "id": "virus",
+ "title": "A virus infects a cell",
+ "steps": [
+  {
+   "text": "Natural killer cells have a major role in destroying virus-infected cells and rejecting tumours. Natural killer cells release perforins and granzymes from granules, which leads target cells to die by apoptosis.",
+   "simplified": "Other early antiviral defences are left out.",
+   "factIds": [
+    "natural-killer-cell.f1",
+    "natural-killer-cell.f2"
+   ],
+   "diagramId": "innate-vs-adaptive",
+   "highlight": [
+    "nk"
+   ],
+   "seconds": 12
+  },
+  {
+   "text": "MHC molecules display peptides when a cell is infected from within or has phagocytosed foreign material. MHC class I presents endogenous (intracellular) peptides.",
+   "simplified": "How peptides are prepared inside the cell is not shown.",
+   "factIds": [
+    "antigen-presentation.f1",
+    "mhc-class-i.f2"
+   ],
+   "diagramId": "antigen-presentation",
+   "highlight": [
+    "mhc1"
+   ],
+   "seconds": 11
+  },
+  {
+   "text": "Cytotoxic T cells are activated when their receptor engages peptide bound to MHC class I. A T cell is activated when an antigen-presenting cell displays the right peptide on its MHC molecules.",
+   "simplified": "Extra activation signals are left out.",
+   "factIds": [
+    "cytotoxic-t-cell.f2",
+    "t-cell.f4"
+   ],
+   "diagramId": "antigen-presentation",
+   "highlight": [
+    "cd8"
+   ],
+   "seconds": 11
+  },
+  {
+   "text": "Effector cytotoxic T cells release substances that induce apoptosis in target cells.",
+   "simplified": "The death of the target cell is not drawn.",
+   "factIds": [
+    "cytotoxic-t-cell.f3"
+   ],
+   "diagramId": "antigen-presentation",
+   "highlight": [
+    "cd8"
+   ],
+   "seconds": 9
+  },
+  {
+   "text": "After an infection resolves most effector cells die, but a few remain as memory cells.",
+   "simplified": "The proportion of cells that remain is not shown.",
+   "factIds": [
+    "cytotoxic-t-cell.f4"
+   ],
+   "diagramId": "t-cell-journey",
+   "highlight": [
+    "cd8"
+   ],
+   "seconds": 10
+  }
+ ]
+}

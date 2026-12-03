@@ -54,11 +54,11 @@ static gboolean save_window_state(GtkWidget* widget, GdkEvent*, gpointer) {
 // Handles the system save dialog for exported images.
 static void save_channel_cb(FlMethodChannel*, FlMethodCall* call, gpointer window) {
   g_autoptr(FlMethodResponse) response = nullptr;
-  if (strcmp(fl_method_call_get_name(call), "choosePngPath") != 0) {
+  if (strcmp(fl_method_call_get_name(call), "choosePath") != 0) {
     response = FL_METHOD_RESPONSE(fl_method_not_implemented_response_new());
   } else {
     g_autoptr(GtkFileChooserNative) dialog = gtk_file_chooser_native_new(
-        "Save image", GTK_WINDOW(window), GTK_FILE_CHOOSER_ACTION_SAVE, "_Save", "_Cancel");
+        "Save file", GTK_WINDOW(window), GTK_FILE_CHOOSER_ACTION_SAVE, "_Save", "_Cancel");
     GtkFileChooser* chooser = GTK_FILE_CHOOSER(dialog);
     gtk_file_chooser_set_do_overwrite_confirmation(chooser, TRUE);
     FlValue* name = fl_method_call_get_args(call);

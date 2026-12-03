@@ -21,15 +21,17 @@ std::wstring Utf16(const std::string& text) {
 }
 
 // Shows the save dialog; returns an empty string if cancelled or unavailable.
-std::string ChoosePngPath(HWND owner, const std::string& suggested) {
+std::string ChoosePath(HWND owner, const std::string& suggested) {
   IFileSaveDialog* dialog = nullptr;
   if (FAILED(CoCreateInstance(CLSID_FileSaveDialog, nullptr, CLSCTX_INPROC_SERVER,
                               IID_PPV_ARGS(&dialog)))) {
     return std::string();
   }
-  const COMDLG_FILTERSPEC filter[] = {{L"PNG image", L"*.png"}};
+  const std::wstring extension = Utf16(suggested.substr(suggested.find_last_of('.') + 1));
+  const std::wstring pattern = L"*." + extension;
+  const COMDLG_FILTERSPEC filter[] = {{pattern.c_str(), pattern.c_str()}};
   dialog->SetFileTypes(1, filter);
-  dialog->SetDefaultExtension(L"png");
+  dialog->SetDefaultExtension(extension.c_str());
   dialog->SetFileName(Utf16(suggested).c_str());
   std::string path;
   IShellItem* item = nullptr;
@@ -72,12 +74,12 @@ bool FlutterWindow::OnCreate() {
       flutter_controller_->engine()->messenger(), "immunoatlas/save",
       &flutter::StandardMethodCodec::GetInstance());
   save_channel_->SetMethodCallHandler([this](const auto& call, auto result) {
-    if (call.method_name() != "choosePngPath") {
+    if (call.method_name() != "choosePath") {
       result->NotImplemented();
       return;
     }
     const auto* name = std::get_if<std::string>(call.arguments());
-    const std::string path = ChoosePngPath(GetHandle(), name ? *name : "diagram.png");
+    const std::string path = ChoosePath(GetHandle(), name ? *name : "export.png");
     if (path.empty()) {
       result->Success();
     } else {

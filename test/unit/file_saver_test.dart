@@ -5,7 +5,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:immunoatlas/data/png_saver.dart';
+import 'package:immunoatlas/data/file_saver.dart';
 
 /// Runs saver tests.
 void main() {
@@ -19,16 +19,16 @@ void main() {
     final dir = Directory.systemTemp.createTempSync('immunoatlas_png');
     addTearDown(() => dir.deleteSync(recursive: true));
     dialogReturns('${dir.path}/picture');
-    final message = await savePngWithDialog(Uint8List.fromList([1, 2, 3]), 'x.png');
+    final message = await saveWithDialog(Uint8List.fromList([1, 2, 3]), 'x.png');
     expect(message, contains('picture.png'));
     expect(File('${dir.path}/picture.png').readAsBytesSync(), [1, 2, 3]);
   });
 
   test('cancel is silent; oversize is refused; a bad path reports an error', () async {
     dialogReturns(null);
-    expect(await savePngWithDialog(Uint8List(1), 'x.png'), isNull);
-    expect(await savePngWithDialog(Uint8List(maxPngBytes + 1), 'x.png'), contains('too large'));
+    expect(await saveWithDialog(Uint8List(1), 'x.png'), isNull);
+    expect(await saveWithDialog(Uint8List(maxExportBytes['png']! + 1), 'x.png'), contains('too large'));
     dialogReturns('/no/such/folder/x.png');
-    expect(await savePngWithDialog(Uint8List(1), 'x.png'), contains('Could not save'));
+    expect(await saveWithDialog(Uint8List(1), 'x.png'), contains('Could not save'));
   });
 }

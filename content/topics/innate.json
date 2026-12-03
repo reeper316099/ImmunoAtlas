@@ -8,7 +8,8 @@
       "ids": [
         "innate-immunity.f1",
         "innate-immunity.f2",
-        "innate-immunity.f3"
+        "innate-immunity.f3",
+        "innate-immunity.f4"
       ]
     },
     {
@@ -73,7 +74,13 @@
         "macrophage",
         "dendritic-cell",
         "natural-killer-cell",
-        "complement-system"
+        "complement-system",
+        "mast-cell",
+        "basophil",
+        "eosinophil",
+        "innate-lymphoid-cell",
+        "cytokine",
+        "inflammation"
       ]
     }
   ]

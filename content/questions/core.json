@@ -1,0 +1,608 @@
+[
+ {
+  "id": "mcq.mature",
+  "type": "mcq",
+  "stem": "Where do T cells mature?",
+  "options": [
+   "Thymus",
+   "Bone marrow",
+   "Lymph node",
+   "Blood"
+  ],
+  "answer": 0,
+  "entryIds": [
+   "t-cell"
+  ],
+  "factIds": [
+   "t-cell.f2"
+  ],
+  "explanation": "T cells migrate to the thymus, where they mature.",
+  "source": "authored"
+ },
+ {
+  "id": "mcq.mhc1",
+  "type": "mcq",
+  "stem": "Which cells carry MHC class I?",
+  "options": [
+   "Only dendritic cells",
+   "Only B cells",
+   "All nucleated cells",
+   "Only macrophages"
+  ],
+  "answer": 2,
+  "entryIds": [
+   "mhc-class-i"
+  ],
+  "factIds": [
+   "mhc-class-i.f1"
+  ],
+  "explanation": "MHC class I molecules are found on all nucleated cells.",
+  "source": "authored"
+ },
+ {
+  "id": "mcq.mhc2pep",
+  "type": "mcq",
+  "stem": "MHC class II mainly presents which peptides?",
+  "options": [
+   "Peptides made inside the cell",
+   "Peptides from outside the cell"
+  ],
+  "answer": 1,
+  "entryIds": [
+   "mhc-class-ii"
+  ],
+  "factIds": [
+   "mhc-class-ii.f2"
+  ],
+  "explanation": "MHC class II presents exogenous (extracellular) peptides.",
+  "source": "authored"
+ },
+ {
+  "id": "mcq.cd8",
+  "type": "mcq",
+  "stem": "Which MHC molecule activates CD8+ cytotoxic T cells?",
+  "options": [
+   "MHC class I",
+   "MHC class II"
+  ],
+  "answer": 0,
+  "entryIds": [
+   "mhc-class-i"
+  ],
+  "factIds": [
+   "mhc-class-i.f3"
+  ],
+  "explanation": "CD8+ cytotoxic T cells are activated by peptide bound to MHC class I.",
+  "source": "authored"
+ },
+ {
+  "id": "mcq.plasma",
+  "type": "mcq",
+  "stem": "Which cell secretes large amounts of antibody?",
+  "options": [
+   "Neutrophil",
+   "Natural killer cell",
+   "Cytotoxic T cell",
+   "Plasma cell"
+  ],
+  "answer": 3,
+  "entryIds": [
+   "plasma-cell"
+  ],
+  "factIds": [
+   "plasma-cell.f1",
+   "plasma-cell.f2"
+  ],
+  "explanation": "Plasma cells are antibody-secreting cells that differentiate from activated B cells. Plasma cells produce large amounts of antibody that enters the circulation and tissues.",
+  "source": "authored"
+ },
+ {
+  "id": "mcq.short",
+  "type": "mcq",
+  "stem": "Which of these phagocytes is short-lived?",
+  "options": [
+   "Macrophage",
+   "Neutrophil"
+  ],
+  "answer": 1,
+  "entryIds": [
+   "macrophage",
+   "neutrophil"
+  ],
+  "factIds": [
+   "neutrophil.f3",
+   "macrophage.f2"
+  ],
+  "explanation": "Neutrophils are short-lived cells. Macrophages are long-lived cells.",
+  "source": "authored"
+ },
+ {
+  "id": "mcq.circ",
+  "type": "mcq",
+  "stem": "Which of these resides in the circulation?",
+  "options": [
+   "Basophil",
+   "Mast cell"
+  ],
+  "answer": 0,
+  "entryIds": [
+   "basophil",
+   "mast-cell"
+  ],
+  "factIds": [
+   "basophil.f2",
+   "mast-cell.f2"
+  ],
+  "explanation": "Basophils reside in the circulation. Mast cells generally live in connective tissue around blood vessels and are especially common at mucosal surfaces.",
+  "source": "authored"
+ },
+ {
+  "id": "mcq.nk",
+  "type": "mcq",
+  "stem": "How do natural killer cells destroy infected cells?",
+  "options": [
+   "Secreting antibodies",
+   "Presenting antigen on MHC class II",
+   "Perforins and granzymes lead to apoptosis"
+  ],
+  "answer": 2,
+  "entryIds": [
+   "natural-killer-cell"
+  ],
+  "factIds": [
+   "natural-killer-cell.f2"
+  ],
+  "explanation": "Natural killer cells release perforins and granzymes from granules, which leads target cells to die by apoptosis.",
+  "source": "authored"
+ },
+ {
+  "id": "mcq.th1",
+  "type": "mcq",
+  "stem": "Which cytokine from the Th1 response boosts macrophage killing?",
+  "options": [
+   "IL-4",
+   "Interferon-gamma",
+   "IL-17"
+  ],
+  "answer": 1,
+  "entryIds": [
+   "helper-t-cell"
+  ],
+  "factIds": [
+   "helper-t-cell.f5"
+  ],
+  "explanation": "The Th1 response produces interferon-gamma, which boosts the bacteria-killing activity of macrophages.",
+  "source": "authored"
+ },
+ {
+  "id": "mcq.hs4",
+  "type": "mcq",
+  "stem": "Which hypersensitivity type does not rely on antibodies?",
+  "options": [
+   "Type I",
+   "Type II",
+   "Type III",
+   "Type IV"
+  ],
+  "answer": 3,
+  "entryIds": [
+   "hypersensitivity"
+  ],
+  "factIds": [
+   "hypersensitivity.f6"
+  ],
+  "explanation": "Type IV is driven by T cells and monocytes or macrophages, not antibodies.",
+  "source": "authored"
+ },
+ {
+  "id": "mcq.hs1",
+  "type": "mcq",
+  "stem": "Which antibody class drives type I hypersensitivity?",
+  "options": [
+   "IgA",
+   "IgD",
+   "IgE",
+   "IgM"
+  ],
+  "answer": 2,
+  "entryIds": [
+   "hypersensitivity"
+  ],
+  "factIds": [
+   "hypersensitivity.f3"
+  ],
+  "explanation": "Type I is an IgE-mediated allergic reaction on re-exposure to an allergen.",
+  "source": "authored"
+ },
+ {
+  "id": "mcq.passive",
+  "type": "mcq",
+  "stem": "Antibodies crossing the placenta are an example of what?",
+  "options": [
+   "Active immunization",
+   "Passive immunization"
+  ],
+  "answer": 1,
+  "entryIds": [
+   "immunization"
+  ],
+  "factIds": [
+   "immunization.f1"
+  ],
+  "explanation": "In passive immunization, antibodies already made by one individual are given to another, as happens across the placenta.",
+  "source": "authored"
+ },
+ {
+  "id": "tf.memory",
+  "type": "trueFalse",
+  "stem": "Memory lets adaptive immunity respond faster on later exposure.",
+  "answer": true,
+  "entryIds": [
+   "adaptive-immunity"
+  ],
+  "factIds": [
+   "adaptive-immunity.f2"
+  ],
+  "explanation": "Memory lets adaptive immunity respond faster and more efficiently on later exposure.",
+  "source": "authored"
+ },
+ {
+  "id": "tf.innate",
+  "type": "trueFalse",
+  "stem": "Innate immunity takes much longer than adaptive immunity to start acting.",
+  "answer": false,
+  "entryIds": [
+   "adaptive-immunity",
+   "innate-immunity"
+  ],
+  "factIds": [
+   "innate-immunity.f1",
+   "adaptive-immunity.f1"
+  ],
+  "explanation": "Innate immunity is an antigen-independent defence used immediately or within hours of meeting an antigen. Adaptive immunity is antigen-specific and has a lag between exposure and maximal response.",
+  "source": "authored"
+ },
+ {
+  "id": "tf.bapc",
+  "type": "trueFalse",
+  "stem": "B cells can only recognize antigen after another cell presents it to them.",
+  "answer": false,
+  "entryIds": [
+   "b-cell"
+  ],
+  "factIds": [
+   "b-cell.f3"
+  ],
+  "explanation": "Unlike T cells, B cells can recognize antigen directly, without antigen-presenting cells.",
+  "source": "authored"
+ },
+ {
+  "id": "tf.helper",
+  "type": "trueFalse",
+  "stem": "Helper T cells directly kill infected cells.",
+  "answer": false,
+  "entryIds": [
+   "helper-t-cell"
+  ],
+  "factIds": [
+   "helper-t-cell.f2"
+  ],
+  "explanation": "Helper T cells do not kill infected cells themselves; they direct other cells to do so.",
+  "source": "authored"
+ },
+ {
+  "id": "tf.treg",
+  "type": "trueFalse",
+  "stem": "Regulatory T cells limit and suppress immune responses.",
+  "answer": true,
+  "entryIds": [
+   "regulatory-t-cell"
+  ],
+  "factIds": [
+   "regulatory-t-cell.f1"
+  ],
+  "explanation": "Regulatory T cells are a subset of CD4+ T cells that limit and suppress immune responses.",
+  "source": "authored"
+ },
+ {
+  "id": "tf.self",
+  "type": "trueFalse",
+  "stem": "T cells that would react to the body's own antigens are largely removed during development.",
+  "answer": true,
+  "entryIds": [
+   "t-cell"
+  ],
+  "factIds": [
+   "t-cell.f5"
+  ],
+  "explanation": "During development, T cells that would react to the body's own antigens are largely eliminated.",
+  "source": "authored"
+ },
+ {
+  "id": "tf.ln",
+  "type": "trueFalse",
+  "stem": "T cells and antigen-presenting cells gather in lymph nodes.",
+  "answer": true,
+  "entryIds": [
+   "lymph-node"
+  ],
+  "factIds": [
+   "lymph-node.f1"
+  ],
+  "explanation": "T cells and antigen-presenting cells accumulate in lymph nodes, which makes it more likely that a matching pair meets.",
+  "source": "authored"
+ },
+ {
+  "id": "tf.comp",
+  "type": "trueFalse",
+  "stem": "Complement coating makes a pathogen harder to phagocytose.",
+  "answer": false,
+  "entryIds": [
+   "complement-system"
+  ],
+  "factIds": [
+   "complement-system.f2"
+  ],
+  "explanation": "Coating by complement makes a pathogen easier to phagocytose; complement can also destroy certain pathogens and infected cells itself.",
+  "source": "authored"
+ },
+ {
+  "id": "tf.primary",
+  "type": "trueFalse",
+  "stem": "Primary immunodeficiency is caused by a genetic defect.",
+  "answer": true,
+  "entryIds": [
+   "immunodeficiency"
+  ],
+  "factIds": [
+   "immunodeficiency.f2"
+  ],
+  "explanation": "Primary immunodeficiency comes from a genetic defect; secondary immunodeficiency is acquired from another cause.",
+  "source": "authored"
+ },
+ {
+  "id": "tf.adj",
+  "type": "trueFalse",
+  "stem": "Adjuvants are used to weaken the response to an injected antigen.",
+  "answer": false,
+  "entryIds": [
+   "immunization"
+  ],
+  "factIds": [
+   "immunization.f4"
+  ],
+  "explanation": "Adjuvants are often needed to improve the response to an injected antigen.",
+  "source": "authored"
+ },
+ {
+  "id": "match.mhc",
+  "type": "match",
+  "stem": "Match each molecule to the T cell it works with.",
+  "pairs": [
+   {
+    "left": "MHC class I",
+    "right": "CD8+ cytotoxic T cell"
+   },
+   {
+    "left": "MHC class II",
+    "right": "CD4+ helper T cell"
+   }
+  ],
+  "entryIds": [
+   "mhc-class-i",
+   "mhc-class-ii"
+  ],
+  "factIds": [
+   "mhc-class-i.f3",
+   "mhc-class-ii.f3"
+  ],
+  "explanation": "CD8+ cytotoxic T cells are activated by peptide bound to MHC class I. CD4+ helper T cells recognize antigen bound to MHC class II.",
+  "source": "authored"
+ },
+ {
+  "id": "match.hs",
+  "type": "match",
+  "stem": "Match each hypersensitivity type to its description.",
+  "pairs": [
+   {
+    "left": "Type I",
+    "right": "IgE-mediated allergy"
+   },
+   {
+    "left": "Type II",
+    "right": "Antibodies bind the body's own cell surfaces"
+   },
+   {
+    "left": "Type III",
+    "right": "Immune complexes deposit in tissues"
+   },
+   {
+    "left": "Type IV",
+    "right": "Driven by T cells and macrophages"
+   }
+  ],
+  "entryIds": [
+   "hypersensitivity"
+  ],
+  "factIds": [
+   "hypersensitivity.f3",
+   "hypersensitivity.f4",
+   "hypersensitivity.f5",
+   "hypersensitivity.f6"
+  ],
+  "explanation": "Type I is an IgE-mediated allergic reaction on re-exposure to an allergen. Type II involves IgG and IgM binding the body's own cell-surface molecules and activating complement. Type III involves immune complexes with soluble proteins that deposit in tissues. Type IV is driven by T cells and monocytes or macrophages, not antibodies.",
+  "source": "authored"
+ },
+ {
+  "id": "match.th",
+  "type": "match",
+  "stem": "Match each helper T cell response to its cytokines.",
+  "pairs": [
+   {
+    "left": "Th1",
+    "right": "Interferon-gamma"
+   },
+   {
+    "left": "Th2",
+    "right": "IL-4, IL-5 and IL-13"
+   },
+   {
+    "left": "Th17",
+    "right": "IL-17 family"
+   }
+  ],
+  "entryIds": [
+   "helper-t-cell"
+  ],
+  "factIds": [
+   "helper-t-cell.f5",
+   "helper-t-cell.f6",
+   "helper-t-cell.f7"
+  ],
+  "explanation": "The Th1 response produces interferon-gamma, which boosts the bacteria-killing activity of macrophages. The Th2 response releases IL-4, IL-5 and IL-13, which support IgE-producing B cells and the recruitment of mast cells and eosinophils. The Th17 response is marked by IL-17 family cytokines and is associated with ongoing inflammation.",
+  "source": "authored"
+ },
+ {
+  "id": "match.immun",
+  "type": "match",
+  "stem": "Match each term to an example.",
+  "pairs": [
+   {
+    "left": "Passive immunization",
+    "right": "Antibodies passed across the placenta"
+   },
+   {
+    "left": "Active immunization",
+    "right": "Making antibodies after vaccination"
+   }
+  ],
+  "entryIds": [
+   "immunization"
+  ],
+  "factIds": [
+   "immunization.f1",
+   "immunization.f2"
+  ],
+  "explanation": "In passive immunization, antibodies already made by one individual are given to another, as happens across the placenta. Active immunization is the production of antibodies after exposure to an antigen, through natural infection or vaccination.",
+  "source": "authored"
+ },
+ {
+  "id": "label.antigen-presentation",
+  "type": "labelDiagram",
+  "stem": "Label the numbered parts: Antigen presentation: MHC class I and class II",
+  "diagramId": "antigen-presentation",
+  "entryIds": [
+   "antigen-presentation",
+   "mhc-class-i",
+   "mhc-class-ii",
+   "t-cell-receptor"
+  ],
+  "factIds": [
+   "mhc-class-i.f1",
+   "mhc-class-i.f2",
+   "mhc-class-i.f3",
+   "mhc-class-ii.f1",
+   "mhc-class-ii.f2",
+   "mhc-class-ii.f3",
+   "t-cell-receptor.f1",
+   "antigen-presentation.f1"
+  ],
+  "explanation": "MHC class I molecules are found on all nucleated cells. MHC class I presents endogenous (intracellular) peptides. CD8+ cytotoxic T cells are activated by peptide bound to MHC class I. MHC class II molecules are found only on certain immune cells, including macrophages, dendritic cells and B cells. MHC class II presents exogenous (extracellular) peptides. CD4+ helper T cells recognize antigen bound to MHC class II. T cells express antigen-binding T cell receptors on their membrane. MHC molecules display peptides when a cell is infected from within or has phagocytosed foreign material.",
+  "source": "authored"
+ },
+ {
+  "id": "label.b-cell-activation",
+  "type": "labelDiagram",
+  "stem": "Label the numbered parts: B cell activation",
+  "diagramId": "b-cell-activation",
+  "entryIds": [
+   "antibody",
+   "b-cell",
+   "memory-b-cell",
+   "plasma-cell"
+  ],
+  "factIds": [
+   "b-cell.f3",
+   "b-cell.f4",
+   "b-cell.f6",
+   "plasma-cell.f1",
+   "plasma-cell.f2",
+   "memory-b-cell.f1",
+   "antibody.f1"
+  ],
+  "explanation": "Unlike T cells, B cells can recognize antigen directly, without antigen-presenting cells. Activated B cells proliferate and differentiate into plasma cells or memory B cells. Cytokines from nearby helper T cells help a B cell multiply and influence which type of antibody it will make. Plasma cells are antibody-secreting cells that differentiate from activated B cells. Plasma cells produce large amounts of antibody that enters the circulation and tissues. After an infection, long-lived memory B cells remain and keep their antigen receptors. Antibodies are produced by B cells.",
+  "source": "authored"
+ },
+ {
+  "id": "label.hypersensitivity-types",
+  "type": "labelDiagram",
+  "stem": "Label the numbered parts: Four types of hypersensitivity",
+  "diagramId": "hypersensitivity-types",
+  "entryIds": [
+   "basophil",
+   "hypersensitivity",
+   "mast-cell"
+  ],
+  "factIds": [
+   "hypersensitivity.f2",
+   "hypersensitivity.f3",
+   "hypersensitivity.f4",
+   "hypersensitivity.f5",
+   "hypersensitivity.f6",
+   "mast-cell.f4",
+   "basophil.f4",
+   "hypersensitivity.f7",
+   "hypersensitivity.f8",
+   "hypersensitivity.f9"
+  ],
+  "explanation": "The four types are immediate (I), cytotoxic or antibody-dependent (II), immune complex (III) and delayed-type (IV). Type I is an IgE-mediated allergic reaction on re-exposure to an allergen. Type II involves IgG and IgM binding the body's own cell-surface molecules and activating complement. Type III involves immune complexes with soluble proteins that deposit in tissues. Type IV is driven by T cells and monocytes or macrophages, not antibodies. In type I hypersensitivity, IgE bound to mast cells is cross-linked by an allergen and the cells release mediators such as histamine. In type I hypersensitivity, IgE binds receptors on blood basophils and sensitizes them. In type II, the complement that gets activated can lead to cells being coated, red blood cells clumping, and cells bursting. Deposited immune complexes in type III can set off complement, inflammation, an influx of neutrophils and release from mast cells. In type IV, overstimulated T cells and macrophages release cytokines that damage tissue.",
+  "source": "authored"
+ },
+ {
+  "id": "label.innate-vs-adaptive",
+  "type": "labelDiagram",
+  "stem": "Label the numbered parts: Innate and adaptive immunity",
+  "diagramId": "innate-vs-adaptive",
+  "entryIds": [
+   "adaptive-immunity",
+   "dendritic-cell",
+   "innate-immunity",
+   "plasma-cell"
+  ],
+  "factIds": [
+   "innate-immunity.f1",
+   "innate-immunity.f2",
+   "innate-immunity.f4",
+   "adaptive-immunity.f1",
+   "adaptive-immunity.f2",
+   "adaptive-immunity.f4",
+   "dendritic-cell.f2",
+   "dendritic-cell.f3",
+   "plasma-cell.f2"
+  ],
+  "explanation": "Innate immunity is an antigen-independent defence used immediately or within hours of meeting an antigen. The innate response has no immunologic memory. The innate response involves phagocytes (neutrophils and macrophages), mast cells, basophils, eosinophils, dendritic cells, natural killer cells, innate lymphoid cells and complement. Adaptive immunity is antigen-specific and has a lag between exposure and maximal response. Memory lets adaptive immunity respond faster and more efficiently on later exposure. The cells of adaptive immunity include antigen-specific T cells, and B cells that differentiate into antibody-producing plasma cells. Dendritic cells act as messengers between innate and adaptive immunity. T cells usually depend on dendritic cells to present antigen to them, although other cell types can also do this. Plasma cells produce large amounts of antibody that enters the circulation and tissues.",
+  "source": "authored"
+ },
+ {
+  "id": "label.t-cell-journey",
+  "type": "labelDiagram",
+  "stem": "Label the numbered parts: T cell development and activation",
+  "diagramId": "t-cell-journey",
+  "entryIds": [
+   "antigen-presentation",
+   "dendritic-cell",
+   "t-cell"
+  ],
+  "factIds": [
+   "t-cell.f1",
+   "t-cell.f2",
+   "t-cell.f5",
+   "t-cell.f6",
+   "t-cell.f4",
+   "dendritic-cell.f3",
+   "antigen-presentation.f2"
+  ],
+  "explanation": "The T cell lineage starts with blood-forming (hematopoietic) stem cells of the marrow. T cells migrate to the thymus, where they mature. During development, T cells that would react to the body's own antigens are largely eliminated. T cells circulate through lymph and blood and gather with antigen-presenting cells in lymph nodes. A T cell is activated when an antigen-presenting cell displays the right peptide on its MHC molecules. T cells usually depend on dendritic cells to present antigen to them, although other cell types can also do this. Antigen presentation stimulates T cells to differentiate mainly into cytotoxic T cells or helper T cells.",
+  "source": "authored"
+ }
+]

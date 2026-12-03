@@ -24,13 +24,16 @@ class MainFlutterWindow: NSWindow {
     let saveChannel = FlutterMethodChannel(
       name: "immunoatlas/save", binaryMessenger: flutterViewController.engine.binaryMessenger)
     saveChannel.setMethodCallHandler { [weak self] call, result in
-      guard call.method == "choosePngPath", let window = self else {
+      guard call.method == "choosePath", let window = self else {
         result(FlutterMethodNotImplemented)
         return
       }
       let panel = NSSavePanel()
-      panel.nameFieldStringValue = call.arguments as? String ?? "diagram.png"
-      panel.allowedContentTypes = [.png]
+      let name = call.arguments as? String ?? "export.png"
+      panel.nameFieldStringValue = name
+      if let type = UTType(filenameExtension: (name as NSString).pathExtension) {
+        panel.allowedContentTypes = [type]
+      }
       panel.beginSheetModal(for: window) { response in
         result(response == .OK ? panel.url?.path : nil)
       }

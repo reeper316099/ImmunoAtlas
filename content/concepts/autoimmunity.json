@@ -1,0 +1,43 @@
+{
+  "id": "autoimmunity",
+  "type": "disorderConcept",
+  "title": "Autoimmunity",
+  "aliases": [],
+  "oneLine": {
+    "text": "An abnormal immune response to the body's own tissue.",
+    "factIds": [
+      "autoimmunity.f1"
+    ]
+  },
+  "summary": {
+    "text": "It involves loss of normal balance, with self-reactive T cells, autoantibodies and inflammation.",
+    "factIds": [
+      "autoimmunity.f1",
+      "autoimmunity.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "autoimmunity.f1",
+      "statement": "Autoimmunity is a loss of normal immune balance that produces an abnormal response to the body's own tissue.",
+      "citations": [
+        "marshall-autoimmunity"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "autoimmunity.f2",
+      "statement": "Its hallmarks are self-reactive T cells, autoantibodies and inflammation.",
+      "citations": [
+        "marshall-autoimmunity"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [],
+  "tags": [
+    "disease"
+  ],
+  "status": "draft"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "dendritic-cell",
+  "type": "cell",
+  "title": "Dendritic cell",
+  "aliases": [
+    "DC"
+  ],
+  "oneLine": {
+    "text": "An antigen-presenting cell that links innate and adaptive immunity.",
+    "factIds": [
+      "dendritic-cell.f1",
+      "dendritic-cell.f2"
+    ]
+  },
+  "summary": {
+    "text": "Dendritic cells take up material by phagocytosis and present it to T cells, which starts the adaptive response.",
+    "factIds": [
+      "dendritic-cell.f1",
+      "dendritic-cell.f3"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "dendritic-cell.f1",
+      "statement": "Dendritic cells phagocytose and act as antigen-presenting cells.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "dendritic-cell.f2",
+      "statement": "Dendritic cells act as messengers between innate and adaptive immunity.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "dendritic-cell.f3",
+      "statement": "T cells usually depend on dendritic cells to present antigen to them, although other cell types can also do this.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "dendritic-cell.f4",
+      "statement": "Dendritic cells carry MHC class II molecules.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "presentsTo",
+      "target": "t-cell",
+      "factIds": [
+        "dendritic-cell.f3"
+      ]
+    },
+    {
+      "type": "partOf",
+      "target": "innate-immunity",
+      "factIds": [
+        "innate-immunity.f4"
+      ]
+    }
+  ],
+  "tags": [
+    "innate",
+    "phagocyte",
+    "antigen-presenting"
+  ],
+  "status": "draft",
+  "ontologyId": "CL:0000451"
+}

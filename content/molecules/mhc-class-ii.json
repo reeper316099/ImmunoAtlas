@@ -1,0 +1,73 @@
+{
+  "id": "mhc-class-ii",
+  "type": "molecule",
+  "title": "MHC class II",
+  "aliases": [
+    "MHC II",
+    "MHC-II"
+  ],
+  "oneLine": {
+    "text": "Shows peptides taken from outside the cell, to helper T cells.",
+    "factIds": [
+      "mhc-class-ii.f2",
+      "mhc-class-ii.f3"
+    ]
+  },
+  "summary": {
+    "text": "MHC class II is found on antigen-presenting cells and displays peptides from material they took in.",
+    "factIds": [
+      "mhc-class-ii.f1",
+      "mhc-class-ii.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "mhc-class-ii.f1",
+      "statement": "MHC class II molecules are found only on certain immune cells, including macrophages, dendritic cells and B cells.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": true,
+      "note": "The wording 'only certain immune cells' is the source's general rule.",
+      "differs": "The same article also lists fibroblasts and epithelial cells among antigen-presenting cells. We have not resolved this with a second source."
+    },
+    {
+      "id": "mhc-class-ii.f2",
+      "statement": "MHC class II presents exogenous (extracellular) peptides.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "mhc-class-ii.f3",
+      "statement": "CD4+ helper T cells recognize antigen bound to MHC class II.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "mhc-class-ii.f4",
+      "statement": "In humans, class II includes HLA-DP, HLA-DQ and HLA-DR.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "presentsTo",
+      "target": "helper-t-cell",
+      "factIds": [
+        "mhc-class-ii.f3"
+      ]
+    }
+  ],
+  "tags": [
+    "antigen-presentation"
+  ],
+  "status": "draft"
+}

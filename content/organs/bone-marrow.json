@@ -1,0 +1,44 @@
+{
+  "id": "bone-marrow",
+  "type": "organ",
+  "title": "Bone marrow",
+  "aliases": [],
+  "oneLine": {
+    "text": "Where T and B cells originate.",
+    "factIds": [
+      "bone-marrow.f1",
+      "bone-marrow.f2"
+    ]
+  },
+  "summary": {
+    "text": "Hematopoietic stem cells in the bone marrow give rise to T and B cells.",
+    "factIds": [
+      "bone-marrow.f1",
+      "bone-marrow.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "bone-marrow.f1",
+      "statement": "T cells come from stem cells in the bone marrow and then migrate elsewhere to mature.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "bone-marrow.f2",
+      "statement": "B cells arise in the bone marrow and leave it after maturing.",
+      "citations": [
+        "marshall-bcells"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [],
+  "tags": [
+    "lymphoid-organ"
+  ],
+  "status": "draft"
+}

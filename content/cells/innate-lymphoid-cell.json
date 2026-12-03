@@ -1,0 +1,63 @@
+{
+  "id": "innate-lymphoid-cell",
+  "type": "cell",
+  "title": "Innate lymphoid cell",
+  "aliases": [
+    "ILC"
+  ],
+  "oneLine": {
+    "text": "A cytokine-producing cell with a mainly regulatory role.",
+    "factIds": [
+      "innate-lymphoid-cell.f1",
+      "innate-lymphoid-cell.f2"
+    ]
+  },
+  "summary": {
+    "text": "Innate lymphoid cells release cytokines that steer the local immune response.",
+    "factIds": [
+      "innate-lymphoid-cell.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "innate-lymphoid-cell.f1",
+      "statement": "Innate lymphoid cells play a more regulatory role.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "innate-lymphoid-cell.f2",
+      "statement": "Depending on their type (ILC-1, ILC-2 or ILC-3), innate lymphoid cells selectively produce cytokines such as IL-4, interferon-gamma and IL-17.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": true,
+      "note": "Which type makes which cytokine is not broken down here."
+    }
+  ],
+  "relations": [
+    {
+      "type": "partOf",
+      "target": "innate-immunity",
+      "factIds": [
+        "innate-immunity.f4"
+      ]
+    },
+    {
+      "type": "produces",
+      "target": "cytokine",
+      "factIds": [
+        "innate-lymphoid-cell.f2"
+      ]
+    }
+  ],
+  "tags": [
+    "innate",
+    "lymphocyte"
+  ],
+  "status": "draft",
+  "ontologyId": "CL:0001065"
+}

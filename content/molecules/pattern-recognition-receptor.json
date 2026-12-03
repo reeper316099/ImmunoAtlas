@@ -1,0 +1,55 @@
+{
+  "id": "pattern-recognition-receptor",
+  "type": "molecule",
+  "title": "Pattern recognition receptor",
+  "aliases": [
+    "PRR",
+    "PAMP receptor"
+  ],
+  "oneLine": {
+    "text": "Detects structures shared by many pathogens.",
+    "factIds": [
+      "pattern-recognition-receptor.f1"
+    ]
+  },
+  "summary": {
+    "text": "These receptors let certain immune cells respond fast to common pathogen-associated patterns.",
+    "factIds": [
+      "pattern-recognition-receptor.f1",
+      "pattern-recognition-receptor.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "pattern-recognition-receptor.f1",
+      "statement": "Innate immunity relies on pattern recognition receptors, which let a limited range of immune cells detect pathogen-associated molecular patterns (PAMPs).",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "pattern-recognition-receptor.f2",
+      "statement": "Examples of PAMPs include bacterial lipopolysaccharide and double-stranded RNA made during viral infection.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "partOf",
+      "target": "innate-immunity",
+      "factIds": [
+        "pattern-recognition-receptor.f1"
+      ]
+    }
+  ],
+  "tags": [
+    "receptor",
+    "innate"
+  ],
+  "status": "draft"
+}

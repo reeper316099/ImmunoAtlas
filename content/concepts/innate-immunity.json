@@ -1,0 +1,62 @@
+{
+  "id": "innate-immunity",
+  "type": "concept",
+  "title": "Innate immunity",
+  "aliases": [],
+  "oneLine": {
+    "text": "The fast, antigen-independent first line of defence.",
+    "factIds": [
+      "innate-immunity.f1",
+      "innate-immunity.f2"
+    ]
+  },
+  "summary": {
+    "text": "Innate immunity acts within hours and has no memory.",
+    "factIds": [
+      "innate-immunity.f1",
+      "innate-immunity.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "innate-immunity.f1",
+      "statement": "Innate immunity is an antigen-independent defence used immediately or within hours of meeting an antigen.",
+      "citations": [
+        "marshall-background"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "innate-immunity.f2",
+      "statement": "The innate response has no immunologic memory.",
+      "citations": [
+        "marshall-background"
+      ],
+      "simplified": true,
+      "note": "This is the source's contrast with adaptive immunity; it discusses no exceptions."
+    },
+    {
+      "id": "innate-immunity.f3",
+      "statement": "Innate defences include anatomic, physiologic, phagocytic and inflammatory barriers.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "innate-immunity.f4",
+      "statement": "The innate response involves phagocytes (neutrophils and macrophages), mast cells, basophils, eosinophils, dendritic cells, natural killer cells, innate lymphoid cells and complement.",
+      "citations": [
+        "marshall-innate",
+        "marshall-conclusion"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [],
+  "tags": [
+    "overview"
+  ],
+  "status": "draft"
+}

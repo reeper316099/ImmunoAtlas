@@ -1,0 +1,46 @@
+{
+  "id": "antigen-presentation",
+  "type": "process",
+  "title": "Antigen presentation",
+  "aliases": [],
+  "oneLine": {
+    "text": "Showing antigen fragments on MHC to T cells.",
+    "factIds": [
+      "antigen-presentation.f1"
+    ]
+  },
+  "summary": {
+    "text": "A cell displays peptides on MHC molecules; a T cell with a matching receptor can then be activated.",
+    "factIds": [
+      "antigen-presentation.f1",
+      "antigen-presentation.f2",
+      "t-cell.f4"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "antigen-presentation.f1",
+      "statement": "MHC molecules display peptides when a cell is infected from within or has phagocytosed foreign material.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": true,
+      "note": "How peptides are cut up and loaded onto MHC is not covered."
+    },
+    {
+      "id": "antigen-presentation.f2",
+      "statement": "Antigen presentation stimulates T cells to differentiate mainly into cytotoxic T cells or helper T cells.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [],
+  "tags": [
+    "antigen-presentation",
+    "adaptive"
+  ],
+  "status": "draft"
+}

@@ -1,36 +1,2536 @@
 {
- "citations": [],
- "entries": [],
+ "citations": [
+  {
+   "key": "marshall-adaptive",
+   "source": "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology",
+   "locator": "Adaptive immunity",
+   "accessed": "2026-12-02",
+   "license": "CC BY 4.0",
+   "url": "https://europepmc.org/article/PMC/PMC6156898"
+  },
+  {
+   "key": "marshall-antibody",
+   "source": "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology",
+   "locator": "Antibody-mediated vs. cell-mediated immunity",
+   "accessed": "2026-12-02",
+   "license": "CC BY 4.0",
+   "url": "https://europepmc.org/article/PMC/PMC6156898"
+  },
+  {
+   "key": "marshall-autoimmunity",
+   "source": "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology",
+   "locator": "Immunopathology: Autoimmunity",
+   "accessed": "2026-12-02",
+   "license": "CC BY 4.0",
+   "url": "https://europepmc.org/article/PMC/PMC6156898"
+  },
+  {
+   "key": "marshall-background",
+   "source": "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology",
+   "locator": "The immune system: innate and adaptive immunity",
+   "accessed": "2026-12-02",
+   "license": "CC BY 4.0",
+   "url": "https://europepmc.org/article/PMC/PMC6156898"
+  },
+  {
+   "key": "marshall-bcells",
+   "source": "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology",
+   "locator": "B cells",
+   "accessed": "2026-12-02",
+   "license": "CC BY 4.0",
+   "url": "https://europepmc.org/article/PMC/PMC6156898"
+  },
+  {
+   "key": "marshall-conclusion",
+   "source": "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology",
+   "locator": "Conclusion",
+   "accessed": "2026-12-02",
+   "license": "CC BY 4.0",
+   "url": "https://europepmc.org/article/PMC/PMC6156898"
+  },
+  {
+   "key": "marshall-hypersensitivity",
+   "source": "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology",
+   "locator": "Immunopathology: Hypersensitivity reactions",
+   "accessed": "2026-12-02",
+   "license": "CC BY 4.0",
+   "url": "https://europepmc.org/article/PMC/PMC6156898"
+  },
+  {
+   "key": "marshall-immunization",
+   "source": "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology",
+   "locator": "Passive vs. active immunization",
+   "accessed": "2026-12-02",
+   "license": "CC BY 4.0",
+   "url": "https://europepmc.org/article/PMC/PMC6156898"
+  },
+  {
+   "key": "marshall-immunodeficiency",
+   "source": "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology",
+   "locator": "Immunopathology: Immunodeficiency",
+   "accessed": "2026-12-02",
+   "license": "CC BY 4.0",
+   "url": "https://europepmc.org/article/PMC/PMC6156898"
+  },
+  {
+   "key": "marshall-inflammation",
+   "source": "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology",
+   "locator": "Immunopathology: Inflammation",
+   "accessed": "2026-12-02",
+   "license": "CC BY 4.0",
+   "url": "https://europepmc.org/article/PMC/PMC6156898"
+  },
+  {
+   "key": "marshall-innate",
+   "source": "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology",
+   "locator": "Innate immunity",
+   "accessed": "2026-12-02",
+   "license": "CC BY 4.0",
+   "url": "https://europepmc.org/article/PMC/PMC6156898"
+  },
+  {
+   "key": "marshall-tcells",
+   "source": "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology",
+   "locator": "T cells and APCs",
+   "accessed": "2026-12-02",
+   "license": "CC BY 4.0",
+   "url": "https://europepmc.org/article/PMC/PMC6156898"
+  }
+ ],
+ "entries": [
+  {
+   "id": "b-cell",
+   "type": "cell",
+   "title": "B cell",
+   "aliases": [
+    "B lymphocyte"
+   ],
+   "oneLine": {
+    "text": "The cell line that makes antibodies.",
+    "factIds": [
+     "b-cell.f2"
+    ]
+   },
+   "summary": {
+    "text": "B cells recognize antigen directly. When activated they multiply and become plasma cells or memory B cells.",
+    "factIds": [
+     "b-cell.f3",
+     "b-cell.f4"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "b-cell.f1",
+     "statement": "B cells originate in the bone marrow from hematopoietic stem cells and, once mature, exit the marrow with their own antigen receptor on the surface.",
+     "citations": [
+      "marshall-bcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "b-cell.f2",
+     "statement": "The main function of B cells is producing antibodies, which requires further differentiation.",
+     "citations": [
+      "marshall-bcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "b-cell.f3",
+     "statement": "Unlike T cells, B cells can recognize antigen directly, without antigen-presenting cells.",
+     "citations": [
+      "marshall-bcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "b-cell.f4",
+     "statement": "Activated B cells proliferate and differentiate into plasma cells or memory B cells.",
+     "citations": [
+      "marshall-bcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "b-cell.f5",
+     "statement": "Under some circumstances B cells can act as antigen-presenting cells.",
+     "citations": [
+      "marshall-bcells"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "derivesFrom",
+     "target": "hematopoietic-stem-cell",
+     "factIds": [
+      "b-cell.f1"
+     ]
+    },
+    {
+     "type": "presentsTo",
+     "target": "t-cell",
+     "factIds": [
+      "b-cell.f5"
+     ]
+    },
+    {
+     "type": "partOf",
+     "target": "adaptive-immunity",
+     "factIds": [
+      "adaptive-immunity.f4"
+     ]
+    }
+   ],
+   "tags": [
+    "adaptive",
+    "lymphocyte",
+    "antigen-presenting"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0000236"
+  },
+  {
+   "id": "basophil",
+   "type": "cell",
+   "title": "Basophil",
+   "aliases": [],
+   "oneLine": {
+    "text": "A circulating cell that shares many features with mast cells.",
+    "factIds": [
+     "basophil.f1",
+     "basophil.f2"
+    ]
+   },
+   "summary": {
+    "text": "Basophils circulate in the blood and, like mast cells, help start acute inflammation.",
+    "factIds": [
+     "basophil.f1",
+     "basophil.f2",
+     "basophil.f3"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "basophil.f1",
+     "statement": "Basophils share many features with mast cells.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "basophil.f2",
+     "statement": "Basophils reside in the circulation.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "basophil.f3",
+     "statement": "Basophils help initiate acute inflammatory responses, such as those in allergy and asthma.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "basophil.f4",
+     "statement": "In type I hypersensitivity, IgE binds receptors on blood basophils and sensitizes them.",
+     "citations": [
+      "marshall-hypersensitivity"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "partOf",
+     "target": "innate-immunity",
+     "factIds": [
+      "innate-immunity.f4"
+     ]
+    }
+   ],
+   "tags": [
+    "innate",
+    "disease",
+    "granulocyte"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0000767"
+  },
+  {
+   "id": "cytotoxic-t-cell",
+   "type": "cell",
+   "title": "Cytotoxic T cell",
+   "aliases": [
+    "CD8+ T cell",
+    "CD8 T cell"
+   ],
+   "oneLine": {
+    "text": "A CD8+ T cell that destroys infected and tumour cells.",
+    "factIds": [
+     "cytotoxic-t-cell.f1"
+    ]
+   },
+   "summary": {
+    "text": "Cytotoxic T cells recognize peptides on MHC class I and cause the target cell to die by apoptosis. A few remain as memory cells.",
+    "factIds": [
+     "cytotoxic-t-cell.f2",
+     "cytotoxic-t-cell.f3",
+     "cytotoxic-t-cell.f4"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "cytotoxic-t-cell.f1",
+     "statement": "CD8+ cytotoxic T cells mainly destroy cells infected by agents such as viruses, and tumour cells that express suitable antigens.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "cytotoxic-t-cell.f2",
+     "statement": "Cytotoxic T cells are activated when their receptor engages peptide bound to MHC class I.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "cytotoxic-t-cell.f3",
+     "statement": "Effector cytotoxic T cells release substances that induce apoptosis in target cells.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "cytotoxic-t-cell.f4",
+     "statement": "After an infection resolves most effector cells die, but a few remain as memory cells.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "derivesFrom",
+     "target": "t-cell",
+     "factIds": [
+      "antigen-presentation.f2"
+     ]
+    },
+    {
+     "type": "partOf",
+     "target": "adaptive-immunity",
+     "factIds": [
+      "adaptive-immunity.f4",
+      "antigen-presentation.f2"
+     ]
+    }
+   ],
+   "tags": [
+    "adaptive",
+    "lymphocyte",
+    "disease"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0000910"
+  },
+  {
+   "id": "dendritic-cell",
+   "type": "cell",
+   "title": "Dendritic cell",
+   "aliases": [
+    "DC"
+   ],
+   "oneLine": {
+    "text": "An antigen-presenting cell that links innate and adaptive immunity.",
+    "factIds": [
+     "dendritic-cell.f1",
+     "dendritic-cell.f2"
+    ]
+   },
+   "summary": {
+    "text": "Dendritic cells take up material by phagocytosis and present it to T cells, which starts the adaptive response.",
+    "factIds": [
+     "dendritic-cell.f1",
+     "dendritic-cell.f3"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "dendritic-cell.f1",
+     "statement": "Dendritic cells phagocytose and act as antigen-presenting cells.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "dendritic-cell.f2",
+     "statement": "Dendritic cells act as messengers between innate and adaptive immunity.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "dendritic-cell.f3",
+     "statement": "T cells usually depend on dendritic cells to present antigen to them, although other cell types can also do this.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "dendritic-cell.f4",
+     "statement": "Dendritic cells carry MHC class II molecules.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "presentsTo",
+     "target": "t-cell",
+     "factIds": [
+      "dendritic-cell.f3"
+     ]
+    },
+    {
+     "type": "partOf",
+     "target": "innate-immunity",
+     "factIds": [
+      "innate-immunity.f4"
+     ]
+    }
+   ],
+   "tags": [
+    "innate",
+    "phagocyte",
+    "antigen-presenting"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0000451"
+  },
+  {
+   "id": "eosinophil",
+   "type": "cell",
+   "title": "Eosinophil",
+   "aliases": [],
+   "oneLine": {
+    "text": "A granulocyte important against large parasites.",
+    "factIds": [
+     "eosinophil.f1",
+     "eosinophil.f2"
+    ]
+   },
+   "summary": {
+    "text": "Eosinophils can phagocytose and help destroy parasites too large to engulf. They are also involved in allergy.",
+    "factIds": [
+     "eosinophil.f1",
+     "eosinophil.f2",
+     "eosinophil.f3"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "eosinophil.f1",
+     "statement": "Eosinophils are granulocytes with phagocytic properties.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "eosinophil.f2",
+     "statement": "Parasites are frequently too big for phagocytosis, and eosinophils are important in destroying them.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "eosinophil.f3",
+     "statement": "With mast cells and basophils, eosinophils help control mechanisms linked to allergy and asthma.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "partOf",
+     "target": "innate-immunity",
+     "factIds": [
+      "innate-immunity.f4"
+     ]
+    }
+   ],
+   "tags": [
+    "innate",
+    "disease",
+    "granulocyte"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0000771"
+  },
+  {
+   "id": "helper-t-cell",
+   "type": "cell",
+   "title": "Helper T cell",
+   "aliases": [
+    "CD4+ T cell",
+    "T helper cell",
+    "Th cell"
+   ],
+   "oneLine": {
+    "text": "A CD4+ T cell that directs other immune cells.",
+    "factIds": [
+     "helper-t-cell.f1",
+     "helper-t-cell.f2"
+    ]
+   },
+   "summary": {
+    "text": "Helper T cells recognize antigen on MHC class II and release cytokines that shape the response. Th1, Th2 and Th17 are common response types.",
+    "factIds": [
+     "helper-t-cell.f3",
+     "helper-t-cell.f4"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "helper-t-cell.f1",
+     "statement": "CD4+ helper T cells help establish and maximize immune responses.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "helper-t-cell.f2",
+     "statement": "Helper T cells do not kill infected cells themselves; they direct other cells to do so.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": true,
+     "note": "Stated as a general rule; the source does not discuss exceptions."
+    },
+    {
+     "id": "helper-t-cell.f3",
+     "statement": "Helper T cells are activated by recognizing antigen bound to MHC class II molecules.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "helper-t-cell.f4",
+     "statement": "The most frequent helper T cell response types are Th1, Th2 and Th17.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": true,
+     "note": "Only the three response types the source calls most frequent are named."
+    },
+    {
+     "id": "helper-t-cell.f5",
+     "statement": "The Th1 response produces interferon-gamma, which boosts the bacteria-killing activity of macrophages.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "helper-t-cell.f6",
+     "statement": "The Th2 response releases IL-4, IL-5 and IL-13, which support IgE-producing B cells and the recruitment of mast cells and eosinophils.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "helper-t-cell.f7",
+     "statement": "The Th17 response is marked by IL-17 family cytokines and is associated with ongoing inflammation.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "derivesFrom",
+     "target": "t-cell",
+     "factIds": [
+      "antigen-presentation.f2"
+     ]
+    },
+    {
+     "type": "activates",
+     "target": "macrophage",
+     "factIds": [
+      "helper-t-cell.f5"
+     ]
+    },
+    {
+     "type": "produces",
+     "target": "cytokine",
+     "factIds": [
+      "helper-t-cell.f6"
+     ]
+    },
+    {
+     "type": "partOf",
+     "target": "adaptive-immunity",
+     "factIds": [
+      "adaptive-immunity.f4",
+      "antigen-presentation.f2"
+     ]
+    }
+   ],
+   "tags": [
+    "adaptive",
+    "lymphocyte"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0000912"
+  },
+  {
+   "id": "hematopoietic-stem-cell",
+   "type": "cell",
+   "title": "Hematopoietic stem cell",
+   "aliases": [
+    "HSC"
+   ],
+   "oneLine": {
+    "text": "A bone marrow stem cell from which T and B cells come.",
+    "factIds": [
+     "hematopoietic-stem-cell.f1",
+     "hematopoietic-stem-cell.f2"
+    ]
+   },
+   "summary": {
+    "text": "This entry covers only the part of the story in the current source: the origin of T and B cells.",
+    "factIds": [
+     "hematopoietic-stem-cell.f1",
+     "hematopoietic-stem-cell.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "hematopoietic-stem-cell.f1",
+     "statement": "In the bone marrow, hematopoietic stem cells are the origin of T cells.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "hematopoietic-stem-cell.f2",
+     "statement": "In the bone marrow, hematopoietic stem cells are also the origin of B cells.",
+     "citations": [
+      "marshall-bcells"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "locatedIn",
+     "target": "bone-marrow",
+     "factIds": [
+      "hematopoietic-stem-cell.f1",
+      "hematopoietic-stem-cell.f2"
+     ]
+    }
+   ],
+   "tags": [
+    "progenitor"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0000037"
+  },
+  {
+   "id": "innate-lymphoid-cell",
+   "type": "cell",
+   "title": "Innate lymphoid cell",
+   "aliases": [
+    "ILC"
+   ],
+   "oneLine": {
+    "text": "A cytokine-producing cell with a mainly regulatory role.",
+    "factIds": [
+     "innate-lymphoid-cell.f1",
+     "innate-lymphoid-cell.f2"
+    ]
+   },
+   "summary": {
+    "text": "Innate lymphoid cells release cytokines that steer the local immune response.",
+    "factIds": [
+     "innate-lymphoid-cell.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "innate-lymphoid-cell.f1",
+     "statement": "Innate lymphoid cells play a more regulatory role.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "innate-lymphoid-cell.f2",
+     "statement": "Depending on their type (ILC-1, ILC-2 or ILC-3), innate lymphoid cells selectively produce cytokines such as IL-4, interferon-gamma and IL-17.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": true,
+     "note": "Which type makes which cytokine is not broken down here."
+    }
+   ],
+   "relations": [
+    {
+     "type": "partOf",
+     "target": "innate-immunity",
+     "factIds": [
+      "innate-immunity.f4"
+     ]
+    },
+    {
+     "type": "produces",
+     "target": "cytokine",
+     "factIds": [
+      "innate-lymphoid-cell.f2"
+     ]
+    }
+   ],
+   "tags": [
+    "innate",
+    "lymphocyte"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0001065"
+  },
+  {
+   "id": "macrophage",
+   "type": "cell",
+   "title": "Macrophage",
+   "aliases": [],
+   "oneLine": {
+    "text": "A long-lived phagocyte that can also present antigen to T cells.",
+    "factIds": [
+     "macrophage.f1",
+     "macrophage.f2",
+     "macrophage.f3"
+    ]
+   },
+   "summary": {
+    "text": "Macrophages engulf and kill microbes and also show antigen fragments to T cells, linking innate and adaptive responses.",
+    "factIds": [
+     "macrophage.f1",
+     "macrophage.f3"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "macrophage.f1",
+     "statement": "Macrophages are phagocytes: they engulf microbes and kill them by several routes.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "macrophage.f2",
+     "statement": "Macrophages are long-lived cells.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "macrophage.f3",
+     "statement": "Macrophages take part in presenting antigen to T cells.",
+     "citations": [
+      "marshall-innate",
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "macrophage.f4",
+     "statement": "Macrophages are among the cells that carry MHC class II molecules.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "partOf",
+     "target": "innate-immunity",
+     "factIds": [
+      "innate-immunity.f4"
+     ]
+    },
+    {
+     "type": "presentsTo",
+     "target": "t-cell",
+     "factIds": [
+      "macrophage.f3"
+     ]
+    }
+   ],
+   "tags": [
+    "innate",
+    "phagocyte",
+    "antigen-presenting"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0000235"
+  },
+  {
+   "id": "mast-cell",
+   "type": "cell",
+   "title": "Mast cell",
+   "aliases": [],
+   "oneLine": {
+    "text": "A tissue cell that helps start acute inflammation.",
+    "factIds": [
+     "mast-cell.f1",
+     "mast-cell.f2"
+    ]
+   },
+   "summary": {
+    "text": "Mast cells sit in tissues, react early to infection or injury, and take part in allergic responses.",
+    "factIds": [
+     "mast-cell.f1",
+     "mast-cell.f2",
+     "mast-cell.f3",
+     "mast-cell.f4"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "mast-cell.f1",
+     "statement": "Mast cells help initiate acute inflammatory responses, such as those in allergy and asthma.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "mast-cell.f2",
+     "statement": "Mast cells generally live in connective tissue around blood vessels and are especially common at mucosal surfaces.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "mast-cell.f3",
+     "statement": "Mast cells act as sentinels and release cytokines early in response to infection or injury.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "mast-cell.f4",
+     "statement": "In type I hypersensitivity, IgE bound to mast cells is cross-linked by an allergen and the cells release mediators such as histamine.",
+     "citations": [
+      "marshall-hypersensitivity"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "partOf",
+     "target": "innate-immunity",
+     "factIds": [
+      "innate-immunity.f4"
+     ]
+    },
+    {
+     "type": "produces",
+     "target": "cytokine",
+     "factIds": [
+      "mast-cell.f3"
+     ]
+    }
+   ],
+   "tags": [
+    "innate",
+    "disease"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0000097"
+  },
+  {
+   "id": "memory-b-cell",
+   "type": "cell",
+   "title": "Memory B cell",
+   "aliases": [],
+   "oneLine": {
+    "text": "A long-lived B cell that answers quickly on re-exposure.",
+    "factIds": [
+     "memory-b-cell.f1",
+     "memory-b-cell.f2"
+    ]
+   },
+   "summary": {
+    "text": "Memory B cells persist after an infection and respond fast if the same antigen returns.",
+    "factIds": [
+     "memory-b-cell.f1",
+     "memory-b-cell.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "memory-b-cell.f1",
+     "statement": "After an infection, long-lived memory B cells remain and keep their antigen receptors.",
+     "citations": [
+      "marshall-bcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "memory-b-cell.f2",
+     "statement": "On re-exposure, memory B cells can respond quickly by producing antibodies.",
+     "citations": [
+      "marshall-bcells"
+     ],
+     "simplified": true,
+     "note": "The steps between re-exposure and antibody release are not shown."
+    }
+   ],
+   "relations": [
+    {
+     "type": "derivesFrom",
+     "target": "b-cell",
+     "factIds": [
+      "b-cell.f4"
+     ]
+    },
+    {
+     "type": "partOf",
+     "target": "adaptive-immunity",
+     "factIds": [
+      "adaptive-immunity.f4",
+      "b-cell.f4"
+     ]
+    }
+   ],
+   "tags": [
+    "adaptive",
+    "lymphocyte"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0000787"
+  },
+  {
+   "id": "natural-killer-cell",
+   "type": "cell",
+   "title": "Natural killer cell",
+   "aliases": [
+    "NK cell"
+   ],
+   "oneLine": {
+    "text": "Destroys virus-infected cells and helps reject tumours.",
+    "factIds": [
+     "natural-killer-cell.f1"
+    ]
+   },
+   "summary": {
+    "text": "Natural killer cells kill target cells with proteins stored in granules, and they also signal with interferon-gamma.",
+    "factIds": [
+     "natural-killer-cell.f2",
+     "natural-killer-cell.f3"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "natural-killer-cell.f1",
+     "statement": "Natural killer cells have a major role in destroying virus-infected cells and rejecting tumours.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "natural-killer-cell.f2",
+     "statement": "Natural killer cells release perforins and granzymes from granules, which leads target cells to die by apoptosis.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": true,
+     "note": "Only the proteins involved are named, not how a target is chosen."
+    },
+    {
+     "id": "natural-killer-cell.f3",
+     "statement": "Natural killer cells are an important source of interferon-gamma, which helps mobilize antigen-presenting cells.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "partOf",
+     "target": "innate-immunity",
+     "factIds": [
+      "innate-immunity.f4"
+     ]
+    },
+    {
+     "type": "produces",
+     "target": "cytokine",
+     "factIds": [
+      "natural-killer-cell.f3"
+     ]
+    }
+   ],
+   "tags": [
+    "innate",
+    "disease",
+    "lymphocyte"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0000623"
+  },
+  {
+   "id": "neutrophil",
+   "type": "cell",
+   "title": "Neutrophil",
+   "aliases": [],
+   "oneLine": {
+    "text": "A short-lived phagocyte of the innate response.",
+    "factIds": [
+     "neutrophil.f1",
+     "neutrophil.f3"
+    ]
+   },
+   "summary": {
+    "text": "Neutrophils engulf and kill microbes. They also carry granules and enzyme pathways that help remove pathogens.",
+    "factIds": [
+     "neutrophil.f1",
+     "neutrophil.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "neutrophil.f1",
+     "statement": "Neutrophils are phagocytes: they engulf microbes and kill them by several routes.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "neutrophil.f2",
+     "statement": "Neutrophils contain granules and enzyme pathways that help eliminate pathogenic microbes.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "neutrophil.f3",
+     "statement": "Neutrophils are short-lived cells.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "neutrophil.f4",
+     "statement": "Neutrophils are among the inflammatory cells recruited by chemokines during inflammation.",
+     "citations": [
+      "marshall-inflammation"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "partOf",
+     "target": "innate-immunity",
+     "factIds": [
+      "innate-immunity.f4"
+     ]
+    }
+   ],
+   "tags": [
+    "innate",
+    "phagocyte",
+    "granulocyte"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0000775"
+  },
+  {
+   "id": "plasma-cell",
+   "type": "cell",
+   "title": "Plasma cell",
+   "aliases": [],
+   "oneLine": {
+    "text": "A differentiated B cell that secretes large amounts of antibody.",
+    "factIds": [
+     "plasma-cell.f1",
+     "plasma-cell.f2"
+    ]
+   },
+   "summary": {
+    "text": "Plasma cells release antibody into the circulation and tissues and are relatively short-lived.",
+    "factIds": [
+     "plasma-cell.f2",
+     "plasma-cell.f3"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "plasma-cell.f1",
+     "statement": "Plasma cells are antibody-secreting cells that differentiate from activated B cells.",
+     "citations": [
+      "marshall-bcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "plasma-cell.f2",
+     "statement": "Plasma cells produce large amounts of antibody that enters the circulation and tissues.",
+     "citations": [
+      "marshall-bcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "plasma-cell.f3",
+     "statement": "Plasma cells are relatively short-lived and often die by apoptosis once the trigger of the response is gone.",
+     "citations": [
+      "marshall-bcells"
+     ],
+     "simplified": true,
+     "note": "The source gives this as the general case only."
+    }
+   ],
+   "relations": [
+    {
+     "type": "derivesFrom",
+     "target": "b-cell",
+     "factIds": [
+      "plasma-cell.f1"
+     ]
+    },
+    {
+     "type": "produces",
+     "target": "antibody",
+     "factIds": [
+      "plasma-cell.f2"
+     ]
+    },
+    {
+     "type": "partOf",
+     "target": "adaptive-immunity",
+     "factIds": [
+      "adaptive-immunity.f4"
+     ]
+    }
+   ],
+   "tags": [
+    "adaptive",
+    "lymphocyte"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0000786"
+  },
+  {
+   "id": "regulatory-t-cell",
+   "type": "cell",
+   "title": "Regulatory T cell",
+   "aliases": [
+    "Treg"
+   ],
+   "oneLine": {
+    "text": "A CD4+ T cell that limits immune responses.",
+    "factIds": [
+     "regulatory-t-cell.f1"
+    ]
+   },
+   "summary": {
+    "text": "Regulatory T cells suppress immune responses and are important for tolerance.",
+    "factIds": [
+     "regulatory-t-cell.f1",
+     "regulatory-t-cell.f3"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "regulatory-t-cell.f1",
+     "statement": "Regulatory T cells are a subset of CD4+ T cells that limit and suppress immune responses.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "regulatory-t-cell.f2",
+     "statement": "Regulatory T cells may help control abnormal responses to self-antigens and so the development of autoimmune disease.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": true,
+     "note": "The source words this cautiously."
+    },
+    {
+     "id": "regulatory-t-cell.f3",
+     "statement": "Regulatory T cells are critical for developing tolerance to some foreign antigens, such as those in food.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "partOf",
+     "target": "adaptive-immunity",
+     "factIds": [
+      "adaptive-immunity.f4",
+      "regulatory-t-cell.f1"
+     ]
+    }
+   ],
+   "tags": [
+    "adaptive",
+    "lymphocyte",
+    "disease"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0000815"
+  },
+  {
+   "id": "t-cell",
+   "type": "cell",
+   "title": "T cell",
+   "aliases": [
+    "T lymphocyte"
+   ],
+   "oneLine": {
+    "text": "An adaptive immune cell that matures in the thymus.",
+    "factIds": [
+     "t-cell.f1",
+     "t-cell.f2"
+    ]
+   },
+   "summary": {
+    "text": "T cells carry antigen-specific receptors. They are activated when an antigen-presenting cell shows them a matching peptide on MHC.",
+    "factIds": [
+     "t-cell.f3",
+     "t-cell.f4"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "t-cell.f1",
+     "statement": "The T cell lineage starts with blood-forming (hematopoietic) stem cells of the marrow.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "t-cell.f2",
+     "statement": "T cells migrate to the thymus, where they mature.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "t-cell.f3",
+     "statement": "A given T cell carries receptors of only one kind.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": true,
+     "note": "Stated as a general rule; the source does not discuss exceptions."
+    },
+    {
+     "id": "t-cell.f4",
+     "statement": "A T cell is activated when an antigen-presenting cell displays the right peptide on its MHC molecules.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": true,
+     "note": "The source describes only this signal for activation."
+    },
+    {
+     "id": "t-cell.f5",
+     "statement": "During development, T cells that would react to the body's own antigens are largely eliminated.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "t-cell.f6",
+     "statement": "T cells circulate through lymph and blood and gather with antigen-presenting cells in lymph nodes.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "derivesFrom",
+     "target": "hematopoietic-stem-cell",
+     "factIds": [
+      "t-cell.f1"
+     ]
+    },
+    {
+     "type": "locatedIn",
+     "target": "lymph-node",
+     "factIds": [
+      "t-cell.f6"
+     ]
+    },
+    {
+     "type": "partOf",
+     "target": "adaptive-immunity",
+     "factIds": [
+      "adaptive-immunity.f4"
+     ]
+    }
+   ],
+   "tags": [
+    "adaptive",
+    "lymphocyte"
+   ],
+   "status": "draft",
+   "ontologyId": "CL:0000084"
+  },
+  {
+   "id": "bone-marrow",
+   "type": "organ",
+   "title": "Bone marrow",
+   "aliases": [],
+   "oneLine": {
+    "text": "Where T and B cells originate.",
+    "factIds": [
+     "bone-marrow.f1",
+     "bone-marrow.f2"
+    ]
+   },
+   "summary": {
+    "text": "Hematopoietic stem cells in the bone marrow give rise to T and B cells.",
+    "factIds": [
+     "bone-marrow.f1",
+     "bone-marrow.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "bone-marrow.f1",
+     "statement": "T cells come from stem cells in the bone marrow and then migrate elsewhere to mature.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "bone-marrow.f2",
+     "statement": "B cells arise in the bone marrow and leave it after maturing.",
+     "citations": [
+      "marshall-bcells"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [],
+   "tags": [
+    "lymphoid-organ"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "lymph-node",
+   "type": "organ",
+   "title": "Lymph node",
+   "aliases": [],
+   "oneLine": {
+    "text": "A meeting place for T cells and antigen-presenting cells.",
+    "factIds": [
+     "lymph-node.f1"
+    ]
+   },
+   "summary": {
+    "text": "Gathering both cell types in lymph nodes raises the chance that the right T cell meets the right antigen.",
+    "factIds": [
+     "lymph-node.f1"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "lymph-node.f1",
+     "statement": "T cells and antigen-presenting cells accumulate in lymph nodes, which makes it more likely that a matching pair meets.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": true,
+     "note": "The structure of the lymph node is not covered yet."
+    }
+   ],
+   "relations": [],
+   "tags": [
+    "lymphoid-organ"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "thymus",
+   "type": "organ",
+   "title": "Thymus",
+   "aliases": [],
+   "oneLine": {
+    "text": "Where T cells mature.",
+    "factIds": [
+     "thymus.f1"
+    ]
+   },
+   "summary": {
+    "text": "After leaving the bone marrow, developing T cells mature in the thymus.",
+    "factIds": [
+     "thymus.f1"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "thymus.f1",
+     "statement": "T cells mature in the thymus.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [],
+   "tags": [
+    "lymphoid-organ"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "antibody",
+   "type": "molecule",
+   "title": "Antibody",
+   "aliases": [
+    "Immunoglobulin",
+    "Ig"
+   ],
+   "oneLine": {
+    "text": "Made by B cells, it tags antigens for destruction.",
+    "factIds": [
+     "antibody.f1",
+     "antibody.f3"
+    ]
+   },
+   "summary": {
+    "text": "There are five major classes. Secreted antibodies bind pathogens and flag them for destruction.",
+    "factIds": [
+     "antibody.f2",
+     "antibody.f3"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "antibody.f1",
+     "statement": "Antibodies are produced by B cells.",
+     "citations": [
+      "marshall-antibody"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "antibody.f2",
+     "statement": "The five major antibody classes are IgA, IgD, IgE, IgG and IgM.",
+     "citations": [
+      "marshall-antibody"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "antibody.f3",
+     "statement": "Secreted antibodies bind antigens on pathogens, marking them for complement activation, opsonization and removal.",
+     "citations": [
+      "marshall-antibody"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "antibody.f4",
+     "statement": "IgG has structurally distinct subclasses with differing abilities.",
+     "citations": [
+      "marshall-antibody"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "antibody.f5",
+     "statement": "Antibody-mediated immunity is the branch of acquired immunity carried out through antibodies made by B cells.",
+     "citations": [
+      "marshall-antibody"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "partOf",
+     "target": "adaptive-immunity",
+     "factIds": [
+      "antibody.f5"
+     ]
+    }
+   ],
+   "tags": [
+    "humoral"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "complement-system",
+   "type": "molecule",
+   "title": "Complement system",
+   "aliases": [
+    "Complement"
+   ],
+   "oneLine": {
+    "text": "A cascade that coats and kills pathogens.",
+    "factIds": [
+     "complement-system.f1",
+     "complement-system.f2"
+    ]
+   },
+   "summary": {
+    "text": "Complement coats pathogens so they are easier to engulf, and can also kill some directly.",
+    "factIds": [
+     "complement-system.f1",
+     "complement-system.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "complement-system.f1",
+     "statement": "Complement is a chain of biochemical reactions that recognizes pathogens and coats them (opsonization).",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": true,
+     "note": "The pathways and individual components are not covered yet."
+    },
+    {
+     "id": "complement-system.f2",
+     "statement": "Coating by complement makes a pathogen easier to phagocytose; complement can also destroy certain pathogens and infected cells itself.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "partOf",
+     "target": "innate-immunity",
+     "factIds": [
+      "innate-immunity.f4"
+     ]
+    }
+   ],
+   "tags": [
+    "innate"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "cytokine",
+   "type": "molecule",
+   "title": "Cytokine",
+   "aliases": [],
+   "oneLine": {
+    "text": "A small signalling protein used between cells.",
+    "factIds": [
+     "cytokine.f1"
+    ]
+   },
+   "summary": {
+    "text": "Cytokines coordinate cell recruitment and inflammation. TNF, IL-1 and IL-6 are key early ones against bacteria.",
+    "factIds": [
+     "cytokine.f1",
+     "cytokine.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "cytokine.f1",
+     "statement": "Cytokines and chemokines are small proteins involved in communication between cells and in recruiting them.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "cytokine.f2",
+     "statement": "TNF, IL-1 and IL-6 are key inflammatory cytokines released early in response to bacterial infection.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "cytokine.f3",
+     "statement": "These inflammatory cytokines also contribute to fever.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [],
+   "tags": [
+    "signalling"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "mhc-class-i",
+   "type": "molecule",
+   "title": "MHC class I",
+   "aliases": [
+    "MHC I",
+    "MHC-I"
+   ],
+   "oneLine": {
+    "text": "Shows peptides from inside the cell, on all nucleated cells.",
+    "factIds": [
+     "mhc-class-i.f1",
+     "mhc-class-i.f2"
+    ]
+   },
+   "summary": {
+    "text": "MHC class I displays intracellular peptides and is the signal cytotoxic T cells read.",
+    "factIds": [
+     "mhc-class-i.f2",
+     "mhc-class-i.f3"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "mhc-class-i.f1",
+     "statement": "MHC class I molecules are found on all nucleated cells.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "mhc-class-i.f2",
+     "statement": "MHC class I presents endogenous (intracellular) peptides.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": true,
+     "note": "The source gives only this route for class I."
+    },
+    {
+     "id": "mhc-class-i.f3",
+     "statement": "CD8+ cytotoxic T cells are activated by peptide bound to MHC class I.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "mhc-class-i.f4",
+     "statement": "In humans, class I includes HLA-A, HLA-B and HLA-C.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "presentsTo",
+     "target": "cytotoxic-t-cell",
+     "factIds": [
+      "mhc-class-i.f3"
+     ]
+    }
+   ],
+   "tags": [
+    "antigen-presentation"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "mhc-class-ii",
+   "type": "molecule",
+   "title": "MHC class II",
+   "aliases": [
+    "MHC II",
+    "MHC-II"
+   ],
+   "oneLine": {
+    "text": "Shows peptides taken from outside the cell, to helper T cells.",
+    "factIds": [
+     "mhc-class-ii.f2",
+     "mhc-class-ii.f3"
+    ]
+   },
+   "summary": {
+    "text": "MHC class II is found on antigen-presenting cells and displays peptides from material they took in.",
+    "factIds": [
+     "mhc-class-ii.f1",
+     "mhc-class-ii.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "mhc-class-ii.f1",
+     "statement": "MHC class II molecules are found only on certain immune cells, including macrophages, dendritic cells and B cells.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": true,
+     "note": "The wording 'only certain immune cells' is the source's general rule.",
+     "differs": "The same article also lists fibroblasts and epithelial cells among antigen-presenting cells. We have not resolved this with a second source."
+    },
+    {
+     "id": "mhc-class-ii.f2",
+     "statement": "MHC class II presents exogenous (extracellular) peptides.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "mhc-class-ii.f3",
+     "statement": "CD4+ helper T cells recognize antigen bound to MHC class II.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "mhc-class-ii.f4",
+     "statement": "In humans, class II includes HLA-DP, HLA-DQ and HLA-DR.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "presentsTo",
+     "target": "helper-t-cell",
+     "factIds": [
+      "mhc-class-ii.f3"
+     ]
+    }
+   ],
+   "tags": [
+    "antigen-presentation"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "pattern-recognition-receptor",
+   "type": "molecule",
+   "title": "Pattern recognition receptor",
+   "aliases": [
+    "PRR",
+    "PAMP receptor"
+   ],
+   "oneLine": {
+    "text": "Detects structures shared by many pathogens.",
+    "factIds": [
+     "pattern-recognition-receptor.f1"
+    ]
+   },
+   "summary": {
+    "text": "These receptors let certain immune cells respond fast to common pathogen-associated patterns.",
+    "factIds": [
+     "pattern-recognition-receptor.f1",
+     "pattern-recognition-receptor.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "pattern-recognition-receptor.f1",
+     "statement": "Innate immunity relies on pattern recognition receptors, which let a limited range of immune cells detect pathogen-associated molecular patterns (PAMPs).",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "pattern-recognition-receptor.f2",
+     "statement": "Examples of PAMPs include bacterial lipopolysaccharide and double-stranded RNA made during viral infection.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "partOf",
+     "target": "innate-immunity",
+     "factIds": [
+      "pattern-recognition-receptor.f1"
+     ]
+    }
+   ],
+   "tags": [
+    "receptor",
+    "innate"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "t-cell-receptor",
+   "type": "molecule",
+   "title": "T cell receptor",
+   "aliases": [
+    "TCR"
+   ],
+   "oneLine": {
+    "text": "The antigen-binding receptor on T cells.",
+    "factIds": [
+     "t-cell-receptor.f1"
+    ]
+   },
+   "summary": {
+    "text": "Across the T cell population there is a wide range of receptors, each able to bind particular peptides.",
+    "factIds": [
+     "t-cell-receptor.f1",
+     "t-cell-receptor.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "t-cell-receptor.f1",
+     "statement": "T cells express antigen-binding T cell receptors on their membrane.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "t-cell-receptor.f2",
+     "statement": "The wide range of T cell receptors allows binding to specific foreign peptides.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "partOf",
+     "target": "t-cell",
+     "factIds": [
+      "t-cell-receptor.f1"
+     ]
+    }
+   ],
+   "tags": [
+    "receptor"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "antigen-presentation",
+   "type": "process",
+   "title": "Antigen presentation",
+   "aliases": [],
+   "oneLine": {
+    "text": "Showing antigen fragments on MHC to T cells.",
+    "factIds": [
+     "antigen-presentation.f1"
+    ]
+   },
+   "summary": {
+    "text": "A cell displays peptides on MHC molecules; a T cell with a matching receptor can then be activated.",
+    "factIds": [
+     "antigen-presentation.f1",
+     "antigen-presentation.f2",
+     "t-cell.f4"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "antigen-presentation.f1",
+     "statement": "MHC molecules display peptides when a cell is infected from within or has phagocytosed foreign material.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": true,
+     "note": "How peptides are cut up and loaded onto MHC is not covered."
+    },
+    {
+     "id": "antigen-presentation.f2",
+     "statement": "Antigen presentation stimulates T cells to differentiate mainly into cytotoxic T cells or helper T cells.",
+     "citations": [
+      "marshall-tcells"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [],
+   "tags": [
+    "antigen-presentation",
+    "adaptive"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "immunization",
+   "type": "process",
+   "title": "Immunization",
+   "aliases": [
+    "Vaccination"
+   ],
+   "oneLine": {
+    "text": "Gaining adaptive immunity, actively or passively.",
+    "factIds": [
+     "immunization.f1",
+     "immunization.f2"
+    ]
+   },
+   "summary": {
+    "text": "Active immunization means making your own antibodies, after infection or a vaccine. Passive immunization transfers ready-made ones.",
+    "factIds": [
+     "immunization.f1",
+     "immunization.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "immunization.f1",
+     "statement": "In passive immunization, antibodies already made by one individual are given to another, as happens across the placenta.",
+     "citations": [
+      "marshall-immunization"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "immunization.f2",
+     "statement": "Active immunization is the production of antibodies after exposure to an antigen, through natural infection or vaccination.",
+     "citations": [
+      "marshall-immunization"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "immunization.f3",
+     "statement": "What a vaccine contains varies: a weakened pathogen, an inactivated organism, or particular proteins or carbohydrates.",
+     "citations": [
+      "marshall-immunization"
+     ],
+     "simplified": true,
+     "note": "Only the vaccine contents listed by this 2018 source are given."
+    },
+    {
+     "id": "immunization.f4",
+     "statement": "Adjuvants are often needed to improve the response to an injected antigen.",
+     "citations": [
+      "marshall-immunization"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [],
+   "tags": [
+    "adaptive",
+    "disease"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "inflammation",
+   "type": "process",
+   "title": "Inflammation",
+   "aliases": [],
+   "oneLine": {
+    "text": "A response marked by heat, redness, swelling and pain.",
+    "factIds": [
+     "inflammation.f1"
+    ]
+   },
+   "summary": {
+    "text": "Cytokines and recruited cells drive inflammation. It helps clear infection but can cause disease when poorly controlled.",
+    "factIds": [
+     "inflammation.f2",
+     "inflammation.f3"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "inflammation.f1",
+     "statement": "Heat, pain, redness and swelling are the traditional signs of inflammation.",
+     "citations": [
+      "marshall-inflammation"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "inflammation.f2",
+     "statement": "Inflammation is driven by signalling proteins (including TNF, IL-1 and IL-6) and by incoming cells such as monocytes and neutrophils.",
+     "citations": [
+      "marshall-inflammation"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "inflammation.f3",
+     "statement": "Inflammation can be a necessary part of clearing pathogens, or become uncontrolled and lead to chronic disease.",
+     "citations": [
+      "marshall-inflammation"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "partOf",
+     "target": "innate-immunity",
+     "factIds": [
+      "innate-immunity.f3"
+     ]
+    }
+   ],
+   "tags": [
+    "innate",
+    "disease"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "phagocytosis",
+   "type": "process",
+   "title": "Phagocytosis",
+   "aliases": [],
+   "oneLine": {
+    "text": "Immune cells engulfing microbes and debris.",
+    "factIds": [
+     "phagocytosis.f1"
+    ]
+   },
+   "summary": {
+    "text": "Phagocytosis clears microbes and dead material, and can lead on to activation of adaptive immunity.",
+    "factIds": [
+     "phagocytosis.f1",
+     "phagocytosis.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "phagocytosis.f1",
+     "statement": "In phagocytosis, an immune cell takes in microbes or cell debris by engulfing them.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": true,
+     "note": "The stages inside the cell are not described."
+    },
+    {
+     "id": "phagocytosis.f2",
+     "statement": "Phagocytic activity can activate adaptive immunity by mobilizing antigen-presenting cells.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [
+    {
+     "type": "partOf",
+     "target": "innate-immunity",
+     "factIds": [
+      "innate-immunity.f3"
+     ]
+    }
+   ],
+   "tags": [
+    "innate"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "adaptive-immunity",
+   "type": "concept",
+   "title": "Adaptive immunity",
+   "aliases": [
+    "Acquired immunity"
+   ],
+   "oneLine": {
+    "text": "Antigen-specific defence with memory.",
+    "factIds": [
+     "adaptive-immunity.f1",
+     "adaptive-immunity.f2"
+    ]
+   },
+   "summary": {
+    "text": "Adaptive immunity takes longer to peak but responds faster to the same antigen next time.",
+    "factIds": [
+     "adaptive-immunity.f1",
+     "adaptive-immunity.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "adaptive-immunity.f1",
+     "statement": "Adaptive immunity is antigen-specific and has a lag between exposure and maximal response.",
+     "citations": [
+      "marshall-background"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "adaptive-immunity.f2",
+     "statement": "Memory lets adaptive immunity respond faster and more efficiently on later exposure.",
+     "citations": [
+      "marshall-background"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "adaptive-immunity.f3",
+     "statement": "Innate and adaptive immunity are complementary, and defects in either leave the host vulnerable.",
+     "citations": [
+      "marshall-background"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "adaptive-immunity.f4",
+     "statement": "The cells of adaptive immunity include antigen-specific T cells, and B cells that differentiate into antibody-producing plasma cells.",
+     "citations": [
+      "marshall-adaptive"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [],
+   "tags": [
+    "overview"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "autoimmunity",
+   "type": "disorderConcept",
+   "title": "Autoimmunity",
+   "aliases": [],
+   "oneLine": {
+    "text": "An abnormal immune response to the body's own tissue.",
+    "factIds": [
+     "autoimmunity.f1"
+    ]
+   },
+   "summary": {
+    "text": "It involves loss of normal balance, with self-reactive T cells, autoantibodies and inflammation.",
+    "factIds": [
+     "autoimmunity.f1",
+     "autoimmunity.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "autoimmunity.f1",
+     "statement": "Autoimmunity is a loss of normal immune balance that produces an abnormal response to the body's own tissue.",
+     "citations": [
+      "marshall-autoimmunity"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "autoimmunity.f2",
+     "statement": "Its hallmarks are self-reactive T cells, autoantibodies and inflammation.",
+     "citations": [
+      "marshall-autoimmunity"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [],
+   "tags": [
+    "disease"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "hypersensitivity",
+   "type": "disorderConcept",
+   "title": "Hypersensitivity",
+   "aliases": [],
+   "oneLine": {
+    "text": "Undesirable responses by an otherwise normal immune system.",
+    "factIds": [
+     "hypersensitivity.f1"
+    ]
+   },
+   "summary": {
+    "text": "Four types are distinguished by what drives them.",
+    "factIds": [
+     "hypersensitivity.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "hypersensitivity.f1",
+     "statement": "A hypersensitivity reaction is an unwanted response mounted by an immune system that is otherwise normal.",
+     "citations": [
+      "marshall-hypersensitivity"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "hypersensitivity.f2",
+     "statement": "The four types are immediate (I), cytotoxic or antibody-dependent (II), immune complex (III) and delayed-type (IV).",
+     "citations": [
+      "marshall-hypersensitivity"
+     ],
+     "simplified": true,
+     "note": "A classification scheme; real conditions can be less tidy."
+    },
+    {
+     "id": "hypersensitivity.f3",
+     "statement": "Type I is an IgE-mediated allergic reaction on re-exposure to an allergen.",
+     "citations": [
+      "marshall-hypersensitivity"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "hypersensitivity.f4",
+     "statement": "Type II involves IgG and IgM binding the body's own cell-surface molecules and activating complement.",
+     "citations": [
+      "marshall-hypersensitivity"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "hypersensitivity.f5",
+     "statement": "Type III involves immune complexes with soluble proteins that deposit in tissues.",
+     "citations": [
+      "marshall-hypersensitivity"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "hypersensitivity.f6",
+     "statement": "Type IV is driven by T cells and monocytes or macrophages, not antibodies.",
+     "citations": [
+      "marshall-hypersensitivity"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [],
+   "tags": [
+    "disease"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "immunodeficiency",
+   "type": "disorderConcept",
+   "title": "Immunodeficiency",
+   "aliases": [],
+   "oneLine": {
+    "text": "A weakened or absent ability to fight infection.",
+    "factIds": [
+     "immunodeficiency.f1"
+    ]
+   },
+   "summary": {
+    "text": "It can be primary, from a genetic defect, or secondary to another cause.",
+    "factIds": [
+     "immunodeficiency.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "immunodeficiency.f1",
+     "statement": "In immunodeficiency, defence against infectious disease is weakened or missing altogether.",
+     "citations": [
+      "marshall-immunodeficiency"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "immunodeficiency.f2",
+     "statement": "Primary immunodeficiency comes from a genetic defect; secondary immunodeficiency is acquired from another cause.",
+     "citations": [
+      "marshall-immunodeficiency"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [],
+   "tags": [
+    "disease"
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "innate-immunity",
+   "type": "concept",
+   "title": "Innate immunity",
+   "aliases": [],
+   "oneLine": {
+    "text": "The fast, antigen-independent first line of defence.",
+    "factIds": [
+     "innate-immunity.f1",
+     "innate-immunity.f2"
+    ]
+   },
+   "summary": {
+    "text": "Innate immunity acts within hours and has no memory.",
+    "factIds": [
+     "innate-immunity.f1",
+     "innate-immunity.f2"
+    ]
+   },
+   "sections": [],
+   "facts": [
+    {
+     "id": "innate-immunity.f1",
+     "statement": "Innate immunity is an antigen-independent defence used immediately or within hours of meeting an antigen.",
+     "citations": [
+      "marshall-background"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "innate-immunity.f2",
+     "statement": "The innate response has no immunologic memory.",
+     "citations": [
+      "marshall-background"
+     ],
+     "simplified": true,
+     "note": "This is the source's contrast with adaptive immunity; it discusses no exceptions."
+    },
+    {
+     "id": "innate-immunity.f3",
+     "statement": "Innate defences include anatomic, physiologic, phagocytic and inflammatory barriers.",
+     "citations": [
+      "marshall-innate"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "innate-immunity.f4",
+     "statement": "The innate response involves phagocytes (neutrophils and macrophages), mast cells, basophils, eosinophils, dendritic cells, natural killer cells, innate lymphoid cells and complement.",
+     "citations": [
+      "marshall-innate",
+      "marshall-conclusion"
+     ],
+     "simplified": false
+    }
+   ],
+   "relations": [],
+   "tags": [
+    "overview"
+   ],
+   "status": "draft"
+  }
+ ],
  "diagrams": [],
  "flashcards": [],
  "questions": [],
  "walkthroughs": [],
- "ontologyIds": [
-  "CL:0000037",
-  "CL:0000049",
-  "CL:0000051",
-  "CL:0000084",
-  "CL:0000094",
-  "CL:0000097",
-  "CL:0000235",
-  "CL:0000236",
-  "CL:0000451",
-  "CL:0000542",
-  "CL:0000576",
-  "CL:0000623",
-  "CL:0000624",
-  "CL:0000625",
-  "CL:0000738",
-  "CL:0000767",
-  "CL:0000771",
-  "CL:0000775",
-  "CL:0000786",
-  "CL:0000787",
-  "CL:0000813",
-  "CL:0000815",
-  "CL:0000910",
-  "CL:0000912",
-  "CL:0001065"
+ "ontology": [
+  {
+   "id": "CL:0000037",
+   "label": "hematopoietic stem cell",
+   "definition": "A stem cell from which all cells of the lymphoid and myeloid lineages develop, including blood cells and cells of the immune system. Hematopoietic stem cells lack cell markers of effector cells (lin-negative). Lin-negative is defined by lacking one or more of the following cell surface markers: CD2, CD3 epsilon, CD4, CD5 ,CD8 alpha chain, CD11b, CD14, CD19, CD20, CD56, ly6G, ter119."
+  },
+  {
+   "id": "CL:0000049",
+   "label": "common myeloid progenitor",
+   "definition": "A progenitor cell committed to myeloid lineage, including the megakaryocyte and erythroid lineages."
+  },
+  {
+   "id": "CL:0000051",
+   "label": "common lymphoid progenitor",
+   "definition": "A oligopotent progenitor cell committed to the lymphoid lineage."
+  },
+  {
+   "id": "CL:0000084",
+   "label": "T cell",
+   "definition": "A type of lymphocyte whose defining characteristic is the expression of a T cell receptor complex."
+  },
+  {
+   "id": "CL:0000094",
+   "label": "granulocyte",
+   "definition": "A leukocyte with abundant granules in the cytoplasm."
+  },
+  {
+   "id": "CL:0000097",
+   "label": "mast cell",
+   "definition": "A cell that is found in almost all tissues containing numerous basophilic granules and capable of releasing large amounts of histamine and heparin upon activation. Progenitors leave bone marrow and mature in connective and mucosal tissue. Mature mast cells are found in all tissues, except the bloodstream. Their phenotype is CD117-high, CD123-negative, CD193-positive, CD200R3-positive, and FceRI-high. Stem-cell factor (KIT-ligand; SCF) is the main controlling signal of their survival and development."
+  },
+  {
+   "id": "CL:0000235",
+   "label": "macrophage",
+   "definition": "A mononuclear phagocyte present in variety of tissues, typically differentiated from monocytes, capable of phagocytosing a variety of extracellular particulate material, including immune complexes, microorganisms, and dead cells."
+  },
+  {
+   "id": "CL:0000236",
+   "label": "B cell",
+   "definition": "A lymphocyte of B lineage that is capable of B cell mediated immunity."
+  },
+  {
+   "id": "CL:0000451",
+   "label": "dendritic cell",
+   "definition": "A cell of hematopoietic origin, typically resident in particular tissues, specialized in the uptake, processing, and transport of antigens to lymph nodes for the purpose of stimulating an immune response via T cell activation. These cells are lineage negative (CD3-negative, CD19-negative, CD34-negative, and CD56-negative)."
+  },
+  {
+   "id": "CL:0000542",
+   "label": "lymphocyte",
+   "definition": "A lymphocyte is a leukocyte commonly found in the blood and lymph that has the characteristics of a large nucleus, a neutral staining cytoplasm, and prominent heterochromatin."
+  },
+  {
+   "id": "CL:0000576",
+   "label": "monocyte",
+   "definition": "Myeloid mononuclear recirculating leukocyte that can act as a precursor of tissue macrophages, osteoclasts and some populations of tissue dendritic cells."
+  },
+  {
+   "id": "CL:0000623",
+   "label": "natural killer cell",
+   "definition": "A lymphocyte that can spontaneously kill a variety of target cells without prior antigenic activation via germline encoded activation receptors and also regulate immune responses via cytokine release and direct contact with other cells."
+  },
+  {
+   "id": "CL:0000624",
+   "label": "CD4-positive, alpha-beta T cell",
+   "definition": "A mature alpha-beta T cell that expresses an alpha-beta T cell receptor and the CD4 coreceptor."
+  },
+  {
+   "id": "CL:0000625",
+   "label": "CD8-positive, alpha-beta T cell",
+   "definition": "A T cell expressing an alpha-beta T cell receptor and the CD8 coreceptor."
+  },
+  {
+   "id": "CL:0000738",
+   "label": "leukocyte",
+   "definition": "An achromatic cell of the myeloid or lymphoid lineages capable of ameboid movement, found in blood or other tissue."
+  },
+  {
+   "id": "CL:0000767",
+   "label": "basophil",
+   "definition": "Any of the immature or mature forms of a granular leukocyte that in its mature form has an irregularly shaped, pale-staining nucleus that is partially constricted into two lobes, and with cytoplasm that contains coarse, bluish-black granules of variable size. Basophils contain vasoactive amines such as histamine and serotonin, which are released on appropriate stimulation. A basophil is CD123-positive, CD193-positive, CD203c-positive, and FceRIa-positive."
+  },
+  {
+   "id": "CL:0000771",
+   "label": "eosinophil",
+   "definition": "Any of the immature or mature forms of a granular leukocyte with a nucleus that usually has two lobes connected by one or more slender threads of chromatin, and cytoplasm containing coarse, round granules that are uniform in size and which can be stained by the dye eosin. Eosinophils are CD9-positive, CD191-positive, and CD193-positive."
+  },
+  {
+   "id": "CL:0000775",
+   "label": "neutrophil",
+   "definition": "Any of the immature or mature forms of a granular leukocyte that in its mature form has a nucleus with three to five lobes connected by slender threads of chromatin, and cytoplasm containing fine inconspicuous granules and stainable by neutral dyes."
+  },
+  {
+   "id": "CL:0000786",
+   "label": "plasma cell",
+   "definition": "A terminally differentiated, post-mitotic, antibody secreting cell of the B cell lineage with the phenotype CD138-positive, surface immunonoglobulin-negative, and MHC Class II-negative. Plasma cells are oval or round with extensive rough endoplasmic reticulum, a well-developed Golgi apparatus, and a round nucleus having a characteristic cartwheel heterochromatin pattern and are devoted to producing large amounts of immunoglobulin."
+  },
+  {
+   "id": "CL:0000787",
+   "label": "memory B cell",
+   "definition": "A memory B cell is a mature B cell that is long-lived, readily activated upon re-encounter of its antigenic determinant, and has been selected for expression of higher affinity immunoglobulin. This cell type has the phenotype CD19-positive, CD20-positive, MHC Class II-positive, and CD138-negative."
+  },
+  {
+   "id": "CL:0000813",
+   "label": "memory T cell",
+   "definition": "A long-lived, antigen-experienced T cell that has acquired a memory phenotype including distinct surface markers and the ability to differentiate into an effector T cell upon antigen reexposure."
+  },
+  {
+   "id": "CL:0000815",
+   "label": "regulatory T cell",
+   "definition": "A T cell which regulates overall immune responses as well as the responses of other T cell subsets through direct cell-cell contact and cytokine release."
+  },
+  {
+   "id": "CL:0000910",
+   "label": "cytotoxic T cell",
+   "definition": "A mature T cell that differentiated and acquired cytotoxic function with the phenotype perforin-positive and granzyme-B positive."
+  },
+  {
+   "id": "CL:0000912",
+   "label": "helper T cell",
+   "definition": "A effector T cell that provides help in the form of secreted cytokines to other immune cells."
+  },
+  {
+   "id": "CL:0001065",
+   "label": "innate lymphoid cell",
+   "definition": "A lymphocyte that lacks characteristic T cell, B cell, myeloid cell, and dendritic cell markers, that functions as part of the innate immune response to produce cytokines and other effector responses."
+  }
  ],
  "quizRules": []
 }

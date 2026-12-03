@@ -1,0 +1,66 @@
+{
+  "id": "regulatory-t-cell",
+  "type": "cell",
+  "title": "Regulatory T cell",
+  "aliases": [
+    "Treg"
+  ],
+  "oneLine": {
+    "text": "A CD4+ T cell that limits immune responses.",
+    "factIds": [
+      "regulatory-t-cell.f1"
+    ]
+  },
+  "summary": {
+    "text": "Regulatory T cells suppress immune responses and are important for tolerance.",
+    "factIds": [
+      "regulatory-t-cell.f1",
+      "regulatory-t-cell.f3"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "regulatory-t-cell.f1",
+      "statement": "Regulatory T cells are a subset of CD4+ T cells that limit and suppress immune responses.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "regulatory-t-cell.f2",
+      "statement": "Regulatory T cells may help control abnormal responses to self-antigens and so the development of autoimmune disease.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": true,
+      "note": "The source words this cautiously."
+    },
+    {
+      "id": "regulatory-t-cell.f3",
+      "statement": "Regulatory T cells are critical for developing tolerance to some foreign antigens, such as those in food.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "partOf",
+      "target": "adaptive-immunity",
+      "factIds": [
+        "adaptive-immunity.f4",
+        "regulatory-t-cell.f1"
+      ]
+    }
+  ],
+  "tags": [
+    "adaptive",
+    "lymphocyte",
+    "disease"
+  ],
+  "status": "draft",
+  "ontologyId": "CL:0000815"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "complement-system",
+  "type": "molecule",
+  "title": "Complement system",
+  "aliases": [
+    "Complement"
+  ],
+  "oneLine": {
+    "text": "A cascade that coats and kills pathogens.",
+    "factIds": [
+      "complement-system.f1",
+      "complement-system.f2"
+    ]
+  },
+  "summary": {
+    "text": "Complement coats pathogens so they are easier to engulf, and can also kill some directly.",
+    "factIds": [
+      "complement-system.f1",
+      "complement-system.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "complement-system.f1",
+      "statement": "Complement is a chain of biochemical reactions that recognizes pathogens and coats them (opsonization).",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": true,
+      "note": "The pathways and individual components are not covered yet."
+    },
+    {
+      "id": "complement-system.f2",
+      "statement": "Coating by complement makes a pathogen easier to phagocytose; complement can also destroy certain pathogens and infected cells itself.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "partOf",
+      "target": "innate-immunity",
+      "factIds": [
+        "innate-immunity.f4"
+      ]
+    }
+  ],
+  "tags": [
+    "innate"
+  ],
+  "status": "draft"
+}

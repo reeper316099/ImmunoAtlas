@@ -27,7 +27,7 @@ Map<String, Object?> sampleContent() {
  "questions": [{"id":"q1","type":"mcq","stem":"s","options":["a","b"],"answer":0,
    "entryIds":["alpha"],"factIds":["alpha.f1"],"explanation":"e","source":"authored"}],
  "walkthroughs": [{"id":"w1","title":"t","steps":[{"text":"t","simplified":"n","factIds":["alpha.f1"],"diagramId":"d1","highlight":["e1"],"seconds":5}]}],
- "ontologyIds": [],
+ "ontology": [],
  "quizRules": [{"type":"produces","target":"alpha"}]
 }
 ''');

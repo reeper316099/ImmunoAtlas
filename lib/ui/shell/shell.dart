@@ -1,4 +1,4 @@
-/// The desktop frame: left navigation, top search field, main area and keyboard shortcuts.
+/// The desktop frame: header with search, left navigation, history and keyboard shortcuts.
 library;
 
 import 'package:flutter/foundation.dart';
@@ -6,44 +6,74 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/content_loader.dart';
+import '../../domain/models/bundle.dart';
 import '../../domain/navigation/history.dart';
+import '../../domain/navigation/routes.dart';
+import '../../domain/search/search_index.dart';
+import '../about/about_page.dart';
+import '../encyclopedia/browse_page.dart';
+import '../encyclopedia/common.dart';
+import '../encyclopedia/entry_page.dart';
+import '../encyclopedia/glossary_page.dart';
+import '../encyclopedia/search_results.dart';
+import '../theme/theme.dart';
 
-/// Top-level destinations.
-enum Destination {
-  encyclopedia('Encyclopedia'),
-  diagrams('Diagrams'),
-  walkthroughs('Walkthroughs'),
-  study('Study'),
-  about('About');
-
-  const Destination(this.title);
-
-  final String title;
-}
-
-/// Hosts the current destination.
+/// Hosts the current page.
 class Shell extends StatefulWidget {
-  const Shell({super.key, required this.content, required this.onToggleDark});
+  const Shell({
+    super.key,
+    required this.content,
+    required this.onToggleDark,
+    required this.openLink,
+    this.startupNotice,
+  });
 
   final ContentState content;
   final VoidCallback onToggleDark;
+  final Future<bool> Function(String url) openLink;
+
+  /// A one-time message, for example after recovering a damaged progress file.
+  final String? startupNotice;
 
   /// Creates the shell state.
   @override
   State<Shell> createState() => _ShellState();
 }
 
-/// Tracks navigation history and search focus.
+/// Tracks history, the search box and browse filters.
 class _ShellState extends State<Shell> {
-  final History<Destination> _history = History(Destination.encyclopedia);
-  final FocusNode _search = FocusNode(debugLabel: 'search');
+  final History<AppRoute> _history = History(const PlaceRoute(Destination.encyclopedia));
+  final FocusNode _searchFocus = FocusNode(debugLabel: 'search');
+  final TextEditingController _search = TextEditingController();
+  final BrowseFilters _filters = BrowseFilters();
+  late final SearchIndex? _index = switch (widget.content) {
+    ContentReady(:final bundle) => SearchIndex(bundle.entries),
+    ContentFailed() => null,
+  };
+  late String? _notice = widget.startupNotice;
 
-  /// Releases the focus node.
+  /// Releases controllers.
   @override
   void dispose() {
+    _searchFocus.dispose();
     _search.dispose();
     super.dispose();
   }
+
+  /// Goes to a page and closes the search.
+  void _go(AppRoute route) => setState(() {
+    _search.clear();
+    _history.go(route);
+  });
+
+  /// Moves through history.
+  void _move(VoidCallback step) => setState(() {
+    _search.clear();
+    step();
+  });
+
+  /// Opens an entry by id.
+  void _open(String id) => _go(EntryRoute(id));
 
   /// Cmd on macOS, Ctrl elsewhere.
   SingleActivator _command(LogicalKeyboardKey key) {
@@ -51,49 +81,56 @@ class _ShellState extends State<Shell> {
     return SingleActivator(key, meta: mac, control: !mac);
   }
 
-  /// Builds the frame around the current page.
+  /// The destination the current page belongs to.
+  Destination get _destination => switch (_history.current) {
+    PlaceRoute(:final destination) => destination,
+    EntryRoute() || GlossaryRoute() => Destination.encyclopedia,
+  };
+
+  /// Builds the frame.
   @override
   Widget build(BuildContext context) => CallbackShortcuts(
     bindings: {
-      _command(LogicalKeyboardKey.keyK): _search.requestFocus,
+      _command(LogicalKeyboardKey.keyK): _searchFocus.requestFocus,
       _command(LogicalKeyboardKey.keyD): widget.onToggleDark,
-      const SingleActivator(LogicalKeyboardKey.arrowLeft, alt: true): () => setState(_history.back),
-      const SingleActivator(LogicalKeyboardKey.arrowRight, alt: true): () => setState(_history.forward),
+      const SingleActivator(LogicalKeyboardKey.arrowLeft, alt: true): () => _move(_history.back),
+      const SingleActivator(LogicalKeyboardKey.arrowRight, alt: true): () => _move(_history.forward),
+      const SingleActivator(LogicalKeyboardKey.escape): () => setState(_search.clear),
     },
-    child: Focus(
+    // A scope, so that focus stays inside the shortcuts when a focused widget disappears.
+    child: FocusScope(
       autofocus: true,
       child: Scaffold(
-        body: Row(
+        body: Column(
           children: [
-            SizedBox(
-              width: 200,
-              child: ListView(
-                padding: const EdgeInsets.all(8),
-                children: [
-                  for (final d in Destination.values)
-                    ListTile(
-                      title: Text(d.title),
-                      selected: d == _history.current,
-                      onTap: () => setState(() => _history.go(d)),
-                    ),
-                ],
+            _header(context),
+            if (_notice case final notice?)
+              MaterialBanner(
+                content: Text(notice),
+                actions: [TextButton(onPressed: () => setState(() => _notice = null), child: const Text('Dismiss'))],
               ),
-            ),
-            const VerticalDivider(width: 1),
             Expanded(
-              child: Column(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: TextField(
-                      focusNode: _search,
-                      decoration: const InputDecoration(
-                        labelText: 'Search (not available yet)',
-                        border: OutlineInputBorder(),
-                      ),
+                  SizedBox(
+                    width: MediaQuery.textScalerOf(context).scale(190).clamp(190, 300),
+                    child: ListView(
+                      padding: const EdgeInsets.all(8),
+                      children: [
+                        for (final d in Destination.values)
+                          ListTile(
+                            title: Text(d.title),
+                            selected: d == _destination,
+                            selectedTileColor: tokensOf(context).surface2,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Tokens.radius)),
+                            onTap: () => _go(PlaceRoute(d)),
+                          ),
+                      ],
                     ),
                   ),
-                  Expanded(child: _page(context, _history.current)),
+                  const VerticalDivider(width: 1),
+                  Expanded(child: _page()),
                 ],
               ),
             ),
@@ -103,24 +140,102 @@ class _ShellState extends State<Shell> {
     ),
   );
 
-  /// Shows the content status for the selected destination.
-  Widget _page(BuildContext context, Destination destination) {
-    final message = switch (widget.content) {
-      ContentReady(:final bundle) =>
-        '${bundle.entries.length} entries and ${bundle.diagrams.length} diagrams are loaded. '
-            'This section has not been built yet.',
-      ContentFailed(:final details) =>
-        kDebugMode
-            ? 'Content failed to load:\n$details'
-            : 'ImmunoAtlas could not load its content. Please reinstall the app.',
-    };
-    return ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        Text(destination.title, key: const ValueKey('page-heading'), style: Theme.of(context).textTheme.headlineMedium),
-        const SizedBox(height: 12),
-        Text(message),
-      ],
+  /// Gradient bar with the name, history buttons, search and theme toggle.
+  Widget _header(BuildContext context) {
+    final white = TextButton.styleFrom(foregroundColor: Colors.white, disabledForegroundColor: Colors.white54);
+    final t = tokensOf(context);
+    return Container(
+      width: double.infinity,
+      decoration: const BoxDecoration(gradient: LinearGradient(colors: Tokens.header)),
+      padding: const EdgeInsets.all(10),
+      // A Wrap lets the controls flow onto a second line at large text sizes.
+      child: Wrap(
+        spacing: 12,
+        runSpacing: 8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          const Text(
+            'ImmunoAtlas',
+            style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          TextButton(
+            style: white,
+            onPressed: _history.canGoBack ? () => _move(_history.back) : null,
+            child: const Text('‹ Back'),
+          ),
+          TextButton(
+            style: white,
+            onPressed: _history.canGoForward ? () => _move(_history.forward) : null,
+            child: const Text('Forward ›'),
+          ),
+          SizedBox(
+            width: 440,
+            child: TextField(
+              controller: _search,
+              focusNode: _searchFocus,
+              onChanged: (_) => setState(() {}),
+              style: TextStyle(color: t.text),
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: t.surface,
+                isDense: true,
+                hintText: defaultTargetPlatform == TargetPlatform.macOS ? 'Search (Cmd+K)' : 'Search (Ctrl+K)',
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(Tokens.radius)),
+              ),
+            ),
+          ),
+          TextButton(
+            style: white,
+            onPressed: widget.onToggleDark,
+            child: Text(Theme.of(context).brightness == Brightness.dark ? 'Light mode' : 'Dark mode'),
+          ),
+        ],
+      ),
     );
+  }
+
+  /// A heading and a message, for empty and not-yet-available states.
+  Widget _message(String title, String text) =>
+      ListView(padding: const EdgeInsets.all(24), children: [Heading(title, large: true), Text(text)]);
+
+  /// Chooses the page for the current route or search.
+  Widget _page() {
+    final ContentBundle bundle;
+    switch (widget.content) {
+      case ContentFailed(:final details):
+        return _message(
+          'Content could not be loaded',
+          kDebugMode ? details : 'ImmunoAtlas could not load its content. Please reinstall the app.',
+        );
+      case ContentReady(bundle: final ready):
+        bundle = ready;
+    }
+    final query = _search.text.trim();
+    if (query.isNotEmpty) {
+      return SearchResults(query: query, hits: _index?.search(query) ?? const [], onOpen: _open);
+    }
+    switch (_history.current) {
+      case EntryRoute(:final entryId):
+        final entry = bundle.entries.where((e) => e.id == entryId).firstOrNull;
+        return entry == null
+            ? _message('Not found', 'That entry is not in this version.')
+            // The key resets scroll position for each entry.
+            : EntryPage(key: ValueKey(entryId), entry: entry, bundle: bundle, onOpen: _open, openLink: widget.openLink);
+      case GlossaryRoute():
+        return GlossaryPage(entries: bundle.entries, onOpen: _open);
+      case PlaceRoute(:final destination):
+        return switch (destination) {
+          Destination.encyclopedia => BrowsePage(
+            entries: bundle.entries,
+            filters: _filters,
+            onOpen: _open,
+            onGlossary: () => _go(const GlossaryRoute()),
+          ),
+          Destination.about => AboutPage(bundle: bundle, openLink: widget.openLink),
+          Destination.diagrams => _message('Diagrams', 'Original diagrams arrive in a later version.'),
+          Destination.walkthroughs => _message('Walkthroughs', 'Step-through walkthroughs arrive in a later version.'),
+          Destination.study => _message('Study', 'Flashcards and quizzes arrive in a later version.'),
+        };
+    }
   }
 }

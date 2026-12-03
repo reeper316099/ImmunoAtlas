@@ -15,7 +15,7 @@ void main(List<String> args) {
       'validate_content',
       validateContent(b),
       '${b.entries.length} entries, ${b.citations.length} citations, ${b.diagrams.length} diagrams, '
-          '${b.flashcards.length} flashcards, ${b.questions.length} questions, ${b.ontologyIds.length} ontology terms',
+          '${b.flashcards.length} flashcards, ${b.questions.length} questions, ${b.ontology.length} ontology terms',
     );
   } on ContentFormatException catch (e) {
     report('validate_content', [e.message], '');

@@ -1,4 +1,75 @@
 # Citation keys. Add a key only after reading the cited section yourself.
 # Each key has: source, locator (section, never long quotes), accessed (YYYY-MM-DD), license, url.
-# Approved sources and their licenses are listed in docs/PHASE1-REPORT.md.
-citations: {}
+citations:
+  marshall-background:
+    source: "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology"
+    locator: "The immune system: innate and adaptive immunity"
+    accessed: "2026-12-02"
+    license: "CC BY 4.0"
+    url: "https://europepmc.org/article/PMC/PMC6156898"
+  marshall-innate:
+    source: "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology"
+    locator: "Innate immunity"
+    accessed: "2026-12-02"
+    license: "CC BY 4.0"
+    url: "https://europepmc.org/article/PMC/PMC6156898"
+  marshall-adaptive:
+    source: "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology"
+    locator: "Adaptive immunity"
+    accessed: "2026-12-02"
+    license: "CC BY 4.0"
+    url: "https://europepmc.org/article/PMC/PMC6156898"
+  marshall-tcells:
+    source: "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology"
+    locator: "T cells and APCs"
+    accessed: "2026-12-02"
+    license: "CC BY 4.0"
+    url: "https://europepmc.org/article/PMC/PMC6156898"
+  marshall-bcells:
+    source: "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology"
+    locator: "B cells"
+    accessed: "2026-12-02"
+    license: "CC BY 4.0"
+    url: "https://europepmc.org/article/PMC/PMC6156898"
+  marshall-antibody:
+    source: "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology"
+    locator: "Antibody-mediated vs. cell-mediated immunity"
+    accessed: "2026-12-02"
+    license: "CC BY 4.0"
+    url: "https://europepmc.org/article/PMC/PMC6156898"
+  marshall-immunization:
+    source: "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology"
+    locator: "Passive vs. active immunization"
+    accessed: "2026-12-02"
+    license: "CC BY 4.0"
+    url: "https://europepmc.org/article/PMC/PMC6156898"
+  marshall-hypersensitivity:
+    source: "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology"
+    locator: "Immunopathology: Hypersensitivity reactions"
+    accessed: "2026-12-02"
+    license: "CC BY 4.0"
+    url: "https://europepmc.org/article/PMC/PMC6156898"
+  marshall-autoimmunity:
+    source: "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology"
+    locator: "Immunopathology: Autoimmunity"
+    accessed: "2026-12-02"
+    license: "CC BY 4.0"
+    url: "https://europepmc.org/article/PMC/PMC6156898"
+  marshall-inflammation:
+    source: "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology"
+    locator: "Immunopathology: Inflammation"
+    accessed: "2026-12-02"
+    license: "CC BY 4.0"
+    url: "https://europepmc.org/article/PMC/PMC6156898"
+  marshall-immunodeficiency:
+    source: "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology"
+    locator: "Immunopathology: Immunodeficiency"
+    accessed: "2026-12-02"
+    license: "CC BY 4.0"
+    url: "https://europepmc.org/article/PMC/PMC6156898"
+  marshall-conclusion:
+    source: "Marshall et al. (2018), An introduction to immunology and immunopathology. Allergy, Asthma & Clinical Immunology"
+    locator: "Conclusion"
+    accessed: "2026-12-02"
+    license: "CC BY 4.0"
+    url: "https://europepmc.org/article/PMC/PMC6156898"

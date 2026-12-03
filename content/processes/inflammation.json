@@ -1,0 +1,60 @@
+{
+  "id": "inflammation",
+  "type": "process",
+  "title": "Inflammation",
+  "aliases": [],
+  "oneLine": {
+    "text": "A response marked by heat, redness, swelling and pain.",
+    "factIds": [
+      "inflammation.f1"
+    ]
+  },
+  "summary": {
+    "text": "Cytokines and recruited cells drive inflammation. It helps clear infection but can cause disease when poorly controlled.",
+    "factIds": [
+      "inflammation.f2",
+      "inflammation.f3"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "inflammation.f1",
+      "statement": "Heat, pain, redness and swelling are the traditional signs of inflammation.",
+      "citations": [
+        "marshall-inflammation"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "inflammation.f2",
+      "statement": "Inflammation is driven by signalling proteins (including TNF, IL-1 and IL-6) and by incoming cells such as monocytes and neutrophils.",
+      "citations": [
+        "marshall-inflammation"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "inflammation.f3",
+      "statement": "Inflammation can be a necessary part of clearing pathogens, or become uncontrolled and lead to chronic disease.",
+      "citations": [
+        "marshall-inflammation"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "partOf",
+      "target": "innate-immunity",
+      "factIds": [
+        "innate-immunity.f3"
+      ]
+    }
+  ],
+  "tags": [
+    "innate",
+    "disease"
+  ],
+  "status": "draft"
+}

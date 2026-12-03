@@ -1,53 +1,79 @@
-/// App-wide theme and root widget.
+/// Root widget: theme choice and its persistence.
 library;
 
 import 'package:material_ui/material_ui.dart';
 
 import 'data/content_loader.dart';
+import 'data/link_opener.dart';
+import 'data/progress_store.dart';
+import 'domain/progress/progress.dart';
 import 'ui/shell/shell.dart';
+import 'ui/theme/theme.dart';
 
-/// Root widget. Theme follows the system until the user toggles it.
+/// The application. Theme follows the system until the user toggles it, then the choice is saved.
 class ImmunoAtlasApp extends StatefulWidget {
-  const ImmunoAtlasApp({super.key, required this.content});
+  const ImmunoAtlasApp({
+    super.key,
+    required this.content,
+    this.store,
+    this.progress = const Progress(),
+    this.openLink = openExternalLink,
+    this.startupNotice,
+  });
 
   final ContentState content;
+  final ProgressStore? store;
+  final Progress progress;
+  final Future<bool> Function(String url) openLink;
+  final String? startupNotice;
 
   /// Creates the root state.
   @override
   State<ImmunoAtlasApp> createState() => _ImmunoAtlasAppState();
 }
 
-/// Owns the theme mode.
+/// Owns the progress value.
 class _ImmunoAtlasAppState extends State<ImmunoAtlasApp> {
-  final ValueNotifier<ThemeMode> _mode = ValueNotifier(ThemeMode.system);
+  late final ValueNotifier<Progress> _progress = ValueNotifier(widget.progress);
 
   /// Releases the notifier.
   @override
   void dispose() {
-    _mode.dispose();
+    _progress.dispose();
     super.dispose();
   }
 
-  /// Builds a light or dark theme from the primary indigo.
-  ThemeData _theme(Brightness brightness) => ThemeData(
-    colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF3730A3), brightness: brightness),
-  );
+  /// Flips the theme and saves the choice. A failed save only means it is not remembered.
+  Future<void> _toggleDark(bool currentlyDark) async {
+    final p = _progress.value;
+    _progress.value = Progress(cards: p.cards, history: p.history, darkMode: !currentlyDark);
+    try {
+      await widget.store?.save(_progress.value);
+    } on Exception catch (e) {
+      debugPrint('could not save settings: $e');
+    }
+  }
 
-  /// Rebuilds the app when the theme mode changes.
+  /// Rebuilds when settings change.
   @override
   Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: _mode,
-    builder: (context, mode, _) => MaterialApp(
+    valueListenable: _progress,
+    builder: (context, progress, _) => MaterialApp(
       title: 'ImmunoAtlas',
       debugShowCheckedModeBanner: false,
-      theme: _theme(Brightness.light),
-      darkTheme: _theme(Brightness.dark),
-      themeMode: mode,
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
+      themeMode: switch (progress.darkMode) {
+        null => ThemeMode.system,
+        true => ThemeMode.dark,
+        false => ThemeMode.light,
+      },
       home: Builder(
         builder: (context) => Shell(
           content: widget.content,
-          onToggleDark: () =>
-              _mode.value = Theme.of(context).brightness == Brightness.dark ? ThemeMode.light : ThemeMode.dark,
+          openLink: widget.openLink,
+          startupNotice: widget.startupNotice,
+          onToggleDark: () => _toggleDark(Theme.of(context).brightness == Brightness.dark),
         ),
       ),
     ),

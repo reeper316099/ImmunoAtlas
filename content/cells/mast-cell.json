@@ -1,0 +1,79 @@
+{
+  "id": "mast-cell",
+  "type": "cell",
+  "title": "Mast cell",
+  "aliases": [],
+  "oneLine": {
+    "text": "A tissue cell that helps start acute inflammation.",
+    "factIds": [
+      "mast-cell.f1",
+      "mast-cell.f2"
+    ]
+  },
+  "summary": {
+    "text": "Mast cells sit in tissues, react early to infection or injury, and take part in allergic responses.",
+    "factIds": [
+      "mast-cell.f1",
+      "mast-cell.f2",
+      "mast-cell.f3",
+      "mast-cell.f4"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "mast-cell.f1",
+      "statement": "Mast cells help initiate acute inflammatory responses, such as those in allergy and asthma.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "mast-cell.f2",
+      "statement": "Mast cells generally live in connective tissue around blood vessels and are especially common at mucosal surfaces.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "mast-cell.f3",
+      "statement": "Mast cells act as sentinels and release cytokines early in response to infection or injury.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "mast-cell.f4",
+      "statement": "In type I hypersensitivity, IgE bound to mast cells is cross-linked by an allergen and the cells release mediators such as histamine.",
+      "citations": [
+        "marshall-hypersensitivity"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "partOf",
+      "target": "innate-immunity",
+      "factIds": [
+        "innate-immunity.f4"
+      ]
+    },
+    {
+      "type": "produces",
+      "target": "cytokine",
+      "factIds": [
+        "mast-cell.f3"
+      ]
+    }
+  ],
+  "tags": [
+    "innate",
+    "disease"
+  ],
+  "status": "draft",
+  "ontologyId": "CL:0000097"
+}

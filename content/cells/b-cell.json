@@ -1,0 +1,94 @@
+{
+  "id": "b-cell",
+  "type": "cell",
+  "title": "B cell",
+  "aliases": [
+    "B lymphocyte"
+  ],
+  "oneLine": {
+    "text": "The cell line that makes antibodies.",
+    "factIds": [
+      "b-cell.f2"
+    ]
+  },
+  "summary": {
+    "text": "B cells recognize antigen directly. When activated they multiply and become plasma cells or memory B cells.",
+    "factIds": [
+      "b-cell.f3",
+      "b-cell.f4"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "b-cell.f1",
+      "statement": "B cells originate in the bone marrow from hematopoietic stem cells and, once mature, exit the marrow with their own antigen receptor on the surface.",
+      "citations": [
+        "marshall-bcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "b-cell.f2",
+      "statement": "The main function of B cells is producing antibodies, which requires further differentiation.",
+      "citations": [
+        "marshall-bcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "b-cell.f3",
+      "statement": "Unlike T cells, B cells can recognize antigen directly, without antigen-presenting cells.",
+      "citations": [
+        "marshall-bcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "b-cell.f4",
+      "statement": "Activated B cells proliferate and differentiate into plasma cells or memory B cells.",
+      "citations": [
+        "marshall-bcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "b-cell.f5",
+      "statement": "Under some circumstances B cells can act as antigen-presenting cells.",
+      "citations": [
+        "marshall-bcells"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "derivesFrom",
+      "target": "hematopoietic-stem-cell",
+      "factIds": [
+        "b-cell.f1"
+      ]
+    },
+    {
+      "type": "presentsTo",
+      "target": "t-cell",
+      "factIds": [
+        "b-cell.f5"
+      ]
+    },
+    {
+      "type": "partOf",
+      "target": "adaptive-immunity",
+      "factIds": [
+        "adaptive-immunity.f4"
+      ]
+    }
+  ],
+  "tags": [
+    "adaptive",
+    "lymphocyte",
+    "antigen-presenting"
+  ],
+  "status": "draft",
+  "ontologyId": "CL:0000236"
+}

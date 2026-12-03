@@ -1,0 +1,77 @@
+{
+  "id": "plasma-cell",
+  "type": "cell",
+  "title": "Plasma cell",
+  "aliases": [],
+  "oneLine": {
+    "text": "A differentiated B cell that secretes large amounts of antibody.",
+    "factIds": [
+      "plasma-cell.f1",
+      "plasma-cell.f2"
+    ]
+  },
+  "summary": {
+    "text": "Plasma cells release antibody into the circulation and tissues and are relatively short-lived.",
+    "factIds": [
+      "plasma-cell.f2",
+      "plasma-cell.f3"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "plasma-cell.f1",
+      "statement": "Plasma cells are antibody-secreting cells that differentiate from activated B cells.",
+      "citations": [
+        "marshall-bcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "plasma-cell.f2",
+      "statement": "Plasma cells produce large amounts of antibody that enters the circulation and tissues.",
+      "citations": [
+        "marshall-bcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "plasma-cell.f3",
+      "statement": "Plasma cells are relatively short-lived and often die by apoptosis once the trigger of the response is gone.",
+      "citations": [
+        "marshall-bcells"
+      ],
+      "simplified": true,
+      "note": "The source gives this as the general case only."
+    }
+  ],
+  "relations": [
+    {
+      "type": "derivesFrom",
+      "target": "b-cell",
+      "factIds": [
+        "plasma-cell.f1"
+      ]
+    },
+    {
+      "type": "produces",
+      "target": "antibody",
+      "factIds": [
+        "plasma-cell.f2"
+      ]
+    },
+    {
+      "type": "partOf",
+      "target": "adaptive-immunity",
+      "factIds": [
+        "adaptive-immunity.f4"
+      ]
+    }
+  ],
+  "tags": [
+    "adaptive",
+    "lymphocyte"
+  ],
+  "status": "draft",
+  "ontologyId": "CL:0000786"
+}

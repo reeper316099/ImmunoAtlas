@@ -1,0 +1,63 @@
+{
+  "id": "memory-b-cell",
+  "type": "cell",
+  "title": "Memory B cell",
+  "aliases": [],
+  "oneLine": {
+    "text": "A long-lived B cell that answers quickly on re-exposure.",
+    "factIds": [
+      "memory-b-cell.f1",
+      "memory-b-cell.f2"
+    ]
+  },
+  "summary": {
+    "text": "Memory B cells persist after an infection and respond fast if the same antigen returns.",
+    "factIds": [
+      "memory-b-cell.f1",
+      "memory-b-cell.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "memory-b-cell.f1",
+      "statement": "After an infection, long-lived memory B cells remain and keep their antigen receptors.",
+      "citations": [
+        "marshall-bcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "memory-b-cell.f2",
+      "statement": "On re-exposure, memory B cells can respond quickly by producing antibodies.",
+      "citations": [
+        "marshall-bcells"
+      ],
+      "simplified": true,
+      "note": "The steps between re-exposure and antibody release are not shown."
+    }
+  ],
+  "relations": [
+    {
+      "type": "derivesFrom",
+      "target": "b-cell",
+      "factIds": [
+        "b-cell.f4"
+      ]
+    },
+    {
+      "type": "partOf",
+      "target": "adaptive-immunity",
+      "factIds": [
+        "adaptive-immunity.f4",
+        "b-cell.f4"
+      ]
+    }
+  ],
+  "tags": [
+    "adaptive",
+    "lymphocyte"
+  ],
+  "status": "draft",
+  "ontologyId": "CL:0000787"
+}

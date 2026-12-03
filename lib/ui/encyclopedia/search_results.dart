@@ -1,0 +1,91 @@
+/// Instant results, grouped by type, with matches highlighted and an explanation.
+library;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../domain/models/entry.dart';
+import '../../domain/search/search_index.dart';
+import '../../domain/search/tokenizer.dart';
+import '../theme/theme.dart';
+import 'common.dart';
+
+/// Plain-words reason a result appeared.
+String explain(SearchHit hit) => switch (hit.tier) {
+  MatchTier.exactTitle => 'Your search is exactly this title.',
+  MatchTier.exactAlias => 'Your search is exactly another name for this entry.',
+  MatchTier.ranked => [
+    for (final MapEntry(key: term, value: fields) in hit.matches.entries)
+      '"$term" found in ${fields.map((f) => switch (f) {
+        SearchField.title => 'the title',
+        SearchField.aliases => 'another name',
+        SearchField.oneLine => 'the short description',
+        SearchField.body => 'the text',
+      }).join(', ')}',
+  ].join('; '),
+};
+
+/// Splits [text] into spans, marking words whose folded form is a matched term.
+List<TextSpan> highlight(String text, Set<String> terms, TextStyle marked) {
+  final spans = <TextSpan>[];
+  var end = 0;
+  for (final match in RegExp(r'[^\s\-.,;:()/]+').allMatches(text)) {
+    final word = match.group(0) ?? '';
+    if (!terms.contains(compactKey(word))) continue;
+    spans
+      ..add(TextSpan(text: text.substring(end, match.start)))
+      ..add(TextSpan(text: word, style: marked));
+    end = match.end;
+  }
+  return spans..add(TextSpan(text: text.substring(end)));
+}
+
+/// The results list.
+class SearchResults extends StatelessWidget {
+  const SearchResults({super.key, required this.query, required this.hits, required this.onOpen});
+
+  final String query;
+  final List<SearchHit> hits;
+  final ValueChanged<String> onOpen;
+
+  /// Builds groups in the order of their best result.
+  @override
+  Widget build(BuildContext context) {
+    final t = tokensOf(context);
+    final marked = TextStyle(backgroundColor: t.accentFill, color: t.onAccentFill, fontWeight: FontWeight.bold);
+    final groups = <EntryType, List<SearchHit>>{};
+    for (final h in hits) {
+      groups.putIfAbsent(h.entry.type, () => []).add(h);
+    }
+    return ListView(
+      padding: const EdgeInsets.all(24),
+      children: [
+        const Heading('Search results', large: true),
+        if (hits.isEmpty)
+          Text('No results for "$query". Try another spelling, or open the glossary.')
+        else
+          Text('${hits.length} ${hits.length == 1 ? 'result' : 'results'}'),
+        for (final MapEntry(key: type, value: group) in groups.entries) ...[
+          Heading(typeName(type)),
+          for (final hit in group)
+            Card(
+              child: ListTile(
+                title: Text.rich(TextSpan(children: highlight(hit.entry.title, hit.matches.keys.toSet(), marked))),
+                subtitle: Text.rich(
+                  TextSpan(children: highlight(hit.entry.oneLine.text, hit.matches.keys.toSet(), marked)),
+                ),
+                trailing: Tooltip(
+                  message: explain(hit),
+                  triggerMode: TooltipTriggerMode.tap,
+                  child: Semantics(
+                    label: 'Why this result: ${explain(hit)}',
+                    child: const Padding(padding: EdgeInsets.all(8), child: Text('Why?')),
+                  ),
+                ),
+                onTap: () => onOpen(hit.entry.id),
+              ),
+            ),
+        ],
+      ],
+    );
+  }
+}

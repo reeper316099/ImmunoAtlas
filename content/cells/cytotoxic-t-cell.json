@@ -1,0 +1,82 @@
+{
+  "id": "cytotoxic-t-cell",
+  "type": "cell",
+  "title": "Cytotoxic T cell",
+  "aliases": [
+    "CD8+ T cell",
+    "CD8 T cell"
+  ],
+  "oneLine": {
+    "text": "A CD8+ T cell that destroys infected and tumour cells.",
+    "factIds": [
+      "cytotoxic-t-cell.f1"
+    ]
+  },
+  "summary": {
+    "text": "Cytotoxic T cells recognize peptides on MHC class I and cause the target cell to die by apoptosis. A few remain as memory cells.",
+    "factIds": [
+      "cytotoxic-t-cell.f2",
+      "cytotoxic-t-cell.f3",
+      "cytotoxic-t-cell.f4"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "cytotoxic-t-cell.f1",
+      "statement": "CD8+ cytotoxic T cells mainly destroy cells infected by agents such as viruses, and tumour cells that express suitable antigens.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "cytotoxic-t-cell.f2",
+      "statement": "Cytotoxic T cells are activated when their receptor engages peptide bound to MHC class I.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "cytotoxic-t-cell.f3",
+      "statement": "Effector cytotoxic T cells release substances that induce apoptosis in target cells.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "cytotoxic-t-cell.f4",
+      "statement": "After an infection resolves most effector cells die, but a few remain as memory cells.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "derivesFrom",
+      "target": "t-cell",
+      "factIds": [
+        "antigen-presentation.f2"
+      ]
+    },
+    {
+      "type": "partOf",
+      "target": "adaptive-immunity",
+      "factIds": [
+        "adaptive-immunity.f4",
+        "antigen-presentation.f2"
+      ]
+    }
+  ],
+  "tags": [
+    "adaptive",
+    "lymphocyte",
+    "disease"
+  ],
+  "status": "draft",
+  "ontologyId": "CL:0000910"
+}

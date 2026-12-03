@@ -1,0 +1,56 @@
+{
+  "id": "hematopoietic-stem-cell",
+  "type": "cell",
+  "title": "Hematopoietic stem cell",
+  "aliases": [
+    "HSC"
+  ],
+  "oneLine": {
+    "text": "A bone marrow stem cell from which T and B cells come.",
+    "factIds": [
+      "hematopoietic-stem-cell.f1",
+      "hematopoietic-stem-cell.f2"
+    ]
+  },
+  "summary": {
+    "text": "This entry covers only the part of the story in the current source: the origin of T and B cells.",
+    "factIds": [
+      "hematopoietic-stem-cell.f1",
+      "hematopoietic-stem-cell.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "hematopoietic-stem-cell.f1",
+      "statement": "In the bone marrow, hematopoietic stem cells are the origin of T cells.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "hematopoietic-stem-cell.f2",
+      "statement": "In the bone marrow, hematopoietic stem cells are also the origin of B cells.",
+      "citations": [
+        "marshall-bcells"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "locatedIn",
+      "target": "bone-marrow",
+      "factIds": [
+        "hematopoietic-stem-cell.f1",
+        "hematopoietic-stem-cell.f2"
+      ]
+    }
+  ],
+  "tags": [
+    "progenitor"
+  ],
+  "status": "draft",
+  "ontologyId": "CL:0000037"
+}

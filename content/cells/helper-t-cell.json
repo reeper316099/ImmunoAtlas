@@ -1,0 +1,122 @@
+{
+  "id": "helper-t-cell",
+  "type": "cell",
+  "title": "Helper T cell",
+  "aliases": [
+    "CD4+ T cell",
+    "T helper cell",
+    "Th cell"
+  ],
+  "oneLine": {
+    "text": "A CD4+ T cell that directs other immune cells.",
+    "factIds": [
+      "helper-t-cell.f1",
+      "helper-t-cell.f2"
+    ]
+  },
+  "summary": {
+    "text": "Helper T cells recognize antigen on MHC class II and release cytokines that shape the response. Th1, Th2 and Th17 are common response types.",
+    "factIds": [
+      "helper-t-cell.f3",
+      "helper-t-cell.f4"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "helper-t-cell.f1",
+      "statement": "CD4+ helper T cells help establish and maximize immune responses.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "helper-t-cell.f2",
+      "statement": "Helper T cells do not kill infected cells themselves; they direct other cells to do so.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": true,
+      "note": "Stated as a general rule; the source does not discuss exceptions."
+    },
+    {
+      "id": "helper-t-cell.f3",
+      "statement": "Helper T cells are activated by recognizing antigen bound to MHC class II molecules.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "helper-t-cell.f4",
+      "statement": "The most frequent helper T cell response types are Th1, Th2 and Th17.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": true,
+      "note": "Only the three response types the source calls most frequent are named."
+    },
+    {
+      "id": "helper-t-cell.f5",
+      "statement": "The Th1 response produces interferon-gamma, which boosts the bacteria-killing activity of macrophages.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "helper-t-cell.f6",
+      "statement": "The Th2 response releases IL-4, IL-5 and IL-13, which support IgE-producing B cells and the recruitment of mast cells and eosinophils.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "helper-t-cell.f7",
+      "statement": "The Th17 response is marked by IL-17 family cytokines and is associated with ongoing inflammation.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "derivesFrom",
+      "target": "t-cell",
+      "factIds": [
+        "antigen-presentation.f2"
+      ]
+    },
+    {
+      "type": "activates",
+      "target": "macrophage",
+      "factIds": [
+        "helper-t-cell.f5"
+      ]
+    },
+    {
+      "type": "produces",
+      "target": "cytokine",
+      "factIds": [
+        "helper-t-cell.f6"
+      ]
+    },
+    {
+      "type": "partOf",
+      "target": "adaptive-immunity",
+      "factIds": [
+        "adaptive-immunity.f4",
+        "antigen-presentation.f2"
+      ]
+    }
+  ],
+  "tags": [
+    "adaptive",
+    "lymphocyte"
+  ],
+  "status": "draft",
+  "ontologyId": "CL:0000912"
+}

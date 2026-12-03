@@ -60,12 +60,22 @@ class Section {
 
 /// One checkable statement.
 class Fact {
-  const Fact({required this.id, required this.statement, required this.citations, required this.simplified, this.note});
+  const Fact({
+    required this.id,
+    required this.statement,
+    required this.citations,
+    required this.simplified,
+    this.note,
+    this.differs,
+  });
 
   final String id, statement;
   final List<String> citations;
   final bool simplified;
   final String? note;
+
+  /// Set when references disagree; shown beside the fact.
+  final String? differs;
 
   /// Parses one fact.
   factory Fact.read(Reader r) => Fact(
@@ -74,6 +84,7 @@ class Fact {
     citations: r.strings('citations'),
     simplified: r.boolean('simplified'),
     note: r.optionalString('note'),
+    differs: r.optionalString('differs'),
   );
 }
 

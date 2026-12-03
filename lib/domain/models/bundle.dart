@@ -6,6 +6,18 @@ import 'entry.dart';
 import 'reader.dart';
 import 'study.dart';
 
+/// A term imported from the Cell Ontology (CC BY 4.0); its wording is quoted, not ours.
+class OntologyTerm {
+  const OntologyTerm({required this.id, required this.label, this.definition});
+
+  final String id, label;
+  final String? definition;
+
+  /// Parses one term.
+  factory OntologyTerm.read(Reader r) =>
+      OntologyTerm(id: r.string('id'), label: r.string('label'), definition: r.optionalString('definition'));
+}
+
 /// The full content set.
 class ContentBundle {
   const ContentBundle({
@@ -15,7 +27,7 @@ class ContentBundle {
     required this.flashcards,
     required this.questions,
     required this.walkthroughs,
-    required this.ontologyIds,
+    required this.ontology,
     required this.quizRules,
   });
 
@@ -25,7 +37,7 @@ class ContentBundle {
   final List<Flashcard> flashcards;
   final List<Question> questions;
   final List<Walkthrough> walkthroughs;
-  final List<String> ontologyIds;
+  final List<OntologyTerm> ontology;
   final List<QuizRule> quizRules;
 
   /// Parses a decoded bundle; throws [ContentFormatException] on any shape problem.
@@ -39,7 +51,7 @@ class ContentBundle {
       flashcards: r.objects('flashcards', Flashcard.read),
       questions: r.objects('questions', Question.read),
       walkthroughs: r.objects('walkthroughs', Walkthrough.read),
-      ontologyIds: r.strings('ontologyIds'),
+      ontology: r.objects('ontology', OntologyTerm.read),
       quizRules: r.objects('quizRules', QuizRule.read),
     ),
   );

@@ -1,0 +1,42 @@
+{
+  "id": "immunodeficiency",
+  "type": "disorderConcept",
+  "title": "Immunodeficiency",
+  "aliases": [],
+  "oneLine": {
+    "text": "A weakened or absent ability to fight infection.",
+    "factIds": [
+      "immunodeficiency.f1"
+    ]
+  },
+  "summary": {
+    "text": "It can be primary, from a genetic defect, or secondary to another cause.",
+    "factIds": [
+      "immunodeficiency.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "immunodeficiency.f1",
+      "statement": "In immunodeficiency, defence against infectious disease is weakened or missing altogether.",
+      "citations": [
+        "marshall-immunodeficiency"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "immunodeficiency.f2",
+      "statement": "Primary immunodeficiency comes from a genetic defect; secondary immunodeficiency is acquired from another cause.",
+      "citations": [
+        "marshall-immunodeficiency"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [],
+  "tags": [
+    "disease"
+  ],
+  "status": "draft"
+}

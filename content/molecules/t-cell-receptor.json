@@ -1,0 +1,53 @@
+{
+  "id": "t-cell-receptor",
+  "type": "molecule",
+  "title": "T cell receptor",
+  "aliases": [
+    "TCR"
+  ],
+  "oneLine": {
+    "text": "The antigen-binding receptor on T cells.",
+    "factIds": [
+      "t-cell-receptor.f1"
+    ]
+  },
+  "summary": {
+    "text": "Across the T cell population there is a wide range of receptors, each able to bind particular peptides.",
+    "factIds": [
+      "t-cell-receptor.f1",
+      "t-cell-receptor.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "t-cell-receptor.f1",
+      "statement": "T cells express antigen-binding T cell receptors on their membrane.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "t-cell-receptor.f2",
+      "statement": "The wide range of T cell receptors allows binding to specific foreign peptides.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "partOf",
+      "target": "t-cell",
+      "factIds": [
+        "t-cell-receptor.f1"
+      ]
+    }
+  ],
+  "tags": [
+    "receptor"
+  ],
+  "status": "draft"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "mhc-class-i",
+  "type": "molecule",
+  "title": "MHC class I",
+  "aliases": [
+    "MHC I",
+    "MHC-I"
+  ],
+  "oneLine": {
+    "text": "Shows peptides from inside the cell, on all nucleated cells.",
+    "factIds": [
+      "mhc-class-i.f1",
+      "mhc-class-i.f2"
+    ]
+  },
+  "summary": {
+    "text": "MHC class I displays intracellular peptides and is the signal cytotoxic T cells read.",
+    "factIds": [
+      "mhc-class-i.f2",
+      "mhc-class-i.f3"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "mhc-class-i.f1",
+      "statement": "MHC class I molecules are found on all nucleated cells.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "mhc-class-i.f2",
+      "statement": "MHC class I presents endogenous (intracellular) peptides.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": true,
+      "note": "The source gives only this route for class I."
+    },
+    {
+      "id": "mhc-class-i.f3",
+      "statement": "CD8+ cytotoxic T cells are activated by peptide bound to MHC class I.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "mhc-class-i.f4",
+      "statement": "In humans, class I includes HLA-A, HLA-B and HLA-C.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "presentsTo",
+      "target": "cytotoxic-t-cell",
+      "factIds": [
+        "mhc-class-i.f3"
+      ]
+    }
+  ],
+  "tags": [
+    "antigen-presentation"
+  ],
+  "status": "draft"
+}

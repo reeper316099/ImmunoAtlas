@@ -1,0 +1,75 @@
+{
+  "id": "hypersensitivity",
+  "type": "disorderConcept",
+  "title": "Hypersensitivity",
+  "aliases": [],
+  "oneLine": {
+    "text": "Undesirable responses by an otherwise normal immune system.",
+    "factIds": [
+      "hypersensitivity.f1"
+    ]
+  },
+  "summary": {
+    "text": "Four types are distinguished by what drives them.",
+    "factIds": [
+      "hypersensitivity.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "hypersensitivity.f1",
+      "statement": "A hypersensitivity reaction is an unwanted response mounted by an immune system that is otherwise normal.",
+      "citations": [
+        "marshall-hypersensitivity"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "hypersensitivity.f2",
+      "statement": "The four types are immediate (I), cytotoxic or antibody-dependent (II), immune complex (III) and delayed-type (IV).",
+      "citations": [
+        "marshall-hypersensitivity"
+      ],
+      "simplified": true,
+      "note": "A classification scheme; real conditions can be less tidy."
+    },
+    {
+      "id": "hypersensitivity.f3",
+      "statement": "Type I is an IgE-mediated allergic reaction on re-exposure to an allergen.",
+      "citations": [
+        "marshall-hypersensitivity"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "hypersensitivity.f4",
+      "statement": "Type II involves IgG and IgM binding the body's own cell-surface molecules and activating complement.",
+      "citations": [
+        "marshall-hypersensitivity"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "hypersensitivity.f5",
+      "statement": "Type III involves immune complexes with soluble proteins that deposit in tissues.",
+      "citations": [
+        "marshall-hypersensitivity"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "hypersensitivity.f6",
+      "statement": "Type IV is driven by T cells and monocytes or macrophages, not antibodies.",
+      "citations": [
+        "marshall-hypersensitivity"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [],
+  "tags": [
+    "disease"
+  ],
+  "status": "draft"
+}

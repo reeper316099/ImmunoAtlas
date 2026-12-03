@@ -1,0 +1,52 @@
+{
+  "id": "phagocytosis",
+  "type": "process",
+  "title": "Phagocytosis",
+  "aliases": [],
+  "oneLine": {
+    "text": "Immune cells engulfing microbes and debris.",
+    "factIds": [
+      "phagocytosis.f1"
+    ]
+  },
+  "summary": {
+    "text": "Phagocytosis clears microbes and dead material, and can lead on to activation of adaptive immunity.",
+    "factIds": [
+      "phagocytosis.f1",
+      "phagocytosis.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "phagocytosis.f1",
+      "statement": "In phagocytosis, an immune cell takes in microbes or cell debris by engulfing them.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": true,
+      "note": "The stages inside the cell are not described."
+    },
+    {
+      "id": "phagocytosis.f2",
+      "statement": "Phagocytic activity can activate adaptive immunity by mobilizing antigen-presenting cells.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "partOf",
+      "target": "innate-immunity",
+      "factIds": [
+        "innate-immunity.f3"
+      ]
+    }
+  ],
+  "tags": [
+    "innate"
+  ],
+  "status": "draft"
+}

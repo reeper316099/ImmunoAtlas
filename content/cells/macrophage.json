@@ -1,0 +1,80 @@
+{
+  "id": "macrophage",
+  "type": "cell",
+  "title": "Macrophage",
+  "aliases": [],
+  "oneLine": {
+    "text": "A long-lived phagocyte that can also present antigen to T cells.",
+    "factIds": [
+      "macrophage.f1",
+      "macrophage.f2",
+      "macrophage.f3"
+    ]
+  },
+  "summary": {
+    "text": "Macrophages engulf and kill microbes and also show antigen fragments to T cells, linking innate and adaptive responses.",
+    "factIds": [
+      "macrophage.f1",
+      "macrophage.f3"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "macrophage.f1",
+      "statement": "Macrophages are phagocytes: they engulf microbes and kill them by several routes.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "macrophage.f2",
+      "statement": "Macrophages are long-lived cells.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "macrophage.f3",
+      "statement": "Macrophages take part in presenting antigen to T cells.",
+      "citations": [
+        "marshall-innate",
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "macrophage.f4",
+      "statement": "Macrophages are among the cells that carry MHC class II molecules.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "partOf",
+      "target": "innate-immunity",
+      "factIds": [
+        "innate-immunity.f4"
+      ]
+    },
+    {
+      "type": "presentsTo",
+      "target": "t-cell",
+      "factIds": [
+        "macrophage.f3"
+      ]
+    }
+  ],
+  "tags": [
+    "innate",
+    "phagocyte",
+    "antigen-presenting"
+  ],
+  "status": "draft",
+  "ontologyId": "CL:0000235"
+}

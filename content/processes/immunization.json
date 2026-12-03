@@ -1,0 +1,64 @@
+{
+  "id": "immunization",
+  "type": "process",
+  "title": "Immunization",
+  "aliases": [
+    "Vaccination"
+  ],
+  "oneLine": {
+    "text": "Gaining adaptive immunity, actively or passively.",
+    "factIds": [
+      "immunization.f1",
+      "immunization.f2"
+    ]
+  },
+  "summary": {
+    "text": "Active immunization means making your own antibodies, after infection or a vaccine. Passive immunization transfers ready-made ones.",
+    "factIds": [
+      "immunization.f1",
+      "immunization.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "immunization.f1",
+      "statement": "In passive immunization, antibodies already made by one individual are given to another, as happens across the placenta.",
+      "citations": [
+        "marshall-immunization"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "immunization.f2",
+      "statement": "Active immunization is the production of antibodies after exposure to an antigen, through natural infection or vaccination.",
+      "citations": [
+        "marshall-immunization"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "immunization.f3",
+      "statement": "What a vaccine contains varies: a weakened pathogen, an inactivated organism, or particular proteins or carbohydrates.",
+      "citations": [
+        "marshall-immunization"
+      ],
+      "simplified": true,
+      "note": "Only the vaccine contents listed by this 2018 source are given."
+    },
+    {
+      "id": "immunization.f4",
+      "statement": "Adjuvants are often needed to improve the response to an injected antigen.",
+      "citations": [
+        "marshall-immunization"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [],
+  "tags": [
+    "adaptive",
+    "disease"
+  ],
+  "status": "draft"
+}

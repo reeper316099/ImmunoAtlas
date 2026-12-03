@@ -46,6 +46,6 @@ ContentBundle bundleOf(List<Entry> entries, [List<QuizRule> rules = const []]) =
   flashcards: const [],
   questions: const [],
   walkthroughs: const [],
-  ontologyIds: const [],
+  ontology: const [],
   quizRules: rules,
 );

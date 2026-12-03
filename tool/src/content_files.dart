@@ -40,7 +40,7 @@ List<Map<String, Object?>> readCitations(File file) {
   ];
 }
 
-/// Collects all authored content plus the ontology ids from the pipeline output.
+/// Collects all authored content plus the ontology terms from the pipeline output.
 Map<String, Object?> readContent(String root) {
   List<Object?> all(List<String> folders) => [
     for (final folder in folders)
@@ -49,10 +49,11 @@ Map<String, Object?> readContent(String root) {
   final rules = File('$root/content/quiz_rules.json');
   final base = File('$root/assets/data/cells_base.json');
   final Object? decoded = base.existsSync() ? decodeFile(base) : null;
-  final ontologyIds = <String>[
+  final ontology = <Object?>[
     if (decoded case {'terms': final List<Object?> terms})
       for (final t in terms)
-        if (t case {'id': final String id}) id,
+        if (t case {'id': final String id, 'label': final String label})
+          {'id': id, 'label': label, if (t case {'definition': final String d}) 'definition': d},
   ];
   return {
     'citations': readCitations(File('$root/content/sources.yaml')),
@@ -61,7 +62,7 @@ Map<String, Object?> readContent(String root) {
     'flashcards': _flatten(all(['flashcards'])),
     'questions': _flatten(all(['questions'])),
     'walkthroughs': all(['walkthroughs']),
-    'ontologyIds': ontologyIds,
+    'ontology': ontology,
     'quizRules': _flatten([if (rules.existsSync()) decodeFile(rules)]),
   };
 }

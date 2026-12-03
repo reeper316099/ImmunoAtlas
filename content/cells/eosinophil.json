@@ -1,0 +1,64 @@
+{
+  "id": "eosinophil",
+  "type": "cell",
+  "title": "Eosinophil",
+  "aliases": [],
+  "oneLine": {
+    "text": "A granulocyte important against large parasites.",
+    "factIds": [
+      "eosinophil.f1",
+      "eosinophil.f2"
+    ]
+  },
+  "summary": {
+    "text": "Eosinophils can phagocytose and help destroy parasites too large to engulf. They are also involved in allergy.",
+    "factIds": [
+      "eosinophil.f1",
+      "eosinophil.f2",
+      "eosinophil.f3"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "eosinophil.f1",
+      "statement": "Eosinophils are granulocytes with phagocytic properties.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "eosinophil.f2",
+      "statement": "Parasites are frequently too big for phagocytosis, and eosinophils are important in destroying them.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "eosinophil.f3",
+      "statement": "With mast cells and basophils, eosinophils help control mechanisms linked to allergy and asthma.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "partOf",
+      "target": "innate-immunity",
+      "factIds": [
+        "innate-immunity.f4"
+      ]
+    }
+  ],
+  "tags": [
+    "innate",
+    "disease",
+    "granulocyte"
+  ],
+  "status": "draft",
+  "ontologyId": "CL:0000771"
+}

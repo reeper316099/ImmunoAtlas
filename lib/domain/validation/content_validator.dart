@@ -62,7 +62,7 @@ List<String> validateContent(ContentBundle bundle) {
       required('$at relation ${r.type.name} "${r.target}"', 'fact', r.factIds, facts);
     }
     refs(at, 'diagram', e.diagrams, diagrams);
-    if (e.ontologyId case final id?) refs(at, 'ontology id', [id], bundle.ontologyIds.toSet());
+    if (e.ontologyId case final id?) refs(at, 'ontology id', [id], bundle.ontology.map((t) => t.id).toSet());
     if (e.status == EntryStatus.reviewed && (e.reviewedBy == null || !_date.hasMatch(e.lastReviewed ?? ''))) {
       errors.add('$at: "reviewed" needs reviewedBy and lastReviewed (YYYY-MM-DD)');
     }

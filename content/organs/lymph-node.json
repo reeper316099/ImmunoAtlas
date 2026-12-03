@@ -1,0 +1,35 @@
+{
+  "id": "lymph-node",
+  "type": "organ",
+  "title": "Lymph node",
+  "aliases": [],
+  "oneLine": {
+    "text": "A meeting place for T cells and antigen-presenting cells.",
+    "factIds": [
+      "lymph-node.f1"
+    ]
+  },
+  "summary": {
+    "text": "Gathering both cell types in lymph nodes raises the chance that the right T cell meets the right antigen.",
+    "factIds": [
+      "lymph-node.f1"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "lymph-node.f1",
+      "statement": "T cells and antigen-presenting cells accumulate in lymph nodes, which makes it more likely that a matching pair meets.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": true,
+      "note": "The structure of the lymph node is not covered yet."
+    }
+  ],
+  "relations": [],
+  "tags": [
+    "lymphoid-organ"
+  ],
+  "status": "draft"
+}

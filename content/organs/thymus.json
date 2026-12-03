@@ -1,0 +1,34 @@
+{
+  "id": "thymus",
+  "type": "organ",
+  "title": "Thymus",
+  "aliases": [],
+  "oneLine": {
+    "text": "Where T cells mature.",
+    "factIds": [
+      "thymus.f1"
+    ]
+  },
+  "summary": {
+    "text": "After leaving the bone marrow, developing T cells mature in the thymus.",
+    "factIds": [
+      "thymus.f1"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "thymus.f1",
+      "statement": "T cells mature in the thymus.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [],
+  "tags": [
+    "lymphoid-organ"
+  ],
+  "status": "draft"
+}

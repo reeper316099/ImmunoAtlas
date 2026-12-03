@@ -1,0 +1,51 @@
+{
+  "id": "cytokine",
+  "type": "molecule",
+  "title": "Cytokine",
+  "aliases": [],
+  "oneLine": {
+    "text": "A small signalling protein used between cells.",
+    "factIds": [
+      "cytokine.f1"
+    ]
+  },
+  "summary": {
+    "text": "Cytokines coordinate cell recruitment and inflammation. TNF, IL-1 and IL-6 are key early ones against bacteria.",
+    "factIds": [
+      "cytokine.f1",
+      "cytokine.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "cytokine.f1",
+      "statement": "Cytokines and chemokines are small proteins involved in communication between cells and in recruiting them.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "cytokine.f2",
+      "statement": "TNF, IL-1 and IL-6 are key inflammatory cytokines released early in response to bacterial infection.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "cytokine.f3",
+      "statement": "These inflammatory cytokines also contribute to fever.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [],
+  "tags": [
+    "signalling"
+  ],
+  "status": "draft"
+}

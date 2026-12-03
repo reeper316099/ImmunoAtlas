@@ -1,0 +1,62 @@
+{
+  "id": "adaptive-immunity",
+  "type": "concept",
+  "title": "Adaptive immunity",
+  "aliases": [
+    "Acquired immunity"
+  ],
+  "oneLine": {
+    "text": "Antigen-specific defence with memory.",
+    "factIds": [
+      "adaptive-immunity.f1",
+      "adaptive-immunity.f2"
+    ]
+  },
+  "summary": {
+    "text": "Adaptive immunity takes longer to peak but responds faster to the same antigen next time.",
+    "factIds": [
+      "adaptive-immunity.f1",
+      "adaptive-immunity.f2"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "adaptive-immunity.f1",
+      "statement": "Adaptive immunity is antigen-specific and has a lag between exposure and maximal response.",
+      "citations": [
+        "marshall-background"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "adaptive-immunity.f2",
+      "statement": "Memory lets adaptive immunity respond faster and more efficiently on later exposure.",
+      "citations": [
+        "marshall-background"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "adaptive-immunity.f3",
+      "statement": "Innate and adaptive immunity are complementary, and defects in either leave the host vulnerable.",
+      "citations": [
+        "marshall-background"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "adaptive-immunity.f4",
+      "statement": "The cells of adaptive immunity include antigen-specific T cells, and B cells that differentiate into antibody-producing plasma cells.",
+      "citations": [
+        "marshall-adaptive"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [],
+  "tags": [
+    "overview"
+  ],
+  "status": "draft"
+}

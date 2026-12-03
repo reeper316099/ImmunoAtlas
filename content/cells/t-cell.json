@@ -1,0 +1,104 @@
+{
+  "id": "t-cell",
+  "type": "cell",
+  "title": "T cell",
+  "aliases": [
+    "T lymphocyte"
+  ],
+  "oneLine": {
+    "text": "An adaptive immune cell that matures in the thymus.",
+    "factIds": [
+      "t-cell.f1",
+      "t-cell.f2"
+    ]
+  },
+  "summary": {
+    "text": "T cells carry antigen-specific receptors. They are activated when an antigen-presenting cell shows them a matching peptide on MHC.",
+    "factIds": [
+      "t-cell.f3",
+      "t-cell.f4"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "t-cell.f1",
+      "statement": "The T cell lineage starts with blood-forming (hematopoietic) stem cells of the marrow.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "t-cell.f2",
+      "statement": "T cells migrate to the thymus, where they mature.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "t-cell.f3",
+      "statement": "A given T cell carries receptors of only one kind.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": true,
+      "note": "Stated as a general rule; the source does not discuss exceptions."
+    },
+    {
+      "id": "t-cell.f4",
+      "statement": "A T cell is activated when an antigen-presenting cell displays the right peptide on its MHC molecules.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": true,
+      "note": "The source describes only this signal for activation."
+    },
+    {
+      "id": "t-cell.f5",
+      "statement": "During development, T cells that would react to the body's own antigens are largely eliminated.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "t-cell.f6",
+      "statement": "T cells circulate through lymph and blood and gather with antigen-presenting cells in lymph nodes.",
+      "citations": [
+        "marshall-tcells"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "derivesFrom",
+      "target": "hematopoietic-stem-cell",
+      "factIds": [
+        "t-cell.f1"
+      ]
+    },
+    {
+      "type": "locatedIn",
+      "target": "lymph-node",
+      "factIds": [
+        "t-cell.f6"
+      ]
+    },
+    {
+      "type": "partOf",
+      "target": "adaptive-immunity",
+      "factIds": [
+        "adaptive-immunity.f4"
+      ]
+    }
+  ],
+  "tags": [
+    "adaptive",
+    "lymphocyte"
+  ],
+  "status": "draft",
+  "ontologyId": "CL:0000084"
+}

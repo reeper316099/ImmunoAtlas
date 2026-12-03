@@ -1,0 +1,72 @@
+{
+  "id": "basophil",
+  "type": "cell",
+  "title": "Basophil",
+  "aliases": [],
+  "oneLine": {
+    "text": "A circulating cell that shares many features with mast cells.",
+    "factIds": [
+      "basophil.f1",
+      "basophil.f2"
+    ]
+  },
+  "summary": {
+    "text": "Basophils circulate in the blood and, like mast cells, help start acute inflammation.",
+    "factIds": [
+      "basophil.f1",
+      "basophil.f2",
+      "basophil.f3"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "basophil.f1",
+      "statement": "Basophils share many features with mast cells.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "basophil.f2",
+      "statement": "Basophils reside in the circulation.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "basophil.f3",
+      "statement": "Basophils help initiate acute inflammatory responses, such as those in allergy and asthma.",
+      "citations": [
+        "marshall-innate"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "basophil.f4",
+      "statement": "In type I hypersensitivity, IgE binds receptors on blood basophils and sensitizes them.",
+      "citations": [
+        "marshall-hypersensitivity"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "partOf",
+      "target": "innate-immunity",
+      "factIds": [
+        "innate-immunity.f4"
+      ]
+    }
+  ],
+  "tags": [
+    "innate",
+    "disease",
+    "granulocyte"
+  ],
+  "status": "draft",
+  "ontologyId": "CL:0000767"
+}

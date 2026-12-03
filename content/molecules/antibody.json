@@ -1,0 +1,79 @@
+{
+  "id": "antibody",
+  "type": "molecule",
+  "title": "Antibody",
+  "aliases": [
+    "Immunoglobulin",
+    "Ig"
+  ],
+  "oneLine": {
+    "text": "Made by B cells, it tags antigens for destruction.",
+    "factIds": [
+      "antibody.f1",
+      "antibody.f3"
+    ]
+  },
+  "summary": {
+    "text": "There are five major classes. Secreted antibodies bind pathogens and flag them for destruction.",
+    "factIds": [
+      "antibody.f2",
+      "antibody.f3"
+    ]
+  },
+  "sections": [],
+  "facts": [
+    {
+      "id": "antibody.f1",
+      "statement": "Antibodies are produced by B cells.",
+      "citations": [
+        "marshall-antibody"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "antibody.f2",
+      "statement": "The five major antibody classes are IgA, IgD, IgE, IgG and IgM.",
+      "citations": [
+        "marshall-antibody"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "antibody.f3",
+      "statement": "Secreted antibodies bind antigens on pathogens, marking them for complement activation, opsonization and removal.",
+      "citations": [
+        "marshall-antibody"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "antibody.f4",
+      "statement": "IgG has structurally distinct subclasses with differing abilities.",
+      "citations": [
+        "marshall-antibody"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "antibody.f5",
+      "statement": "Antibody-mediated immunity is the branch of acquired immunity carried out through antibodies made by B cells.",
+      "citations": [
+        "marshall-antibody"
+      ],
+      "simplified": false
+    }
+  ],
+  "relations": [
+    {
+      "type": "partOf",
+      "target": "adaptive-immunity",
+      "factIds": [
+        "antibody.f5"
+      ]
+    }
+  ],
+  "tags": [
+    "humoral"
+  ],
+  "status": "draft"
+}

@@ -1,6 +1,6 @@
 # Algorithms
 
-Definitions agreed before coding (Phase 1). Nothing here is implemented yet.
+Code: `lib/domain/`. Tests: `test/unit/`.
 
 ## Spaced repetition: SM-2
 Source: P. A. Wozniak, https://super-memory.com/english/ol/sm2.htm (read 2026-12-02).
@@ -22,6 +22,8 @@ Choices of ours, or places the source is ambiguous:
 - The source does not clearly say whether the interval uses the old or new EF. We use the new one.
 - Its step order suggests updating EF after every response, but its failure rule says not to change EF. We do not change it.
 - Dates are local calendar days. A late review gets no bonus.
+- EF is stored in hundredths and intervals use whole-number arithmetic, so rounding up is exact.
+- Intervals are capped at 36,500 days.
 
 Property to test: after a successful review the interval never shrinks.
 
@@ -47,5 +49,30 @@ Ties: title A-Z, then id.
 Normalisation: lower-case, strip diacritics, split on punctuation. A hyphenated word is indexed both split and joined
 ("T-cell" gives `t`, `cell`, `tcell`). Optional typo tolerance: edit distance 1, only for terms of 5+ letters.
 
-## Quiz generation, walkthrough timeline, lineage layout
-To be written in Phase 3.
+Also:
+- Greek letters are spelled out; `+` is kept (`CD4+`).
+- A single letter followed by a word is also joined (`T cell` gives `tcell`).
+- The last query word, from 3 letters, also matches as a prefix (for search-as-you-type).
+- Typo tolerance applies only when nothing else matched that word.
+- Prefix and typo matches count half. Each query word counts once, using its best match.
+- Titles must be unique ignoring spacing and punctuation (the content validator enforces this).
+
+## Quiz generation
+- Source: cited relations only. Stem: a fixed template per relation type. Explanation: the supporting facts, verbatim.
+- A question is generated only for a (relation, target) pair listed in `content/quiz_rules.json`. Listing it is a
+  person's statement that, among this app's entries, everything with that relation records it. Without this, a
+  "wrong" option could be true but simply not written down.
+- `derivesFrom`, `partOf` and `locatedIn` chain, so anything that reaches the target by a chain counts as correct.
+- Wrong options: same entry type as the answer, not correct, not the target. Prefer shared tags and relation
+  targets; ties are random. Three wanted, at least two, else no question.
+- A seed makes the output repeatable on the same Dart version.
+- Limit: the code cannot judge meaning (for example overlapping categories). Generated questions still need review.
+
+## Walkthrough timeline
+A pure state (step, time into step, playing). The UI supplies elapsed time. Advancing may cross several steps and
+stops at the end; play after the end restarts. Reduced motion disables playback and counts progress by steps.
+
+## Lineage layout
+Rows are depth. Leaves take consecutive columns; a parent is midway between its first and last child, so subtrees
+never share columns. Roots and siblings are ordered by id. The first listed parent forms the tree; further parents
+are returned separately to be drawn as extra links. Loops are rejected.

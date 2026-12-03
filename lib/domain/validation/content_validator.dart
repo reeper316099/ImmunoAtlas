@@ -1,9 +1,11 @@
 /// Cross-reference rules that a single file cannot check on its own.
 library;
 
+import '../graph/relations.dart';
 import '../models/bundle.dart';
 import '../models/entry.dart';
 import '../models/study.dart';
+import '../search/tokenizer.dart';
 
 final RegExp _slug = RegExp(r'^[a-z0-9]+([-.][a-z0-9]+)*$');
 final RegExp _date = RegExp(r'^\d{4}-\d{2}-\d{2}$');
@@ -56,11 +58,36 @@ List<String> validateContent(ContentBundle bundle) {
       if (f.simplified && f.note == null) errors.add('fact "${f.id}": simplified facts need a note');
     }
     refs(at, 'relation target', e.relations.map((r) => r.target), entries);
+    for (final r in e.relations) {
+      required('$at relation ${r.type.name} "${r.target}"', 'fact', r.factIds, facts);
+    }
     refs(at, 'diagram', e.diagrams, diagrams);
     if (e.ontologyId case final id?) refs(at, 'ontology id', [id], bundle.ontologyIds.toSet());
     if (e.status == EntryStatus.reviewed && (e.reviewedBy == null || !_date.hasMatch(e.lastReviewed ?? ''))) {
       errors.add('$at: "reviewed" needs reviewedBy and lastReviewed (YYYY-MM-DD)');
     }
+  }
+
+  // An exact title search must have one answer.
+  final titles = <String>{};
+  for (final e in bundle.entries) {
+    if (!titles.add(compactKey(e.title))) errors.add('entry "${e.id}": title "${e.title}" is already used');
+  }
+
+  final derivesFrom = {
+    for (final e in bundle.entries)
+      e.id: [
+        for (final r in e.relations)
+          if (r.type == RelationType.derivesFrom) r.target,
+      ],
+  };
+  for (final e in bundle.entries) {
+    if (ancestors(e.id, derivesFrom).contains(e.id)) errors.add('entry "${e.id}": derivesFrom forms a loop');
+  }
+
+  for (final rule in bundle.quizRules) {
+    final used = bundle.entries.any((e) => e.relations.any((r) => r.type == rule.type && r.target == rule.target));
+    if (!used) errors.add('quiz rule ${rule.type.name} "${rule.target}": no entry has this relation');
   }
 
   for (final d in bundle.diagrams) {
@@ -109,6 +136,7 @@ List<String> validateContent(ContentBundle bundle) {
           if (d.id == s.diagramId) ...d.elements.map((x) => x.id),
       };
       refs(at, 'highlighted element', s.highlight, elements);
+      if (s.seconds <= 0) errors.add('$at: seconds must be positive');
     }
   }
   return errors;

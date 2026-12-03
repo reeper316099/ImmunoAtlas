@@ -28,6 +28,19 @@ void main() {
       (c) => first(first(c, 'entries'), 'facts')['citations'] = <Object?>[],
       'needs at least one citation',
     ),
+    'uncited relation': (
+      (c) => first(first(c, 'entries'), 'relations')['factIds'] = <Object?>[],
+      'relation produces "alpha": needs at least one fact',
+    ),
+    'derivesFrom loop': (
+      (c) => first(first(c, 'entries'), 'relations')['type'] = 'derivesFrom',
+      'derivesFrom forms a loop',
+    ),
+    'unused quiz rule': ((c) => first(c, 'quizRules')['type'] = 'activates', 'no entry has this relation'),
+    'zero-length walkthrough step': (
+      (c) => first(first(c, 'walkthroughs'), 'steps')['seconds'] = 0,
+      'seconds must be positive',
+    ),
     'unknown citation key': (
       (c) => first(first(c, 'entries'), 'facts')['citations'] = ['nope'],
       'unknown citation "nope"',

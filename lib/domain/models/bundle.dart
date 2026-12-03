@@ -16,6 +16,7 @@ class ContentBundle {
     required this.questions,
     required this.walkthroughs,
     required this.ontologyIds,
+    required this.quizRules,
   });
 
   final List<Citation> citations;
@@ -25,6 +26,7 @@ class ContentBundle {
   final List<Question> questions;
   final List<Walkthrough> walkthroughs;
   final List<String> ontologyIds;
+  final List<QuizRule> quizRules;
 
   /// Parses a decoded bundle; throws [ContentFormatException] on any shape problem.
   factory ContentBundle.fromJson(Object? json) => Reader.object(
@@ -38,6 +40,7 @@ class ContentBundle {
       questions: r.objects('questions', Question.read),
       walkthroughs: r.objects('walkthroughs', Walkthrough.read),
       ontologyIds: r.strings('ontologyIds'),
+      quizRules: r.objects('quizRules', QuizRule.read),
     ),
   );
 }

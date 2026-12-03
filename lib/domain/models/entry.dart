@@ -77,15 +77,17 @@ class Fact {
   );
 }
 
-/// A typed link from one entry to another.
+/// A typed link from one entry to another. It is a factual claim, so it names the facts that support it.
 class Relation {
-  const Relation({required this.type, required this.target});
+  const Relation({required this.type, required this.target, required this.factIds});
 
   final RelationType type;
   final String target;
+  final List<String> factIds;
 
   /// Parses one relation.
-  factory Relation.read(Reader r) => Relation(type: r.oneOf('type', RelationType.values), target: r.string('target'));
+  factory Relation.read(Reader r) =>
+      Relation(type: r.oneOf('type', RelationType.values), target: r.string('target'), factIds: r.strings('factIds'));
 }
 
 /// One encyclopedia entry.

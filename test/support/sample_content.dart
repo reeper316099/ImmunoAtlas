@@ -14,7 +14,7 @@ Map<String, Object?> sampleContent() {
    "summary":{"text":"t","factIds":["alpha.f1"]},
    "sections":[{"heading":"h","text":"t","factIds":["alpha.f1"]}],
    "facts":[{"id":"alpha.f1","statement":"s","citations":["c1"],"simplified":false}],
-   "relations":[{"type":"produces","target":"alpha"}],
+   "relations":[{"type":"produces","target":"alpha","factIds":["alpha.f1"]}],
    "diagrams":["d1"],"tags":[],"status":"draft"
  }],
  "diagrams": [{
@@ -26,8 +26,9 @@ Map<String, Object?> sampleContent() {
  "flashcards": [{"id":"card1","entryId":"alpha","factId":"alpha.f1","front":"f","back":"b","source":"authored"}],
  "questions": [{"id":"q1","type":"mcq","stem":"s","options":["a","b"],"answer":0,
    "entryIds":["alpha"],"factIds":["alpha.f1"],"explanation":"e","source":"authored"}],
- "walkthroughs": [{"id":"w1","title":"t","steps":[{"text":"t","simplified":"n","factIds":["alpha.f1"],"diagramId":"d1","highlight":["e1"]}]}],
- "ontologyIds": []
+ "walkthroughs": [{"id":"w1","title":"t","steps":[{"text":"t","simplified":"n","factIds":["alpha.f1"],"diagramId":"d1","highlight":["e1"],"seconds":5}]}],
+ "ontologyIds": [],
+ "quizRules": [{"type":"produces","target":"alpha"}]
 }
 ''');
   if (decoded is Map<String, Object?>) return decoded;

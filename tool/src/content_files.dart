@@ -46,6 +46,7 @@ Map<String, Object?> readContent(String root) {
     for (final folder in folders)
       for (final f in jsonFiles(Directory('$root/content/$folder'))) decodeFile(f),
   ];
+  final rules = File('$root/content/quiz_rules.json');
   final base = File('$root/assets/data/cells_base.json');
   final Object? decoded = base.existsSync() ? decodeFile(base) : null;
   final ontologyIds = <String>[
@@ -61,6 +62,7 @@ Map<String, Object?> readContent(String root) {
     'questions': _flatten(all(['questions'])),
     'walkthroughs': all(['walkthroughs']),
     'ontologyIds': ontologyIds,
+    'quizRules': _flatten([if (rules.existsSync()) decodeFile(rules)]),
   };
 }
 

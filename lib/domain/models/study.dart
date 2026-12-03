@@ -1,6 +1,7 @@
 /// Flashcards, quiz questions and walkthroughs.
 library;
 
+import 'entry.dart';
 import 'reader.dart';
 
 enum Origin { authored, templated }
@@ -112,10 +113,14 @@ class WalkthroughStep {
     required this.factIds,
     required this.diagramId,
     required this.highlight,
+    required this.seconds,
   });
 
   final String text, simplified, diagramId;
   final List<String> factIds, highlight;
+
+  /// How long the step stays up during playback.
+  final int seconds;
 
   /// Parses one step.
   factory WalkthroughStep.read(Reader r) => WalkthroughStep(
@@ -124,6 +129,7 @@ class WalkthroughStep {
     factIds: r.strings('factIds'),
     diagramId: r.string('diagramId'),
     highlight: r.strings('highlight'),
+    seconds: r.integer('seconds'),
   );
 }
 
@@ -137,4 +143,17 @@ class Walkthrough {
   /// Parses one walkthrough file.
   factory Walkthrough.read(Reader r) =>
       Walkthrough(id: r.string('id'), title: r.string('title'), steps: r.objects('steps', WalkthroughStep.read));
+}
+
+/// A human statement that, among this app's entries, every one having relation [type] to [target] records it.
+///
+/// Quiz questions are only generated for such pairs: otherwise a "wrong" option might be true but unrecorded.
+class QuizRule {
+  const QuizRule({required this.type, required this.target});
+
+  final RelationType type;
+  final String target;
+
+  /// Parses one rule.
+  factory QuizRule.read(Reader r) => QuizRule(type: r.oneOf('type', RelationType.values), target: r.string('target'));
 }

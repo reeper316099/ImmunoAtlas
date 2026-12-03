@@ -1,0 +1,83 @@
+{
+  "id": "hypersensitivity-types",
+  "descriptionFactIds": [
+    "hypersensitivity.f2",
+    "hypersensitivity.f3",
+    "hypersensitivity.f4",
+    "hypersensitivity.f5",
+    "hypersensitivity.f6",
+    "mast-cell.f4",
+    "basophil.f4",
+    "hypersensitivity.f7",
+    "hypersensitivity.f8",
+    "hypersensitivity.f9"
+  ],
+  "layers": [
+    "shapes",
+    "arrows",
+    "labels"
+  ],
+  "title": "Four types of hypersensitivity",
+  "description": "Four columns. Type I: IgE on a mast cell meets an allergen. Type II: antibody binds a body cell. Type III: antibody and soluble protein complexes settle on tissue. Type IV: a T cell and a macrophage, with no antibody.",
+  "simplified": "Only the main players of each type are drawn, not timing or damage. Educational only, not medical advice.",
+  "size": [
+    1000,
+    540
+  ],
+  "legend": [
+    "Y shape: antibody",
+    "Circle with small dots: mast cell",
+    "Circle with an off-centre centre: macrophage",
+    "Small coral circle: allergen or soluble protein",
+    "Large coral circle: the body's own cell",
+    "Grey bar: tissue",
+    "Circle with a large centre: T cell"
+  ],
+  "steps": [],
+  "elements": [
+    {"id": "col0", "kind": "rrect", "layer": "shapes", "step": 0, "points": [15, 20, 230, 500, 20], "fill": "surface", "stroke": "primary"},
+    {"id": "num0", "kind": "text", "layer": "labels", "step": 0, "points": [130, 52, 210, 34], "text": "Type I", "size": 22},
+    {"id": "name0", "kind": "text", "layer": "labels", "step": 0, "points": [130, 90, 210, 30], "text": "Immediate", "size": 17},
+    {"id": "what0", "kind": "text", "layer": "labels", "step": 0, "points": [130, 440, 205, 110], "text": "IgE on mast cells and basophils; allergen causes release", "size": 16},
+    {"id": "col1", "kind": "rrect", "layer": "shapes", "step": 0, "points": [262, 20, 230, 500, 20], "fill": "surface", "stroke": "primary"},
+    {"id": "num1", "kind": "text", "layer": "labels", "step": 0, "points": [377, 52, 210, 34], "text": "Type II", "size": 22},
+    {"id": "name1", "kind": "text", "layer": "labels", "step": 0, "points": [377, 90, 210, 30], "text": "Cytotoxic", "size": 17},
+    {"id": "what1", "kind": "text", "layer": "labels", "step": 0, "points": [377, 440, 205, 110], "text": "IgG or IgM bind the body's own cell surfaces; complement", "size": 16},
+    {"id": "col2", "kind": "rrect", "layer": "shapes", "step": 0, "points": [509, 20, 230, 500, 20], "fill": "surface", "stroke": "primary"},
+    {"id": "num2", "kind": "text", "layer": "labels", "step": 0, "points": [624, 52, 210, 34], "text": "Type III", "size": 22},
+    {"id": "name2", "kind": "text", "layer": "labels", "step": 0, "points": [624, 90, 210, 30], "text": "Immune complex", "size": 17},
+    {"id": "what2", "kind": "text", "layer": "labels", "step": 0, "points": [624, 440, 205, 110], "text": "Complexes with soluble proteins deposit in tissues", "size": 16},
+    {"id": "col3", "kind": "rrect", "layer": "shapes", "step": 0, "points": [756, 20, 230, 500, 20], "fill": "surface", "stroke": "primary"},
+    {"id": "num3", "kind": "text", "layer": "labels", "step": 0, "points": [871, 52, 210, 34], "text": "Type IV", "size": 22},
+    {"id": "name3", "kind": "text", "layer": "labels", "step": 0, "points": [871, 90, 210, 30], "text": "Delayed-type", "size": 17},
+    {"id": "what3", "kind": "text", "layer": "labels", "step": 0, "points": [871, 440, 205, 110], "text": "T cells and macrophages; no antibodies", "size": 16},
+    {"id": "mast", "kind": "circle", "layer": "shapes", "step": 0, "points": [130, 260, 55], "fill": "surface", "stroke": "secondary"},
+    {"id": "gr0", "kind": "circle", "layer": "shapes", "step": 0, "points": [108, 246, 9], "fill": "secondary"},
+    {"id": "gr1", "kind": "circle", "layer": "shapes", "step": 0, "points": [134, 234, 9], "fill": "secondary"},
+    {"id": "gr2", "kind": "circle", "layer": "shapes", "step": 0, "points": [154, 254, 9], "fill": "secondary"},
+    {"id": "gr3", "kind": "circle", "layer": "shapes", "step": 0, "points": [120, 274, 9], "fill": "secondary"},
+    {"id": "gr4", "kind": "circle", "layer": "shapes", "step": 0, "points": [148, 282, 9], "fill": "secondary"},
+    {"id": "ige", "kind": "polygon", "layer": "shapes", "step": 0, "points": [108.0, 146.0, 118.0, 140.0, 130.0, 160.0, 142.0, 140.0, 152.0, 146.0, 136.0, 172.0, 136.0, 198.0, 124.0, 198.0, 124.0, 172.0], "fill": "primary"},
+    {"id": "allergen", "kind": "circle", "layer": "shapes", "step": 0, "points": [130, 134, 10], "fill": "accent"},
+    {"id": "self", "kind": "circle", "layer": "shapes", "step": 0, "points": [377, 300, 55], "fill": "accentSoft", "stroke": "accent"},
+    {"id": "igg", "kind": "polygon", "layer": "shapes", "step": 0, "points": [350.6, 186.2, 362.6, 179.0, 377.0, 203.0, 391.4, 179.0, 403.4, 186.2, 384.2, 217.4, 384.2, 248.6, 369.8, 248.6, 369.8, 217.4], "fill": "primary"},
+    {"id": "cx0", "kind": "polygon", "layer": "shapes", "step": 0, "points": [562.4, 180.8, 570.4, 176.0, 580.0, 192.0, 589.6, 176.0, 597.6, 180.8, 584.8, 201.6, 584.8, 222.4, 575.2, 222.4, 575.2, 201.6], "fill": "primary"},
+    {"id": "sol0", "kind": "circle", "layer": "shapes", "step": 0, "points": [580, 170, 10], "fill": "accent"},
+    {"id": "cx1", "kind": "polygon", "layer": "shapes", "step": 0, "points": [637.4, 225.8, 645.4, 221.0, 655.0, 237.0, 664.6, 221.0, 672.6, 225.8, 659.8, 246.6, 659.8, 267.4, 650.2, 267.4, 650.2, 246.6], "fill": "primary"},
+    {"id": "sol1", "kind": "circle", "layer": "shapes", "step": 0, "points": [655, 215, 10], "fill": "accent"},
+    {"id": "cx2", "kind": "polygon", "layer": "shapes", "step": 0, "points": [572.4, 280.8, 580.4, 276.0, 590.0, 292.0, 599.6, 276.0, 607.6, 280.8, 594.8, 301.6, 594.8, 322.4, 585.2, 322.4, 585.2, 301.6], "fill": "primary"},
+    {"id": "sol2", "kind": "circle", "layer": "shapes", "step": 0, "points": [590, 270, 10], "fill": "accent"},
+    {"id": "tissue", "kind": "rrect", "layer": "shapes", "step": 0, "points": [540, 345, 160, 16, 8], "fill": "muted"},
+    {"id": "t4", "kind": "circle", "layer": "shapes", "step": 0, "points": [835, 205, 45], "fill": "primarySoft", "stroke": "primary"},
+    {"id": "t4-nucleus", "kind": "circle", "layer": "shapes", "step": 0, "points": [835, 205, 25], "fill": "primary"},
+    {"id": "m4", "kind": "circle", "layer": "shapes", "step": 0, "points": [895, 305, 50], "fill": "secondarySoft", "stroke": "secondary"},
+    {"id": "m4-n", "kind": "circle", "layer": "shapes", "step": 0, "points": [880, 315, 17], "fill": "secondary"}
+  ],
+  "hotspots": [
+    {"elementId": "mast", "entryId": "mast-cell", "label": "Mast cell"},
+    {"elementId": "ige", "entryId": "antibody", "label": "Antibody"},
+    {"elementId": "self", "entryId": "hypersensitivity", "label": "Hypersensitivity"},
+    {"elementId": "t4", "entryId": "t-cell", "label": "T cell"},
+    {"elementId": "m4", "entryId": "macrophage", "label": "Macrophage"}
+  ]
+}

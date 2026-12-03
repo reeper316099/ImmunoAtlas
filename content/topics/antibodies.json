@@ -1,0 +1,67 @@
+{
+  "id": "antibodies",
+  "title": "Antibodies and B cells",
+  "order": 3,
+  "blocks": [
+    {
+      "kind": "facts",
+      "ids": [
+        "antibody.f1",
+        "antibody.f2",
+        "b-cell.f3"
+      ]
+    },
+    {
+      "kind": "heading",
+      "text": "Making antibodies"
+    },
+    {
+      "kind": "facts",
+      "ids": [
+        "b-cell.f4",
+        "b-cell.f6",
+        "plasma-cell.f2",
+        "memory-b-cell.f1"
+      ]
+    },
+    {
+      "kind": "diagram",
+      "ids": [
+        "b-cell-activation"
+      ]
+    },
+    {
+      "kind": "heading",
+      "text": "What antibodies do"
+    },
+    {
+      "kind": "facts",
+      "ids": [
+        "antibody.f3",
+        "antibody.f4"
+      ]
+    },
+    {
+      "kind": "heading",
+      "text": "Getting antibody protection"
+    },
+    {
+      "kind": "facts",
+      "ids": [
+        "immunization.f1",
+        "immunization.f2",
+        "immunization.f3"
+      ]
+    },
+    {
+      "kind": "entries",
+      "ids": [
+        "antibody",
+        "b-cell",
+        "plasma-cell",
+        "memory-b-cell",
+        "immunization"
+      ]
+    }
+  ]
+}

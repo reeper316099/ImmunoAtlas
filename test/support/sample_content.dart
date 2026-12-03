@@ -23,6 +23,7 @@ Map<String, Object?> sampleContent() {
    "elements":[{"id":"e1","kind":"circle","layer":"art","step":0,"points":[50,50,10],"fill":"primary"}],
    "hotspots":[{"elementId":"e1","entryId":"alpha","label":"Alpha"}]
  }],
+ "topics": [{"id":"t1","title":"t","order":1,"blocks":[{"kind":"facts","ids":["alpha.f1"]}]}],
  "flashcards": [{"id":"card1","entryId":"alpha","factId":"alpha.f1","front":"f","back":"b","source":"authored"}],
  "questions": [{"id":"q1","type":"mcq","stem":"s","options":["a","b"],"answer":0,
    "entryIds":["alpha"],"factIds":["alpha.f1"],"explanation":"e","source":"authored"}],

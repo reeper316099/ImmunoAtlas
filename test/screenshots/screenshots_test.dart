@@ -7,6 +7,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:immunoatlas/domain/models/diagram.dart';
+import 'package:immunoatlas/ui/diagrams/painter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/app_harness.dart';
@@ -35,6 +37,44 @@ void main() {
     await loader.load();
   });
 
+  test('how many diagram labels must shrink at larger text, with a real font', () {
+    for (final scale in [1.0, 1.5, 2.0]) {
+      var total = 0, shrunk = 0;
+      var smallest = 1.0;
+      for (final d in realContent().diagrams) {
+        for (final e in d.elements.where((e) => e.kind == ShapeKind.text)) {
+          final fitted = fitLabel(e, Colors.black, TextScaler.linear(scale), 'Roboto');
+          total++;
+          if (fitted.scale < 0.999) shrunk++;
+          if (fitted.scale < smallest) smallest = fitted.scale;
+          fitted.painter.dispose();
+        }
+      }
+      // ignore: avoid_print
+      print(
+        'at ${scale}x: $shrunk of $total labels shrunk; worst keeps ${(smallest * 100).round()}% of requested size',
+      );
+    }
+  }, skip: !enabled);
+
+  for (final dark in [false, true]) {
+    final mode = dark ? 'dark' : 'light';
+    testWidgets('diagrams in $mode mode', (tester) async {
+      await pumpApp(tester, size: const Size(1280, 1100), dark: dark);
+      await tester.tap(nav('Diagrams'));
+      await tester.pumpAndSettle();
+      for (final d in realContent().diagrams) {
+        await tester.ensureVisible(find.text(d.title));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(d.title));
+        await tester.pumpAndSettle();
+        await shoot(tester, 'diagram-${d.id}-$mode');
+        await tester.tap(nav('Diagrams'));
+        await tester.pumpAndSettle();
+      }
+    }, skip: !enabled);
+  }
+
   for (final dark in [false, true]) {
     final mode = dark ? 'dark' : 'light';
     testWidgets('screens in $mode mode', (tester) async {
@@ -48,6 +88,11 @@ void main() {
       await tester.tap(find.descendant(of: find.byType(Card), matching: find.byType(ListTile)).first);
       await tester.pumpAndSettle();
       await shoot(tester, 'entry-$mode');
+      await tester.tap(nav('Topics'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(realContent().topics.first.title));
+      await tester.pumpAndSettle();
+      await shoot(tester, 'topic-$mode');
       await tester.tap(nav('About'));
       await tester.pumpAndSettle();
       await shoot(tester, 'about-$mode');

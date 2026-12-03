@@ -39,8 +39,20 @@ List<String> validateDiagramSource(String fileName, String source, String proven
   for (final h in d.hotspots) {
     if (!seen.contains(h.elementId)) errors.add('$fileName: hotspot points at missing element "${h.elementId}"');
   }
-  if (!RegExp('^## ${RegExp.escape(d.id)}\\s*\$', multiLine: true).hasMatch(provenance)) {
+  for (final e in d.elements) {
+    final (left, top, width, height) = boundsOf(e);
+    if (left < 0 || top < 0 || left + width > d.width || top + height > d.height) {
+      errors.add('$fileName: element "${e.id}" falls outside the drawing');
+    }
+  }
+  final record = RegExp('^## ${RegExp.escape(d.id)}\\s*\$', multiLine: true).firstMatch(provenance);
+  if (record == null) {
     errors.add('$fileName: no "## ${d.id}" record in docs/DIAGRAM-PROVENANCE.md');
+  } else {
+    final section = provenance.substring(record.end).split(RegExp('^## ', multiLine: true)).first;
+    for (final fact in d.descriptionFactIds) {
+      if (!section.contains('`$fact`')) errors.add('$fileName: provenance does not list fact "$fact"');
+    }
   }
   return errors;
 }

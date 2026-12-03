@@ -4,6 +4,7 @@ library;
 /// Top-level destinations.
 enum Destination {
   encyclopedia('Encyclopedia'),
+  topics('Topics'),
   diagrams('Diagrams'),
   walkthroughs('Walkthroughs'),
   study('Study'),
@@ -47,6 +48,36 @@ final class EntryRoute extends AppRoute {
   /// Matches [==].
   @override
   int get hashCode => entryId.hashCode;
+}
+
+/// One diagram.
+final class DiagramRoute extends AppRoute {
+  const DiagramRoute(this.diagramId);
+
+  final String diagramId;
+
+  /// Equal when the diagram is equal.
+  @override
+  bool operator ==(Object other) => other is DiagramRoute && other.diagramId == diagramId;
+
+  /// Matches [==].
+  @override
+  int get hashCode => diagramId.hashCode;
+}
+
+/// One topic page.
+final class TopicRoute extends AppRoute {
+  const TopicRoute(this.topicId);
+
+  final String topicId;
+
+  /// Equal when the topic is equal.
+  @override
+  bool operator ==(Object other) => other is TopicRoute && other.topicId == topicId;
+
+  /// Matches [==].
+  @override
+  int get hashCode => topicId.hashCode;
 }
 
 /// The alphabetical glossary.

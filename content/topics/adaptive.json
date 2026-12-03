@@ -1,0 +1,75 @@
+{
+  "id": "adaptive",
+  "title": "How adaptive immunity works",
+  "order": 2,
+  "blocks": [
+    {
+      "kind": "facts",
+      "ids": [
+        "adaptive-immunity.f1",
+        "adaptive-immunity.f2",
+        "adaptive-immunity.f4"
+      ]
+    },
+    {
+      "kind": "heading",
+      "text": "From marrow to lymph node"
+    },
+    {
+      "kind": "facts",
+      "ids": [
+        "t-cell.f1",
+        "t-cell.f2",
+        "t-cell.f5",
+        "t-cell.f6"
+      ]
+    },
+    {
+      "kind": "diagram",
+      "ids": [
+        "t-cell-journey"
+      ]
+    },
+    {
+      "kind": "heading",
+      "text": "Showing antigen to T cells"
+    },
+    {
+      "kind": "facts",
+      "ids": [
+        "antigen-presentation.f1",
+        "mhc-class-i.f2",
+        "mhc-class-ii.f2"
+      ]
+    },
+    {
+      "kind": "diagram",
+      "ids": [
+        "antigen-presentation"
+      ]
+    },
+    {
+      "kind": "heading",
+      "text": "What the T cells do"
+    },
+    {
+      "kind": "facts",
+      "ids": [
+        "cytotoxic-t-cell.f1",
+        "cytotoxic-t-cell.f3",
+        "helper-t-cell.f2",
+        "regulatory-t-cell.f1"
+      ]
+    },
+    {
+      "kind": "entries",
+      "ids": [
+        "t-cell",
+        "cytotoxic-t-cell",
+        "helper-t-cell",
+        "regulatory-t-cell",
+        "b-cell"
+      ]
+    }
+  ]
+}

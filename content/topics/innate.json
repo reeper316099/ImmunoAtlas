@@ -1,0 +1,80 @@
+{
+  "id": "innate",
+  "title": "How innate immunity works",
+  "order": 1,
+  "blocks": [
+    {
+      "kind": "facts",
+      "ids": [
+        "innate-immunity.f1",
+        "innate-immunity.f2",
+        "innate-immunity.f3"
+      ]
+    },
+    {
+      "kind": "diagram",
+      "ids": [
+        "innate-vs-adaptive"
+      ]
+    },
+    {
+      "kind": "heading",
+      "text": "Spotting a threat"
+    },
+    {
+      "kind": "facts",
+      "ids": [
+        "pattern-recognition-receptor.f1",
+        "pattern-recognition-receptor.f2",
+        "cytokine.f1"
+      ]
+    },
+    {
+      "kind": "heading",
+      "text": "Eating microbes"
+    },
+    {
+      "kind": "facts",
+      "ids": [
+        "phagocytosis.f1",
+        "neutrophil.f1",
+        "macrophage.f1",
+        "complement-system.f2"
+      ]
+    },
+    {
+      "kind": "diagram",
+      "ids": [
+        "phagocytosis"
+      ]
+    },
+    {
+      "kind": "heading",
+      "text": "Inflammation"
+    },
+    {
+      "kind": "facts",
+      "ids": [
+        "inflammation.f1",
+        "inflammation.f2",
+        "inflammation.f4"
+      ]
+    },
+    {
+      "kind": "diagram",
+      "ids": [
+        "inflammation-steps"
+      ]
+    },
+    {
+      "kind": "entries",
+      "ids": [
+        "neutrophil",
+        "macrophage",
+        "dendritic-cell",
+        "natural-killer-cell",
+        "complement-system"
+      ]
+    }
+  ]
+}

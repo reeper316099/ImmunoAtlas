@@ -159,6 +159,14 @@
       "marshall-bcells"
      ],
      "simplified": false
+    },
+    {
+     "id": "b-cell.f6",
+     "statement": "Cytokines from nearby helper T cells help a B cell multiply and influence which type of antibody it will make.",
+     "citations": [
+      "marshall-antibody"
+     ],
+     "simplified": false
     }
    ],
    "relations": [
@@ -2047,6 +2055,14 @@
       "marshall-inflammation"
      ],
      "simplified": false
+    },
+    {
+     "id": "inflammation.f4",
+     "statement": "Immune cells that arrive and become active release further mediators, which alter how leaky blood vessels are and how sensitive to pain the area is.",
+     "citations": [
+      "marshall-inflammation"
+     ],
+     "simplified": false
     }
    ],
    "relations": [
@@ -2288,6 +2304,30 @@
       "marshall-hypersensitivity"
      ],
      "simplified": false
+    },
+    {
+     "id": "hypersensitivity.f7",
+     "statement": "In type II, the complement that gets activated can lead to cells being coated, red blood cells clumping, and cells bursting.",
+     "citations": [
+      "marshall-hypersensitivity"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "hypersensitivity.f8",
+     "statement": "Deposited immune complexes in type III can set off complement, inflammation, an influx of neutrophils and release from mast cells.",
+     "citations": [
+      "marshall-hypersensitivity"
+     ],
+     "simplified": false
+    },
+    {
+     "id": "hypersensitivity.f9",
+     "statement": "In type IV, overstimulated T cells and macrophages release cytokines that damage tissue.",
+     "citations": [
+      "marshall-hypersensitivity"
+     ],
+     "simplified": false
     }
    ],
    "relations": [],
@@ -2401,7 +2441,3937 @@
    "status": "draft"
   }
  ],
- "diagrams": [],
+ "diagrams": [
+  {
+   "id": "antigen-presentation",
+   "title": "Antigen presentation: MHC class I and class II",
+   "description": "Two panels. Left: a nucleated cell shows a peptide that came from inside it on an MHC class I molecule, and a CD8+ cytotoxic T cell recognizes it with its T cell receptor. Right: an antigen-presenting cell takes in material from outside, shows a peptide from it on an MHC class II molecule, and a CD4+ helper T cell recognizes it.",
+   "descriptionFactIds": [
+    "mhc-class-i.f1",
+    "mhc-class-i.f2",
+    "mhc-class-i.f3",
+    "mhc-class-ii.f1",
+    "mhc-class-ii.f2",
+    "mhc-class-ii.f3",
+    "t-cell-receptor.f1",
+    "antigen-presentation.f1"
+   ],
+   "simplified": "Peptide processing and loading inside the cell, other activation signals and other routes are left out.",
+   "size": [
+    1000,
+    580
+   ],
+   "legend": [
+    "Cup shape: MHC molecule",
+    "Small coral circle: peptide",
+    "Two dark bars: T cell receptor",
+    "Circle with a large centre: T cell"
+   ],
+   "layers": [
+    "shapes",
+    "arrows",
+    "labels"
+   ],
+   "steps": [
+    "A peptide becomes available: made inside, or taken in from outside.",
+    "The peptide is displayed on MHC at the cell surface.",
+    "A T cell with a matching receptor recognizes it."
+   ],
+   "elements": [
+    {
+     "id": "h1",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      250,
+      30,
+      400,
+      32
+     ],
+     "text": "MHC class I",
+     "size": 22
+    },
+    {
+     "id": "h2",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      750,
+      30,
+      400,
+      32
+     ],
+     "text": "MHC class II",
+     "size": 22
+    },
+    {
+     "id": "divider",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      499,
+      60,
+      2,
+      500,
+      1
+     ],
+     "fill": "muted"
+    },
+    {
+     "id": "cell1",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      70,
+      340,
+      360,
+      190,
+      60
+     ],
+     "fill": "primarySoft",
+     "stroke": "primary"
+    },
+    {
+     "id": "cell2",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      570,
+      340,
+      360,
+      190,
+      60
+     ],
+     "fill": "secondarySoft",
+     "stroke": "secondary"
+    },
+    {
+     "id": "c1",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      250,
+      505,
+      320,
+      28
+     ],
+     "text": "Any nucleated cell",
+     "size": 17
+    },
+    {
+     "id": "c2",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      750,
+      505,
+      320,
+      28
+     ],
+     "text": "Antigen-presenting cell",
+     "size": 17
+    },
+    {
+     "id": "inside",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 1,
+     "points": [
+      250,
+      420,
+      9
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "t-inside",
+     "kind": "text",
+     "layer": "labels",
+     "step": 1,
+     "points": [
+      250,
+      455,
+      320,
+      26
+     ],
+     "text": "Peptide from inside the cell",
+     "size": 15
+    },
+    {
+     "id": "outside",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 1,
+     "points": [
+      930,
+      300,
+      13
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "uptake",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 1,
+     "points": [
+      918,
+      314,
+      830,
+      400
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "taken",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 1,
+     "points": [
+      810,
+      420,
+      9
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "t-outside",
+     "kind": "text",
+     "layer": "labels",
+     "step": 1,
+     "points": [
+      750,
+      455,
+      320,
+      26
+     ],
+     "text": "Peptide from material taken in",
+     "size": 15
+    },
+    {
+     "id": "mhc1",
+     "kind": "polygon",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      226,
+      306,
+      240,
+      306,
+      240,
+      322,
+      260,
+      322,
+      260,
+      306,
+      274,
+      306,
+      274,
+      340,
+      226,
+      340
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "p1",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      250,
+      310,
+      9
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "up1",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 2,
+     "points": [
+      250,
+      405,
+      250,
+      348
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "mhc2",
+     "kind": "polygon",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      726,
+      306,
+      740,
+      306,
+      740,
+      322,
+      760,
+      322,
+      760,
+      306,
+      774,
+      306,
+      774,
+      340,
+      726,
+      340
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "p2",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      750,
+      310,
+      9
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "up2",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 2,
+     "points": [
+      790,
+      405,
+      760,
+      348
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "tcr1-a",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      241,
+      228,
+      6,
+      72,
+      3
+     ],
+     "fill": "ink"
+    },
+    {
+     "id": "tcr1-b",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      253,
+      228,
+      6,
+      72,
+      3
+     ],
+     "fill": "ink"
+    },
+    {
+     "id": "cd8",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      250,
+      175,
+      56
+     ],
+     "fill": "primarySoft",
+     "stroke": "primary"
+    },
+    {
+     "id": "cd8-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      250,
+      175,
+      31
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "tcr2-a",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      741,
+      228,
+      6,
+      72,
+      3
+     ],
+     "fill": "ink"
+    },
+    {
+     "id": "tcr2-b",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      753,
+      228,
+      6,
+      72,
+      3
+     ],
+     "fill": "ink"
+    },
+    {
+     "id": "cd4",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      750,
+      175,
+      56
+     ],
+     "fill": "secondarySoft",
+     "stroke": "secondary"
+    },
+    {
+     "id": "cd4-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      750,
+      175,
+      31
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "n8",
+     "kind": "text",
+     "layer": "labels",
+     "step": 3,
+     "points": [
+      250,
+      95,
+      300,
+      28
+     ],
+     "text": "CD8+ cytotoxic T cell",
+     "size": 17
+    },
+    {
+     "id": "n4",
+     "kind": "text",
+     "layer": "labels",
+     "step": 3,
+     "points": [
+      750,
+      95,
+      300,
+      28
+     ],
+     "text": "CD4+ helper T cell",
+     "size": 17
+    }
+   ],
+   "hotspots": [
+    {
+     "elementId": "mhc1",
+     "entryId": "mhc-class-i",
+     "label": "MHC class I molecule"
+    },
+    {
+     "elementId": "mhc2",
+     "entryId": "mhc-class-ii",
+     "label": "MHC class II molecule"
+    },
+    {
+     "elementId": "cd8",
+     "entryId": "cytotoxic-t-cell",
+     "label": "Cytotoxic T cell"
+    },
+    {
+     "elementId": "cd4",
+     "entryId": "helper-t-cell",
+     "label": "Helper T cell"
+    }
+   ]
+  },
+  {
+   "id": "b-cell-activation",
+   "title": "B cell activation",
+   "description": "A B cell binds an antigen with its surface receptor. Cytokines from a helper T cell help it. The B cell multiplies, and its descendants become plasma cells that release antibodies, or memory B cells that persist.",
+   "descriptionFactIds": [
+    "b-cell.f3",
+    "b-cell.f4",
+    "b-cell.f6",
+    "plasma-cell.f1",
+    "plasma-cell.f2",
+    "memory-b-cell.f1",
+    "antibody.f1"
+   ],
+   "simplified": "Where this happens, how the B cell and helper T cell contact each other, and class switching details are left out. Some responses differ.",
+   "size": [
+    1000,
+    560
+   ],
+   "legend": [
+    "Circle with a large centre: lymphocyte (indigo: B lineage, teal: helper T cell)",
+    "Coral circle: antigen",
+    "Y shape: antibody or B cell receptor",
+    "Oval with an off-centre dot: plasma cell",
+    "Arrow: leads to or acts on"
+   ],
+   "layers": [
+    "shapes",
+    "arrows",
+    "labels"
+   ],
+   "steps": [
+    "The B cell's receptor binds antigen.",
+    "Cytokines from a helper T cell help the B cell.",
+    "The B cell multiplies.",
+    "Descendants become plasma cells or memory B cells."
+   ],
+   "elements": [
+    {
+     "id": "bcell",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      170,
+      300,
+      62
+     ],
+     "fill": "primarySoft",
+     "stroke": "primary"
+    },
+    {
+     "id": "bcell-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      170,
+      300,
+      34
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "receptor",
+     "kind": "polygon",
+     "layer": "shapes",
+     "step": 1,
+     "points": [
+      92.4,
+      216.8,
+      100.4,
+      212.0,
+      110.0,
+      228.0,
+      119.6,
+      212.0,
+      127.6,
+      216.8,
+      114.8,
+      237.6,
+      114.8,
+      258.4,
+      105.2,
+      258.4,
+      105.2,
+      237.6
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "antigen",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 1,
+     "points": [
+      86,
+      190,
+      16
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "l-ag",
+     "kind": "text",
+     "layer": "labels",
+     "step": 1,
+     "points": [
+      86,
+      150,
+      140,
+      28
+     ],
+     "text": "Antigen",
+     "size": 16
+    },
+    {
+     "id": "l-b",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      170,
+      395,
+      160,
+      28
+     ],
+     "text": "B cell",
+     "size": 18
+    },
+    {
+     "id": "helper",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      330,
+      110,
+      52
+     ],
+     "fill": "secondarySoft",
+     "stroke": "secondary"
+    },
+    {
+     "id": "helper-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      330,
+      110,
+      29
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "l-th",
+     "kind": "text",
+     "layer": "labels",
+     "step": 2,
+     "points": [
+      330,
+      36,
+      200,
+      28
+     ],
+     "text": "Helper T cell",
+     "size": 18
+    },
+    {
+     "id": "cytokines",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 2,
+     "points": [
+      310,
+      170,
+      235,
+      245
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "l-cy",
+     "kind": "text",
+     "layer": "labels",
+     "step": 2,
+     "points": [
+      345,
+      215,
+      140,
+      26
+     ],
+     "text": "cytokines",
+     "size": 15
+    },
+    {
+     "id": "clone0",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      440,
+      230,
+      34
+     ],
+     "fill": "primarySoft",
+     "stroke": "primary"
+    },
+    {
+     "id": "clone0-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      440,
+      230,
+      19
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "clone1",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      505,
+      300,
+      34
+     ],
+     "fill": "primarySoft",
+     "stroke": "primary"
+    },
+    {
+     "id": "clone1-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      505,
+      300,
+      19
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "clone2",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      440,
+      370,
+      34
+     ],
+     "fill": "primarySoft",
+     "stroke": "primary"
+    },
+    {
+     "id": "clone2-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      440,
+      370,
+      19
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "grow",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 3,
+     "points": [
+      245,
+      300,
+      385,
+      300
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "l-gr",
+     "kind": "text",
+     "layer": "labels",
+     "step": 3,
+     "points": [
+      320,
+      328,
+      130,
+      26
+     ],
+     "text": "Multiplies",
+     "size": 15
+    },
+    {
+     "id": "plasma",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 4,
+     "points": [
+      640,
+      130,
+      150,
+      110,
+      55
+     ],
+     "fill": "primarySoft",
+     "stroke": "primary"
+    },
+    {
+     "id": "plasma-n",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 4,
+     "points": [
+      690,
+      185,
+      28
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "l-pl",
+     "kind": "text",
+     "layer": "labels",
+     "step": 4,
+     "points": [
+      715,
+      262,
+      180,
+      28
+     ],
+     "text": "Plasma cell",
+     "size": 18
+    },
+    {
+     "id": "memory",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 4,
+     "points": [
+      715,
+      430,
+      52
+     ],
+     "fill": "primarySoft",
+     "stroke": "primary"
+    },
+    {
+     "id": "memory-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 4,
+     "points": [
+      715,
+      430,
+      29
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "l-me",
+     "kind": "text",
+     "layer": "labels",
+     "step": 4,
+     "points": [
+      715,
+      505,
+      200,
+      28
+     ],
+     "text": "Memory B cell",
+     "size": 18
+    },
+    {
+     "id": "to-plasma",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 4,
+     "points": [
+      530,
+      255,
+      630,
+      200
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "to-memory",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 4,
+     "points": [
+      530,
+      345,
+      655,
+      410
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "antibody",
+     "kind": "polygon",
+     "layer": "shapes",
+     "step": 4,
+     "points": [
+      845.8,
+      83.6,
+      856.8,
+      77.0,
+      870.0,
+      99.0,
+      883.2,
+      77.0,
+      894.2,
+      83.6,
+      876.6,
+      112.2,
+      876.6,
+      140.8,
+      863.4,
+      140.8,
+      863.4,
+      112.2
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "antibody1",
+     "kind": "polygon",
+     "layer": "shapes",
+     "step": 4,
+     "points": [
+      900.8,
+      158.6,
+      911.8,
+      152.0,
+      925.0,
+      174.0,
+      938.2,
+      152.0,
+      949.2,
+      158.6,
+      931.6,
+      187.2,
+      931.6,
+      215.8,
+      918.4,
+      215.8,
+      918.4,
+      187.2
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "antibody2",
+     "kind": "polygon",
+     "layer": "shapes",
+     "step": 4,
+     "points": [
+      845.8,
+      233.6,
+      856.8,
+      227.0,
+      870.0,
+      249.0,
+      883.2,
+      227.0,
+      894.2,
+      233.6,
+      876.6,
+      262.2,
+      876.6,
+      290.8,
+      863.4,
+      290.8,
+      863.4,
+      262.2
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "secrete",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 4,
+     "points": [
+      800,
+      185,
+      845,
+      185
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "l-ab",
+     "kind": "text",
+     "layer": "labels",
+     "step": 4,
+     "points": [
+      890,
+      320,
+      170,
+      28
+     ],
+     "text": "Antibodies",
+     "size": 18
+    }
+   ],
+   "hotspots": [
+    {
+     "elementId": "bcell",
+     "entryId": "b-cell",
+     "label": "B cell"
+    },
+    {
+     "elementId": "helper",
+     "entryId": "helper-t-cell",
+     "label": "Helper T cell"
+    },
+    {
+     "elementId": "plasma",
+     "entryId": "plasma-cell",
+     "label": "Plasma cell"
+    },
+    {
+     "elementId": "memory",
+     "entryId": "memory-b-cell",
+     "label": "Memory B cell"
+    },
+    {
+     "elementId": "antibody",
+     "entryId": "antibody",
+     "label": "Antibody"
+    }
+   ]
+  },
+  {
+   "id": "hypersensitivity-types",
+   "descriptionFactIds": [
+    "hypersensitivity.f2",
+    "hypersensitivity.f3",
+    "hypersensitivity.f4",
+    "hypersensitivity.f5",
+    "hypersensitivity.f6",
+    "mast-cell.f4",
+    "basophil.f4",
+    "hypersensitivity.f7",
+    "hypersensitivity.f8",
+    "hypersensitivity.f9"
+   ],
+   "layers": [
+    "shapes",
+    "arrows",
+    "labels"
+   ],
+   "title": "Four types of hypersensitivity",
+   "description": "Four columns. Type I: IgE on a mast cell meets an allergen. Type II: antibody binds a body cell. Type III: antibody and soluble protein complexes settle on tissue. Type IV: a T cell and a macrophage, with no antibody.",
+   "simplified": "Only the main players of each type are drawn, not timing or damage. Educational only, not medical advice.",
+   "size": [
+    1000,
+    540
+   ],
+   "legend": [
+    "Y shape: antibody",
+    "Circle with small dots: mast cell",
+    "Circle with an off-centre centre: macrophage",
+    "Small coral circle: allergen or soluble protein",
+    "Large coral circle: the body's own cell",
+    "Grey bar: tissue",
+    "Circle with a large centre: T cell"
+   ],
+   "steps": [],
+   "elements": [
+    {
+     "id": "col0",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      15,
+      20,
+      230,
+      500,
+      20
+     ],
+     "fill": "surface",
+     "stroke": "primary"
+    },
+    {
+     "id": "num0",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      130,
+      52,
+      210,
+      34
+     ],
+     "text": "Type I",
+     "size": 22
+    },
+    {
+     "id": "name0",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      130,
+      90,
+      210,
+      30
+     ],
+     "text": "Immediate",
+     "size": 17
+    },
+    {
+     "id": "what0",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      130,
+      440,
+      205,
+      110
+     ],
+     "text": "IgE on mast cells and basophils; allergen causes release",
+     "size": 16
+    },
+    {
+     "id": "col1",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      262,
+      20,
+      230,
+      500,
+      20
+     ],
+     "fill": "surface",
+     "stroke": "primary"
+    },
+    {
+     "id": "num1",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      377,
+      52,
+      210,
+      34
+     ],
+     "text": "Type II",
+     "size": 22
+    },
+    {
+     "id": "name1",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      377,
+      90,
+      210,
+      30
+     ],
+     "text": "Cytotoxic",
+     "size": 17
+    },
+    {
+     "id": "what1",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      377,
+      440,
+      205,
+      110
+     ],
+     "text": "IgG or IgM bind the body's own cell surfaces; complement",
+     "size": 16
+    },
+    {
+     "id": "col2",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      509,
+      20,
+      230,
+      500,
+      20
+     ],
+     "fill": "surface",
+     "stroke": "primary"
+    },
+    {
+     "id": "num2",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      624,
+      52,
+      210,
+      34
+     ],
+     "text": "Type III",
+     "size": 22
+    },
+    {
+     "id": "name2",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      624,
+      90,
+      210,
+      30
+     ],
+     "text": "Immune complex",
+     "size": 17
+    },
+    {
+     "id": "what2",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      624,
+      440,
+      205,
+      110
+     ],
+     "text": "Complexes with soluble proteins deposit in tissues",
+     "size": 16
+    },
+    {
+     "id": "col3",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      756,
+      20,
+      230,
+      500,
+      20
+     ],
+     "fill": "surface",
+     "stroke": "primary"
+    },
+    {
+     "id": "num3",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      871,
+      52,
+      210,
+      34
+     ],
+     "text": "Type IV",
+     "size": 22
+    },
+    {
+     "id": "name3",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      871,
+      90,
+      210,
+      30
+     ],
+     "text": "Delayed-type",
+     "size": 17
+    },
+    {
+     "id": "what3",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      871,
+      440,
+      205,
+      110
+     ],
+     "text": "T cells and macrophages; no antibodies",
+     "size": 16
+    },
+    {
+     "id": "mast",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      130,
+      260,
+      55
+     ],
+     "fill": "surface",
+     "stroke": "secondary"
+    },
+    {
+     "id": "gr0",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      108,
+      246,
+      9
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "gr1",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      134,
+      234,
+      9
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "gr2",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      154,
+      254,
+      9
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "gr3",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      120,
+      274,
+      9
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "gr4",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      148,
+      282,
+      9
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "ige",
+     "kind": "polygon",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      108.0,
+      146.0,
+      118.0,
+      140.0,
+      130.0,
+      160.0,
+      142.0,
+      140.0,
+      152.0,
+      146.0,
+      136.0,
+      172.0,
+      136.0,
+      198.0,
+      124.0,
+      198.0,
+      124.0,
+      172.0
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "allergen",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      130,
+      134,
+      10
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "self",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      377,
+      300,
+      55
+     ],
+     "fill": "accentSoft",
+     "stroke": "accent"
+    },
+    {
+     "id": "igg",
+     "kind": "polygon",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      350.6,
+      186.2,
+      362.6,
+      179.0,
+      377.0,
+      203.0,
+      391.4,
+      179.0,
+      403.4,
+      186.2,
+      384.2,
+      217.4,
+      384.2,
+      248.6,
+      369.8,
+      248.6,
+      369.8,
+      217.4
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "cx0",
+     "kind": "polygon",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      562.4,
+      180.8,
+      570.4,
+      176.0,
+      580.0,
+      192.0,
+      589.6,
+      176.0,
+      597.6,
+      180.8,
+      584.8,
+      201.6,
+      584.8,
+      222.4,
+      575.2,
+      222.4,
+      575.2,
+      201.6
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "sol0",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      580,
+      170,
+      10
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "cx1",
+     "kind": "polygon",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      637.4,
+      225.8,
+      645.4,
+      221.0,
+      655.0,
+      237.0,
+      664.6,
+      221.0,
+      672.6,
+      225.8,
+      659.8,
+      246.6,
+      659.8,
+      267.4,
+      650.2,
+      267.4,
+      650.2,
+      246.6
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "sol1",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      655,
+      215,
+      10
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "cx2",
+     "kind": "polygon",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      572.4,
+      280.8,
+      580.4,
+      276.0,
+      590.0,
+      292.0,
+      599.6,
+      276.0,
+      607.6,
+      280.8,
+      594.8,
+      301.6,
+      594.8,
+      322.4,
+      585.2,
+      322.4,
+      585.2,
+      301.6
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "sol2",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      590,
+      270,
+      10
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "tissue",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      540,
+      345,
+      160,
+      16,
+      8
+     ],
+     "fill": "muted"
+    },
+    {
+     "id": "t4",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      835,
+      205,
+      45
+     ],
+     "fill": "primarySoft",
+     "stroke": "primary"
+    },
+    {
+     "id": "t4-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      835,
+      205,
+      25
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "m4",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      895,
+      305,
+      50
+     ],
+     "fill": "secondarySoft",
+     "stroke": "secondary"
+    },
+    {
+     "id": "m4-n",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      880,
+      315,
+      17
+     ],
+     "fill": "secondary"
+    }
+   ],
+   "hotspots": [
+    {
+     "elementId": "mast",
+     "entryId": "mast-cell",
+     "label": "Mast cell"
+    },
+    {
+     "elementId": "ige",
+     "entryId": "antibody",
+     "label": "Antibody"
+    },
+    {
+     "elementId": "self",
+     "entryId": "hypersensitivity",
+     "label": "Hypersensitivity"
+    },
+    {
+     "elementId": "t4",
+     "entryId": "t-cell",
+     "label": "T cell"
+    },
+    {
+     "elementId": "m4",
+     "entryId": "macrophage",
+     "label": "Macrophage"
+    }
+   ]
+  },
+  {
+   "id": "inflammation-steps",
+   "descriptionFactIds": [
+    "inflammation.f1",
+    "inflammation.f2",
+    "inflammation.f4",
+    "inflammation.f3",
+    "mast-cell.f3",
+    "neutrophil.f4"
+   ],
+   "layers": [
+    "shapes",
+    "arrows",
+    "labels"
+   ],
+   "title": "Steps of inflammation",
+   "description": "Four boxes from left to right: infection or injury; signalling proteins such as TNF, IL-1 and IL-6; neutrophils and monocytes recruited; and the signs heat, redness, swelling and pain.",
+   "simplified": "Drawn as one straight line, but the stages overlap and feed back. Blood vessel changes and how inflammation ends are not drawn. Educational only, not medical advice.",
+   "size": [
+    1000,
+    460
+   ],
+   "legend": [
+    "Coral capsule: microbe",
+    "Small teal dots: signalling proteins",
+    "Circle with a lobed centre: neutrophil",
+    "Circle with a large centre: monocyte",
+    "Arrow: leads to"
+   ],
+   "steps": [
+    "Infection or injury occurs.",
+    "Signalling proteins are released.",
+    "Neutrophils and monocytes arrive.",
+    "The classical signs appear."
+   ],
+   "elements": [
+    {
+     "id": "trigger",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 1,
+     "points": [
+      20,
+      150,
+      210,
+      230,
+      22
+     ],
+     "fill": "accentSoft",
+     "stroke": "accent"
+    },
+    {
+     "id": "trigger-t",
+     "kind": "text",
+     "layer": "labels",
+     "step": 1,
+     "points": [
+      125,
+      180,
+      190,
+      44
+     ],
+     "text": "Infection or injury",
+     "size": 17
+    },
+    {
+     "id": "germ0",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 1,
+     "points": [
+      80,
+      260,
+      44,
+      22,
+      11
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "germ1",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 1,
+     "points": [
+      150,
+      300,
+      44,
+      22,
+      11
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "germ2",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 1,
+     "points": [
+      100,
+      335,
+      44,
+      22,
+      11
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "signals",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      270,
+      150,
+      210,
+      230,
+      22
+     ],
+     "fill": "surface",
+     "stroke": "secondary"
+    },
+    {
+     "id": "signals-t",
+     "kind": "text",
+     "layer": "labels",
+     "step": 2,
+     "points": [
+      375,
+      180,
+      190,
+      44
+     ],
+     "text": "Signals released",
+     "size": 17
+    },
+    {
+     "id": "cyt0",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      330,
+      250,
+      10
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "cyt1",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      380,
+      230,
+      10
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "cyt2",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      420,
+      280,
+      10
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "cyt3",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      350,
+      310,
+      10
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "cyt4",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      405,
+      340,
+      10
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "cyt5",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      320,
+      350,
+      10
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "sig",
+     "kind": "text",
+     "layer": "labels",
+     "step": 2,
+     "points": [
+      375,
+      405,
+      210,
+      30
+     ],
+     "text": "TNF, IL-1, IL-6",
+     "size": 16
+    },
+    {
+     "id": "cells",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      520,
+      150,
+      210,
+      230,
+      22
+     ],
+     "fill": "surface",
+     "stroke": "secondary"
+    },
+    {
+     "id": "cells-t",
+     "kind": "text",
+     "layer": "labels",
+     "step": 3,
+     "points": [
+      625,
+      180,
+      190,
+      44
+     ],
+     "text": "Cells recruited",
+     "size": 17
+    },
+    {
+     "id": "neut",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      580,
+      285,
+      38
+     ],
+     "fill": "surface",
+     "stroke": "secondary"
+    },
+    {
+     "id": "lobe0",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      568,
+      277,
+      11
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "lobe1",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      591,
+      275,
+      11
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "lobe2",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      581,
+      298,
+      11
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "mono",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      675,
+      320,
+      38
+     ],
+     "fill": "surface",
+     "stroke": "secondary"
+    },
+    {
+     "id": "mono-n",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      667,
+      325,
+      20
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "cl",
+     "kind": "text",
+     "layer": "labels",
+     "step": 3,
+     "points": [
+      625,
+      405,
+      210,
+      44
+     ],
+     "text": "Neutrophils and monocytes",
+     "size": 15
+    },
+    {
+     "id": "signs",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 4,
+     "points": [
+      770,
+      150,
+      210,
+      230,
+      22
+     ],
+     "fill": "primarySoft",
+     "stroke": "primary"
+    },
+    {
+     "id": "signs-t",
+     "kind": "text",
+     "layer": "labels",
+     "step": 4,
+     "points": [
+      875,
+      180,
+      190,
+      44
+     ],
+     "text": "Signs",
+     "size": 17
+    },
+    {
+     "id": "sign0",
+     "kind": "text",
+     "layer": "labels",
+     "step": 4,
+     "points": [
+      875,
+      235,
+      180,
+      30
+     ],
+     "text": "Heat",
+     "size": 18
+    },
+    {
+     "id": "sign1",
+     "kind": "text",
+     "layer": "labels",
+     "step": 4,
+     "points": [
+      875,
+      273,
+      180,
+      30
+     ],
+     "text": "Redness",
+     "size": 18
+    },
+    {
+     "id": "sign2",
+     "kind": "text",
+     "layer": "labels",
+     "step": 4,
+     "points": [
+      875,
+      311,
+      180,
+      30
+     ],
+     "text": "Swelling",
+     "size": 18
+    },
+    {
+     "id": "sign3",
+     "kind": "text",
+     "layer": "labels",
+     "step": 4,
+     "points": [
+      875,
+      349,
+      180,
+      30
+     ],
+     "text": "Pain",
+     "size": 18
+    },
+    {
+     "id": "ar0",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 2,
+     "points": [
+      232,
+      265,
+      268,
+      265
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "ar1",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 3,
+     "points": [
+      482,
+      265,
+      518,
+      265
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "ar2",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 4,
+     "points": [
+      732,
+      265,
+      768,
+      265
+     ],
+     "stroke": "muted"
+    }
+   ],
+   "hotspots": [
+    {
+     "elementId": "signals",
+     "entryId": "cytokine",
+     "label": "Cytokines"
+    },
+    {
+     "elementId": "neut",
+     "entryId": "neutrophil",
+     "label": "Neutrophil"
+    },
+    {
+     "elementId": "signs",
+     "entryId": "inflammation",
+     "label": "Inflammation"
+    }
+   ]
+  },
+  {
+   "id": "innate-vs-adaptive",
+   "title": "Innate and adaptive immunity",
+   "description": "Left panel, innate immunity, used within hours and without memory: neutrophil, macrophage, dendritic cell, mast cell, natural killer cell and complement, plus basophils, eosinophils and innate lymphoid cells. Right panel, adaptive immunity, antigen-specific with memory: T cells, and B cells that become plasma cells which release antibodies. An arrow shows the dendritic cell presenting antigen across to the T cell.",
+   "descriptionFactIds": [
+    "innate-immunity.f1",
+    "innate-immunity.f2",
+    "innate-immunity.f4",
+    "adaptive-immunity.f1",
+    "adaptive-immunity.f2",
+    "adaptive-immunity.f4",
+    "dendritic-cell.f2",
+    "dendritic-cell.f3",
+    "plasma-cell.f2"
+   ],
+   "simplified": "The two arms interact in many more ways than the single arrow shows, and not every participant is drawn.",
+   "size": [
+    1000,
+    580
+   ],
+   "legend": [
+    "Teal panel: innate immunity",
+    "Indigo panel: adaptive immunity",
+    "Circle with a large centre: lymphocyte",
+    "Star shape: dendritic cell",
+    "Y shape: antibody",
+    "Arrow: leads to or acts on"
+   ],
+   "layers": [
+    "shapes",
+    "arrows",
+    "labels"
+   ],
+   "steps": [],
+   "elements": [
+    {
+     "id": "left",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      20,
+      60,
+      430,
+      500,
+      24
+     ],
+     "fill": "secondarySoft",
+     "stroke": "secondary"
+    },
+    {
+     "id": "right",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      550,
+      60,
+      430,
+      500,
+      24
+     ],
+     "fill": "primarySoft",
+     "stroke": "primary"
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      235,
+      95,
+      400,
+      40
+     ],
+     "text": "Innate immunity",
+     "size": 24
+    },
+    {
+     "id": "h2",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      765,
+      95,
+      400,
+      40
+     ],
+     "text": "Adaptive immunity",
+     "size": 24
+    },
+    {
+     "id": "s1",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      235,
+      142,
+      400,
+      52
+     ],
+     "text": "Used immediately or within hours. No memory.",
+     "size": 16
+    },
+    {
+     "id": "s2",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      765,
+      142,
+      400,
+      52
+     ],
+     "text": "Antigen-specific. Slower to peak. Has memory.",
+     "size": 16
+    },
+    {
+     "id": "neutrophil",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      100,
+      240,
+      36
+     ],
+     "fill": "surface",
+     "stroke": "secondary"
+    },
+    {
+     "id": "lobe0",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      88,
+      232,
+      11
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "lobe1",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      110,
+      230,
+      11
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "lobe2",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      102,
+      252,
+      11
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "l-neu",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      100,
+      298,
+      140,
+      44
+     ],
+     "text": "Neutrophil",
+     "size": 15
+    },
+    {
+     "id": "macrophage",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      250,
+      240,
+      42
+     ],
+     "fill": "surface",
+     "stroke": "secondary"
+    },
+    {
+     "id": "mac-n",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      238,
+      250,
+      16
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "mac-v",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      268,
+      226,
+      9
+     ],
+     "stroke": "secondary"
+    },
+    {
+     "id": "l-mac",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      250,
+      298,
+      140,
+      44
+     ],
+     "text": "Macrophage",
+     "size": 15
+    },
+    {
+     "id": "dendritic",
+     "kind": "polygon",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      446.0,
+      240.0,
+      425.5,
+      250.6,
+      432.5,
+      272.5,
+      410.6,
+      265.5,
+      400.0,
+      286.0,
+      389.4,
+      265.5,
+      367.5,
+      272.5,
+      374.5,
+      250.6,
+      354.0,
+      240.0,
+      374.5,
+      229.4,
+      367.5,
+      207.5,
+      389.4,
+      214.5,
+      400.0,
+      194.0,
+      410.6,
+      214.5,
+      432.5,
+      207.5,
+      425.5,
+      229.4
+     ],
+     "fill": "secondarySoft",
+     "stroke": "secondary"
+    },
+    {
+     "id": "dendritic-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      400,
+      240,
+      12
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "l-den",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      400,
+      298,
+      140,
+      44
+     ],
+     "text": "Dendritic cell",
+     "size": 15
+    },
+    {
+     "id": "mast",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      100,
+      390,
+      36
+     ],
+     "fill": "surface",
+     "stroke": "secondary"
+    },
+    {
+     "id": "granule0",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      84,
+      380,
+      6
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "granule1",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      102,
+      372,
+      6
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "granule2",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      117,
+      385,
+      6
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "granule3",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      92,
+      400,
+      6
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "granule4",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      112,
+      405,
+      6
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "l-mast",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      100,
+      448,
+      140,
+      44
+     ],
+     "text": "Mast cell",
+     "size": 15
+    },
+    {
+     "id": "nk",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      250,
+      390,
+      34
+     ],
+     "fill": "surface",
+     "stroke": "secondary"
+    },
+    {
+     "id": "nk-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      250,
+      390,
+      19
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "l-nk",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      250,
+      448,
+      140,
+      44
+     ],
+     "text": "Natural killer cell",
+     "size": 15
+    },
+    {
+     "id": "complement",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      385,
+      375,
+      14
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "complement1",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      415,
+      372,
+      14
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "complement2",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      400,
+      402,
+      14
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "l-comp",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      400,
+      448,
+      140,
+      44
+     ],
+     "text": "Complement",
+     "size": 15
+    },
+    {
+     "id": "also",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      235,
+      520,
+      400,
+      60
+     ],
+     "text": "Also: basophils, eosinophils, innate lymphoid cells",
+     "size": 15
+    },
+    {
+     "id": "tcell",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      640,
+      260,
+      48
+     ],
+     "fill": "surface",
+     "stroke": "primary"
+    },
+    {
+     "id": "tcell-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      640,
+      260,
+      26
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "l-t",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      640,
+      335,
+      140,
+      30
+     ],
+     "text": "T cell",
+     "size": 16
+    },
+    {
+     "id": "bcell",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      860,
+      260,
+      48
+     ],
+     "fill": "surface",
+     "stroke": "primary"
+    },
+    {
+     "id": "bcell-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      860,
+      260,
+      26
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "l-b",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      860,
+      335,
+      140,
+      30
+     ],
+     "text": "B cell",
+     "size": 16
+    },
+    {
+     "id": "antibody",
+     "kind": "polygon",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      829.2,
+      421.4,
+      843.2,
+      413.0,
+      860.0,
+      441.0,
+      876.8,
+      413.0,
+      890.8,
+      421.4,
+      868.4,
+      457.8,
+      868.4,
+      494.2,
+      851.6,
+      494.2,
+      851.6,
+      457.8
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "plasma",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      700,
+      420,
+      90,
+      70,
+      35
+     ],
+     "fill": "surface",
+     "stroke": "primary"
+    },
+    {
+     "id": "plasma-n",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      728,
+      455,
+      18
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "b-p",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 0,
+     "points": [
+      830,
+      305,
+      770,
+      412
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "p-a",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 0,
+     "points": [
+      795,
+      455,
+      825,
+      455
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "l-p",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      745,
+      515,
+      130,
+      30
+     ],
+     "text": "Plasma cell",
+     "size": 15
+    },
+    {
+     "id": "l-ab",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      880,
+      515,
+      130,
+      30
+     ],
+     "text": "Antibodies",
+     "size": 15
+    },
+    {
+     "id": "bridge",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 0,
+     "points": [
+      448,
+      215,
+      585,
+      215
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "l-bridge",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      500,
+      184,
+      92,
+      50
+     ],
+     "text": "presents antigen",
+     "size": 14
+    }
+   ],
+   "hotspots": [
+    {
+     "elementId": "neutrophil",
+     "entryId": "neutrophil",
+     "label": "Neutrophil"
+    },
+    {
+     "elementId": "macrophage",
+     "entryId": "macrophage",
+     "label": "Macrophage"
+    },
+    {
+     "elementId": "dendritic",
+     "entryId": "dendritic-cell",
+     "label": "Dendritic cell"
+    },
+    {
+     "elementId": "mast",
+     "entryId": "mast-cell",
+     "label": "Mast cell"
+    },
+    {
+     "elementId": "nk",
+     "entryId": "natural-killer-cell",
+     "label": "Natural killer cell"
+    },
+    {
+     "elementId": "complement",
+     "entryId": "complement-system",
+     "label": "Complement system"
+    },
+    {
+     "elementId": "tcell",
+     "entryId": "t-cell",
+     "label": "T cell"
+    },
+    {
+     "elementId": "bcell",
+     "entryId": "b-cell",
+     "label": "B cell"
+    },
+    {
+     "elementId": "plasma",
+     "entryId": "plasma-cell",
+     "label": "Plasma cell"
+    },
+    {
+     "elementId": "antibody",
+     "entryId": "antibody",
+     "label": "Antibody"
+    }
+   ]
+  },
+  {
+   "id": "phagocytosis",
+   "descriptionFactIds": [
+    "phagocytosis.f1",
+    "phagocytosis.f2",
+    "macrophage.f1",
+    "neutrophil.f1",
+    "complement-system.f2"
+   ],
+   "layers": [
+    "shapes",
+    "arrows",
+    "labels"
+   ],
+   "title": "Stages of phagocytosis",
+   "description": "Three stages with a macrophage: it meets a microbe, engulfs it into an enclosed pocket, and the microbe is broken apart. Neutrophils are phagocytes too, and complement coating makes pathogens easier to take in.",
+   "simplified": "The compartments and chemicals used to kill the microbe are not shown; the pocket and fragments are a drawing convention.",
+   "size": [
+    1000,
+    500
+   ],
+   "legend": [
+    "Large teal circle: macrophage",
+    "Coral capsule: microbe",
+    "Small coral dots: broken-up microbe",
+    "Arrow: next stage"
+   ],
+   "steps": [
+    "A phagocyte meets a microbe.",
+    "It engulfs the microbe.",
+    "The microbe is killed."
+   ],
+   "elements": [
+    {
+     "id": "mac1",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      160,
+      270,
+      105
+     ],
+     "fill": "secondarySoft",
+     "stroke": "secondary"
+    },
+    {
+     "id": "mac1-n",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      115,
+      310,
+      30
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "microbe1",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 1,
+     "points": [
+      290,
+      245,
+      60,
+      32,
+      16
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "mac2",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      500,
+      270,
+      105
+     ],
+     "fill": "secondarySoft",
+     "stroke": "secondary"
+    },
+    {
+     "id": "mac2-n",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      455,
+      310,
+      30
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "pocket",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      545,
+      250,
+      40
+     ],
+     "fill": "surface",
+     "stroke": "secondary"
+    },
+    {
+     "id": "microbe2",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      520,
+      236,
+      50,
+      28,
+      14
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "mac3",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      840,
+      270,
+      105
+     ],
+     "fill": "secondarySoft",
+     "stroke": "secondary"
+    },
+    {
+     "id": "mac3-n",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      795,
+      310,
+      30
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "bit0",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      868,
+      232,
+      8
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "bit1",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      895,
+      255,
+      8
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "bit2",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      872,
+      268,
+      8
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "bit3",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      888,
+      235,
+      8
+     ],
+     "fill": "accent"
+    },
+    {
+     "id": "a1",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 2,
+     "points": [
+      350,
+      140,
+      420,
+      140
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "a2",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 3,
+     "points": [
+      650,
+      140,
+      720,
+      140
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "t1",
+     "kind": "text",
+     "layer": "labels",
+     "step": 1,
+     "points": [
+      190,
+      430,
+      300,
+      56
+     ],
+     "text": "A phagocyte meets a microbe",
+     "size": 17
+    },
+    {
+     "id": "t2",
+     "kind": "text",
+     "layer": "labels",
+     "step": 2,
+     "points": [
+      500,
+      430,
+      280,
+      56
+     ],
+     "text": "It engulfs the microbe",
+     "size": 17
+    },
+    {
+     "id": "t3",
+     "kind": "text",
+     "layer": "labels",
+     "step": 3,
+     "points": [
+      840,
+      430,
+      280,
+      56
+     ],
+     "text": "The microbe is killed",
+     "size": 17
+    },
+    {
+     "id": "l-mic",
+     "kind": "text",
+     "layer": "labels",
+     "step": 1,
+     "points": [
+      320,
+      305,
+      110,
+      28
+     ],
+     "text": "Microbe",
+     "size": 15
+    },
+    {
+     "id": "h",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      500,
+      60,
+      500,
+      34
+     ],
+     "text": "Shown: a macrophage",
+     "size": 20
+    }
+   ],
+   "hotspots": [
+    {
+     "elementId": "mac1",
+     "entryId": "macrophage",
+     "label": "Macrophage"
+    },
+    {
+     "elementId": "pocket",
+     "entryId": "phagocytosis",
+     "label": "Phagocytosis"
+    }
+   ]
+  },
+  {
+   "id": "t-cell-journey",
+   "descriptionFactIds": [
+    "t-cell.f1",
+    "t-cell.f2",
+    "t-cell.f5",
+    "t-cell.f6",
+    "t-cell.f4",
+    "dendritic-cell.f3",
+    "antigen-presentation.f2"
+   ],
+   "layers": [
+    "shapes",
+    "arrows",
+    "labels"
+   ],
+   "title": "T cell development and activation",
+   "description": "From left to right: a blood-forming stem cell in bone marrow; maturation in the thymus; meeting an antigen-presenting cell in a lymph node; then becoming mainly a CD8+ cytotoxic or a CD4+ helper T cell.",
+   "simplified": "Selection in the thymus, extra activation signals and cell multiplication are not drawn. The box shapes are not organ anatomy.",
+   "size": [
+    1000,
+    500
+   ],
+   "legend": [
+    "Circle with a large centre: stem cell or T cell",
+    "Star shape: dendritic cell",
+    "Rounded boxes: places, not anatomy",
+    "Arrow: leads to"
+   ],
+   "steps": [
+    "A T cell matures in the thymus.",
+    "It meets an antigen-presenting cell in a lymph node.",
+    "It becomes mainly a cytotoxic or helper T cell."
+   ],
+   "elements": [
+    {
+     "id": "marrow",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      20,
+      150,
+      200,
+      260,
+      30
+     ],
+     "fill": "surface",
+     "stroke": "primary"
+    },
+    {
+     "id": "m-t",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      120,
+      180,
+      180,
+      30
+     ],
+     "text": "Bone marrow",
+     "size": 18
+    },
+    {
+     "id": "stem",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      120,
+      285,
+      45
+     ],
+     "fill": "primarySoft",
+     "stroke": "primary"
+    },
+    {
+     "id": "stem-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 0,
+     "points": [
+      120,
+      285,
+      25
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "s-t",
+     "kind": "text",
+     "layer": "labels",
+     "step": 0,
+     "points": [
+      120,
+      365,
+      180,
+      48
+     ],
+     "text": "Blood-forming stem cell",
+     "size": 15
+    },
+    {
+     "id": "thymus",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 1,
+     "points": [
+      280,
+      150,
+      200,
+      260,
+      30
+     ],
+     "fill": "surface",
+     "stroke": "primary"
+    },
+    {
+     "id": "th-t",
+     "kind": "text",
+     "layer": "labels",
+     "step": 1,
+     "points": [
+      380,
+      180,
+      180,
+      30
+     ],
+     "text": "Thymus",
+     "size": 18
+    },
+    {
+     "id": "young",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 1,
+     "points": [
+      380,
+      285,
+      40
+     ],
+     "fill": "primarySoft",
+     "stroke": "primary"
+    },
+    {
+     "id": "young-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 1,
+     "points": [
+      380,
+      285,
+      22
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "y-t",
+     "kind": "text",
+     "layer": "labels",
+     "step": 1,
+     "points": [
+      380,
+      365,
+      180,
+      48
+     ],
+     "text": "T cells mature",
+     "size": 15
+    },
+    {
+     "id": "node",
+     "kind": "rrect",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      540,
+      110,
+      220,
+      340,
+      100
+     ],
+     "fill": "surface",
+     "stroke": "secondary"
+    },
+    {
+     "id": "n-t",
+     "kind": "text",
+     "layer": "labels",
+     "step": 2,
+     "points": [
+      650,
+      145,
+      160,
+      30
+     ],
+     "text": "Lymph node",
+     "size": 18
+    },
+    {
+     "id": "apc",
+     "kind": "polygon",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      702.0,
+      235.0,
+      678.8,
+      246.9,
+      686.8,
+      271.8,
+      661.9,
+      263.8,
+      650.0,
+      287.0,
+      638.1,
+      263.8,
+      613.2,
+      271.8,
+      621.2,
+      246.9,
+      598.0,
+      235.0,
+      621.2,
+      223.1,
+      613.2,
+      198.2,
+      638.1,
+      206.2,
+      650.0,
+      183.0,
+      661.9,
+      206.2,
+      686.8,
+      198.2,
+      678.8,
+      223.1
+     ],
+     "fill": "secondarySoft",
+     "stroke": "secondary"
+    },
+    {
+     "id": "apc-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      650,
+      235,
+      13
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "meet",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      650,
+      345,
+      40
+     ],
+     "fill": "primarySoft",
+     "stroke": "primary"
+    },
+    {
+     "id": "meet-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 2,
+     "points": [
+      650,
+      345,
+      22
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "meet-t",
+     "kind": "text",
+     "layer": "labels",
+     "step": 2,
+     "points": [
+      650,
+      410,
+      160,
+      30
+     ],
+     "text": "Meets antigen",
+     "size": 15
+    },
+    {
+     "id": "cd8",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      895,
+      175,
+      48
+     ],
+     "fill": "primarySoft",
+     "stroke": "primary"
+    },
+    {
+     "id": "cd8-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      895,
+      175,
+      26
+     ],
+     "fill": "primary"
+    },
+    {
+     "id": "c8",
+     "kind": "text",
+     "layer": "labels",
+     "step": 3,
+     "points": [
+      895,
+      250,
+      180,
+      30
+     ],
+     "text": "CD8+ cytotoxic",
+     "size": 16
+    },
+    {
+     "id": "cd4",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      895,
+      385,
+      48
+     ],
+     "fill": "secondarySoft",
+     "stroke": "secondary"
+    },
+    {
+     "id": "cd4-nucleus",
+     "kind": "circle",
+     "layer": "shapes",
+     "step": 3,
+     "points": [
+      895,
+      385,
+      26
+     ],
+     "fill": "secondary"
+    },
+    {
+     "id": "c4",
+     "kind": "text",
+     "layer": "labels",
+     "step": 3,
+     "points": [
+      895,
+      460,
+      180,
+      30
+     ],
+     "text": "CD4+ helper",
+     "size": 16
+    },
+    {
+     "id": "x1",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 1,
+     "points": [
+      225,
+      280,
+      272,
+      280
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "x2",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 2,
+     "points": [
+      485,
+      280,
+      532,
+      280
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "x3",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 3,
+     "points": [
+      765,
+      260,
+      835,
+      200
+     ],
+     "stroke": "muted"
+    },
+    {
+     "id": "x4",
+     "kind": "arrow",
+     "layer": "arrows",
+     "step": 3,
+     "points": [
+      765,
+      315,
+      835,
+      370
+     ],
+     "stroke": "muted"
+    }
+   ],
+   "hotspots": [
+    {
+     "elementId": "stem",
+     "entryId": "hematopoietic-stem-cell",
+     "label": "Hematopoietic stem cell"
+    },
+    {
+     "elementId": "thymus",
+     "entryId": "thymus",
+     "label": "Thymus"
+    },
+    {
+     "elementId": "node",
+     "entryId": "lymph-node",
+     "label": "Lymph node"
+    },
+    {
+     "elementId": "apc",
+     "entryId": "dendritic-cell",
+     "label": "Dendritic cell"
+    },
+    {
+     "elementId": "cd8",
+     "entryId": "cytotoxic-t-cell",
+     "label": "Cytotoxic T cell"
+    },
+    {
+     "elementId": "cd4",
+     "entryId": "helper-t-cell",
+     "label": "Helper T cell"
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "adaptive",
+   "title": "How adaptive immunity works",
+   "order": 2,
+   "blocks": [
+    {
+     "kind": "facts",
+     "ids": [
+      "adaptive-immunity.f1",
+      "adaptive-immunity.f2",
+      "adaptive-immunity.f4"
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "From marrow to lymph node"
+    },
+    {
+     "kind": "facts",
+     "ids": [
+      "t-cell.f1",
+      "t-cell.f2",
+      "t-cell.f5",
+      "t-cell.f6"
+     ]
+    },
+    {
+     "kind": "diagram",
+     "ids": [
+      "t-cell-journey"
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Showing antigen to T cells"
+    },
+    {
+     "kind": "facts",
+     "ids": [
+      "antigen-presentation.f1",
+      "mhc-class-i.f2",
+      "mhc-class-ii.f2"
+     ]
+    },
+    {
+     "kind": "diagram",
+     "ids": [
+      "antigen-presentation"
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "What the T cells do"
+    },
+    {
+     "kind": "facts",
+     "ids": [
+      "cytotoxic-t-cell.f1",
+      "cytotoxic-t-cell.f3",
+      "helper-t-cell.f2",
+      "regulatory-t-cell.f1"
+     ]
+    },
+    {
+     "kind": "entries",
+     "ids": [
+      "t-cell",
+      "cytotoxic-t-cell",
+      "helper-t-cell",
+      "regulatory-t-cell",
+      "b-cell"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "antibodies",
+   "title": "Antibodies and B cells",
+   "order": 3,
+   "blocks": [
+    {
+     "kind": "facts",
+     "ids": [
+      "antibody.f1",
+      "antibody.f2",
+      "b-cell.f3"
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Making antibodies"
+    },
+    {
+     "kind": "facts",
+     "ids": [
+      "b-cell.f4",
+      "b-cell.f6",
+      "plasma-cell.f2",
+      "memory-b-cell.f1"
+     ]
+    },
+    {
+     "kind": "diagram",
+     "ids": [
+      "b-cell-activation"
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "What antibodies do"
+    },
+    {
+     "kind": "facts",
+     "ids": [
+      "antibody.f3",
+      "antibody.f4"
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Getting antibody protection"
+    },
+    {
+     "kind": "facts",
+     "ids": [
+      "immunization.f1",
+      "immunization.f2",
+      "immunization.f3"
+     ]
+    },
+    {
+     "kind": "entries",
+     "ids": [
+      "antibody",
+      "b-cell",
+      "plasma-cell",
+      "memory-b-cell",
+      "immunization"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "innate",
+   "title": "How innate immunity works",
+   "order": 1,
+   "blocks": [
+    {
+     "kind": "facts",
+     "ids": [
+      "innate-immunity.f1",
+      "innate-immunity.f2",
+      "innate-immunity.f3"
+     ]
+    },
+    {
+     "kind": "diagram",
+     "ids": [
+      "innate-vs-adaptive"
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Spotting a threat"
+    },
+    {
+     "kind": "facts",
+     "ids": [
+      "pattern-recognition-receptor.f1",
+      "pattern-recognition-receptor.f2",
+      "cytokine.f1"
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Eating microbes"
+    },
+    {
+     "kind": "facts",
+     "ids": [
+      "phagocytosis.f1",
+      "neutrophil.f1",
+      "macrophage.f1",
+      "complement-system.f2"
+     ]
+    },
+    {
+     "kind": "diagram",
+     "ids": [
+      "phagocytosis"
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Inflammation"
+    },
+    {
+     "kind": "facts",
+     "ids": [
+      "inflammation.f1",
+      "inflammation.f2",
+      "inflammation.f4"
+     ]
+    },
+    {
+     "kind": "diagram",
+     "ids": [
+      "inflammation-steps"
+     ]
+    },
+    {
+     "kind": "entries",
+     "ids": [
+      "neutrophil",
+      "macrophage",
+      "dendritic-cell",
+      "natural-killer-cell",
+      "complement-system"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "when-immunity-goes-wrong",
+   "title": "When immunity goes wrong",
+   "order": 4,
+   "blocks": [
+    {
+     "kind": "facts",
+     "ids": [
+      "innate-immunity.f1",
+      "adaptive-immunity.f3"
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Overreaction: hypersensitivity"
+    },
+    {
+     "kind": "facts",
+     "ids": [
+      "hypersensitivity.f1",
+      "hypersensitivity.f2"
+     ]
+    },
+    {
+     "kind": "diagram",
+     "ids": [
+      "hypersensitivity-types"
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Attacking self: autoimmunity"
+    },
+    {
+     "kind": "facts",
+     "ids": [
+      "autoimmunity.f1",
+      "autoimmunity.f2"
+     ]
+    },
+    {
+     "kind": "heading",
+     "text": "Too little: immunodeficiency"
+    },
+    {
+     "kind": "facts",
+     "ids": [
+      "immunodeficiency.f1",
+      "immunodeficiency.f2"
+     ]
+    },
+    {
+     "kind": "entries",
+     "ids": [
+      "hypersensitivity",
+      "autoimmunity",
+      "immunodeficiency"
+     ]
+    }
+   ]
+  }
+ ],
  "flashcards": [],
  "questions": [],
  "walkthroughs": [],

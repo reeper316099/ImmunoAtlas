@@ -59,6 +59,7 @@ Map<String, Object?> readContent(String root) {
     'citations': readCitations(File('$root/content/sources.yaml')),
     'entries': all(['cells', 'organs', 'molecules', 'processes', 'concepts']),
     'diagrams': all(['diagrams']),
+    'topics': all(['topics']),
     'flashcards': _flatten(all(['flashcards'])),
     'questions': _flatten(all(['questions'])),
     'walkthroughs': all(['walkthroughs']),

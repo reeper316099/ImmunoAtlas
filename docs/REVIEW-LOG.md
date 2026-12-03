@@ -13,3 +13,9 @@ This is a self-check, not an independent review. No person has checked any entry
 - Open: single source. Nothing is cross-checked against a second reference.
 - Not done: a person re-reading the cited sections. Use `dart run tool/export_review_sheet.dart`.
 - Reworded 17 statements that shared 8 or more consecutive words with the article.
+
+## Milestone B additions (2026-12-03)
+- New facts (inflammation mediators; hypersensitivity types II, III and IV effects; helper T cell help to B cells) were written
+  from the source text and checked for runs of eight words shared with it. No person has reviewed them.
+- Immune organs topic page and the antibody structure, lymphoid organ, complement and primary/secondary response
+  diagrams were not made: the current source does not support them.

@@ -5,6 +5,7 @@ import '../graph/relations.dart';
 import '../models/bundle.dart';
 import '../models/entry.dart';
 import '../models/study.dart';
+import '../models/topic.dart';
 import '../search/tokenizer.dart';
 
 final RegExp _slug = RegExp(r'^[a-z0-9]+([-.][a-z0-9]+)*$');
@@ -95,6 +96,24 @@ List<String> validateContent(ContentBundle bundle) {
     required('$at description', 'fact', d.descriptionFactIds, facts);
     refs(at, 'hotspot entry', d.hotspots.map((h) => h.entryId), entries);
     refs(at, 'hotspot element', d.hotspots.map((h) => h.elementId), d.elements.map((x) => x.id).toSet());
+  }
+
+  ids('topic', bundle.topics.map((t) => t.id));
+  for (final topic in bundle.topics) {
+    final at = 'topic "${topic.id}"';
+    if (topic.blocks.isEmpty) errors.add('$at: has no blocks');
+    for (final b in topic.blocks) {
+      switch (b.kind) {
+        case BlockKind.heading:
+          break;
+        case BlockKind.facts:
+          required(at, 'fact', b.ids, facts);
+        case BlockKind.diagram:
+          required(at, 'diagram', b.ids, diagrams);
+        case BlockKind.entries:
+          required(at, 'entry', b.ids, entries);
+      }
+    }
   }
 
   final factsByEntry = {for (final e in bundle.entries) e.id: e.facts.map((f) => f.id).toSet()};

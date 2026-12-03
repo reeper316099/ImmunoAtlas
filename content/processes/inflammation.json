@@ -41,6 +41,14 @@
         "marshall-inflammation"
       ],
       "simplified": false
+    },
+    {
+      "id": "inflammation.f4",
+      "statement": "Immune cells that arrive and become active release further mediators, which alter how leaky blood vessels are and how sensitive to pain the area is.",
+      "citations": [
+        "marshall-inflammation"
+      ],
+      "simplified": false
     }
   ],
   "relations": [

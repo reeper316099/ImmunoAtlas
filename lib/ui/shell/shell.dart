@@ -11,12 +11,15 @@ import '../../domain/navigation/history.dart';
 import '../../domain/navigation/routes.dart';
 import '../../domain/search/search_index.dart';
 import '../about/about_page.dart';
+import '../diagrams/gallery_page.dart';
+import '../diagrams/viewer_page.dart';
 import '../encyclopedia/browse_page.dart';
 import '../encyclopedia/common.dart';
 import '../encyclopedia/entry_page.dart';
 import '../encyclopedia/glossary_page.dart';
 import '../encyclopedia/search_results.dart';
 import '../theme/theme.dart';
+import '../topics/topic_pages.dart';
 
 /// Hosts the current page.
 class Shell extends StatefulWidget {
@@ -25,12 +28,15 @@ class Shell extends StatefulWidget {
     required this.content,
     required this.onToggleDark,
     required this.openLink,
+    required this.savePng,
     this.startupNotice,
   });
 
   final ContentState content;
   final VoidCallback onToggleDark;
   final Future<bool> Function(String url) openLink;
+
+  final SavePng savePng;
 
   /// A one-time message, for example after recovering a damaged progress file.
   final String? startupNotice;
@@ -85,6 +91,8 @@ class _ShellState extends State<Shell> {
   Destination get _destination => switch (_history.current) {
     PlaceRoute(:final destination) => destination,
     EntryRoute() || GlossaryRoute() => Destination.encyclopedia,
+    DiagramRoute() => Destination.diagrams,
+    TopicRoute() => Destination.topics,
   };
 
   /// Builds the frame.
@@ -220,7 +228,37 @@ class _ShellState extends State<Shell> {
         return entry == null
             ? _message('Not found', 'That entry is not in this version.')
             // The key resets scroll position for each entry.
-            : EntryPage(key: ValueKey(entryId), entry: entry, bundle: bundle, onOpen: _open, openLink: widget.openLink);
+            : EntryPage(
+                key: ValueKey(entryId),
+                entry: entry,
+                bundle: bundle,
+                onOpen: _open,
+                onOpenDiagram: (id) => _go(DiagramRoute(id)),
+                openLink: widget.openLink,
+              );
+      case DiagramRoute(:final diagramId):
+        final diagram = bundle.diagrams.where((d) => d.id == diagramId).firstOrNull;
+        return diagram == null
+            ? _message('Not found', 'That diagram is not in this version.')
+            : DiagramViewerPage(
+                key: ValueKey(diagramId),
+                diagram: diagram,
+                bundle: bundle,
+                onOpenEntry: _open,
+                savePng: widget.savePng,
+              );
+      case TopicRoute(:final topicId):
+        final topic = bundle.topics.where((t) => t.id == topicId).firstOrNull;
+        return topic == null
+            ? _message('Not found', 'That topic is not in this version.')
+            : TopicPage(
+                key: ValueKey(topicId),
+                topic: topic,
+                bundle: bundle,
+                onOpen: _open,
+                onOpenDiagram: (id) => _go(DiagramRoute(id)),
+                openLink: widget.openLink,
+              );
       case GlossaryRoute():
         return GlossaryPage(entries: bundle.entries, onOpen: _open);
       case PlaceRoute(:final destination):
@@ -231,8 +269,9 @@ class _ShellState extends State<Shell> {
             onOpen: _open,
             onGlossary: () => _go(const GlossaryRoute()),
           ),
+          Destination.topics => TopicListPage(topics: bundle.topics, onOpen: (id) => _go(TopicRoute(id))),
           Destination.about => AboutPage(bundle: bundle, openLink: widget.openLink),
-          Destination.diagrams => _message('Diagrams', 'Original diagrams arrive in a later version.'),
+          Destination.diagrams => DiagramGalleryPage(diagrams: bundle.diagrams, onOpen: (id) => _go(DiagramRoute(id))),
           Destination.walkthroughs => _message('Walkthroughs', 'Step-through walkthroughs arrive in a later version.'),
           Destination.study => _message('Study', 'Flashcards and quizzes arrive in a later version.'),
         };

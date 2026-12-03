@@ -3,10 +3,10 @@ library;
 
 import 'reader.dart';
 
-enum ShapeKind { rrect, circle, polygon, text }
+enum ShapeKind { rrect, circle, polygon, arrow, text }
 
 /// Colour roles resolved by the theme, so diagrams follow light and dark mode.
-enum ColorRole { surface, primary, primarySoft, secondary, secondarySoft, accent, ink }
+enum ColorRole { surface, primary, primarySoft, secondary, secondarySoft, accent, accentSoft, ink, muted }
 
 /// One drawable shape.
 class DiagramElement {
@@ -28,7 +28,8 @@ class DiagramElement {
   /// First step at which the element is visible; 0 means always.
   final int step;
 
-  /// rrect: [x, y, w, h, radius]. circle: [cx, cy, r]. polygon: x,y pairs. text: [cx, cy].
+  /// rrect: [x, y, w, h, radius]. circle: [cx, cy, r]. polygon: x,y pairs. arrow: [x1, y1, x2, y2].
+  /// text: [cx, cy, w, h], the box the label is centred in and wraps to.
   final List<double> points;
   final double? size;
   final String? text;
@@ -46,7 +47,8 @@ class DiagramElement {
       ShapeKind.rrect => points.length == 5,
       ShapeKind.circle => points.length == 3,
       ShapeKind.polygon => points.length >= 6 && points.length.isEven,
-      ShapeKind.text => points.length == 2,
+      ShapeKind.arrow => points.length == 4,
+      ShapeKind.text => points.length == 4,
     };
     if (!ok) throw ContentFormatException('${r.where}.points: wrong count for ${kind.name}');
     return DiagramElement(
@@ -60,6 +62,28 @@ class DiagramElement {
       fill: r.raw('fill') == null ? null : r.oneOf('fill', ColorRole.values),
       stroke: r.raw('stroke') == null ? null : r.oneOf('stroke', ColorRole.values),
     );
+  }
+}
+
+/// The rectangle an element covers, as (left, top, width, height).
+(double, double, double, double) boundsOf(DiagramElement e) {
+  final p = e.points;
+  switch (e.kind) {
+    case ShapeKind.rrect:
+      return (p[0], p[1], p[2], p[3]);
+    case ShapeKind.circle:
+      return (p[0] - p[2], p[1] - p[2], 2 * p[2], 2 * p[2]);
+    case ShapeKind.text:
+      return (p[0] - p[2] / 2, p[1] - p[3] / 2, p[2], p[3]);
+    case ShapeKind.polygon || ShapeKind.arrow:
+      var left = p[0], right = p[0], top = p[1], bottom = p[1];
+      for (var i = 0; i < p.length; i += 2) {
+        left = p[i] < left ? p[i] : left;
+        right = p[i] > right ? p[i] : right;
+        top = p[i + 1] < top ? p[i + 1] : top;
+        bottom = p[i + 1] > bottom ? p[i + 1] : bottom;
+      }
+      return (left, top, right - left, bottom - top);
   }
 }
 

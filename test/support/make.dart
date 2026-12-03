@@ -43,6 +43,7 @@ ContentBundle bundleOf(List<Entry> entries, [List<QuizRule> rules = const []]) =
   citations: const [],
   entries: entries,
   diagrams: const [],
+  topics: const [],
   flashcards: const [],
   questions: const [],
   walkthroughs: const [],

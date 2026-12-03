@@ -1,8 +1,51 @@
 #include "flutter_window.h"
 
+#include <flutter/standard_method_codec.h>
+#include <shobjidl.h>
+
 #include <optional>
+#include <string>
 
 #include "flutter/generated_plugin_registrant.h"
+#include "utils.h"
+
+namespace {
+
+// Converts UTF-8 to the UTF-16 that Windows dialogs expect.
+std::wstring Utf16(const std::string& text) {
+  const int length = MultiByteToWideChar(CP_UTF8, 0, text.c_str(), -1, nullptr, 0);
+  if (length <= 1) return std::wstring();
+  std::wstring out(length - 1, L'\0');
+  MultiByteToWideChar(CP_UTF8, 0, text.c_str(), -1, out.data(), length);
+  return out;
+}
+
+// Shows the save dialog; returns an empty string if cancelled or unavailable.
+std::string ChoosePngPath(HWND owner, const std::string& suggested) {
+  IFileSaveDialog* dialog = nullptr;
+  if (FAILED(CoCreateInstance(CLSID_FileSaveDialog, nullptr, CLSCTX_INPROC_SERVER,
+                              IID_PPV_ARGS(&dialog)))) {
+    return std::string();
+  }
+  const COMDLG_FILTERSPEC filter[] = {{L"PNG image", L"*.png"}};
+  dialog->SetFileTypes(1, filter);
+  dialog->SetDefaultExtension(L"png");
+  dialog->SetFileName(Utf16(suggested).c_str());
+  std::string path;
+  IShellItem* item = nullptr;
+  if (SUCCEEDED(dialog->Show(owner)) && SUCCEEDED(dialog->GetResult(&item))) {
+    PWSTR wide = nullptr;
+    if (SUCCEEDED(item->GetDisplayName(SIGDN_FILESYSPATH, &wide))) {
+      path = Utf8FromUtf16(wide);
+      CoTaskMemFree(wide);
+    }
+    item->Release();
+  }
+  dialog->Release();
+  return path;
+}
+
+}  // namespace
 
 FlutterWindow::FlutterWindow(const flutter::DartProject& project)
     : project_(project) {}
@@ -25,6 +68,22 @@ bool FlutterWindow::OnCreate() {
     return false;
   }
   RegisterPlugins(flutter_controller_->engine());
+  save_channel_ = std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+      flutter_controller_->engine()->messenger(), "immunoatlas/save",
+      &flutter::StandardMethodCodec::GetInstance());
+  save_channel_->SetMethodCallHandler([this](const auto& call, auto result) {
+    if (call.method_name() != "choosePngPath") {
+      result->NotImplemented();
+      return;
+    }
+    const auto* name = std::get_if<std::string>(call.arguments());
+    const std::string path = ChoosePngPath(GetHandle(), name ? *name : "diagram.png");
+    if (path.empty()) {
+      result->Success();
+    } else {
+      result->Success(flutter::EncodableValue(path));
+    }
+  });
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {

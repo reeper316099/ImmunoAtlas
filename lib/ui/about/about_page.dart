@@ -49,7 +49,9 @@ class AboutPage extends StatelessWidget {
         ),
         const Notice(
           label: 'Diagrams',
-          text: 'No diagrams ship yet. All future diagrams will be original to this project.',
+          text:
+              'Every diagram was drawn from scratch for this project with AI help, from the cited facts. None is '
+              'copied, traced or adapted from an existing figure. They are schematic and not to scale.',
         ),
         const Heading('Sources for facts'),
         for (final MapEntry(key: source, value: sections) in sources.entries) ...[

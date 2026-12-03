@@ -65,6 +65,30 @@
         "marshall-hypersensitivity"
       ],
       "simplified": false
+    },
+    {
+      "id": "hypersensitivity.f7",
+      "statement": "In type II, the complement that gets activated can lead to cells being coated, red blood cells clumping, and cells bursting.",
+      "citations": [
+        "marshall-hypersensitivity"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "hypersensitivity.f8",
+      "statement": "Deposited immune complexes in type III can set off complement, inflammation, an influx of neutrophils and release from mast cells.",
+      "citations": [
+        "marshall-hypersensitivity"
+      ],
+      "simplified": false
+    },
+    {
+      "id": "hypersensitivity.f9",
+      "statement": "In type IV, overstimulated T cells and macrophages release cytokines that damage tissue.",
+      "citations": [
+        "marshall-hypersensitivity"
+      ],
+      "simplified": false
     }
   ],
   "relations": [],

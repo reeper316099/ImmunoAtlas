@@ -4,9 +4,11 @@ library;
 import 'package:material_ui/material_ui.dart';
 
 import 'data/content_loader.dart';
+import 'data/png_saver.dart';
 import 'data/link_opener.dart';
 import 'data/progress_store.dart';
 import 'domain/progress/progress.dart';
+import 'ui/diagrams/viewer_page.dart';
 import 'ui/shell/shell.dart';
 import 'ui/theme/theme.dart';
 
@@ -18,6 +20,7 @@ class ImmunoAtlasApp extends StatefulWidget {
     this.store,
     this.progress = const Progress(),
     this.openLink = openExternalLink,
+    this.savePng = savePngWithDialog,
     this.startupNotice,
   });
 
@@ -26,6 +29,7 @@ class ImmunoAtlasApp extends StatefulWidget {
   final Progress progress;
   final Future<bool> Function(String url) openLink;
   final String? startupNotice;
+  final SavePng savePng;
 
   /// Creates the root state.
   @override
@@ -72,6 +76,7 @@ class _ImmunoAtlasAppState extends State<ImmunoAtlasApp> {
         builder: (context) => Shell(
           content: widget.content,
           openLink: widget.openLink,
+          savePng: widget.savePng,
           startupNotice: widget.startupNotice,
           onToggleDark: () => _toggleDark(Theme.of(context).brightness == Brightness.dark),
         ),

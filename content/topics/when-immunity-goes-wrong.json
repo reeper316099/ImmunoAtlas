@@ -1,0 +1,61 @@
+{
+  "id": "when-immunity-goes-wrong",
+  "title": "When immunity goes wrong",
+  "order": 4,
+  "blocks": [
+    {
+      "kind": "facts",
+      "ids": [
+        "innate-immunity.f1",
+        "adaptive-immunity.f3"
+      ]
+    },
+    {
+      "kind": "heading",
+      "text": "Overreaction: hypersensitivity"
+    },
+    {
+      "kind": "facts",
+      "ids": [
+        "hypersensitivity.f1",
+        "hypersensitivity.f2"
+      ]
+    },
+    {
+      "kind": "diagram",
+      "ids": [
+        "hypersensitivity-types"
+      ]
+    },
+    {
+      "kind": "heading",
+      "text": "Attacking self: autoimmunity"
+    },
+    {
+      "kind": "facts",
+      "ids": [
+        "autoimmunity.f1",
+        "autoimmunity.f2"
+      ]
+    },
+    {
+      "kind": "heading",
+      "text": "Too little: immunodeficiency"
+    },
+    {
+      "kind": "facts",
+      "ids": [
+        "immunodeficiency.f1",
+        "immunodeficiency.f2"
+      ]
+    },
+    {
+      "kind": "entries",
+      "ids": [
+        "hypersensitivity",
+        "autoimmunity",
+        "immunodeficiency"
+      ]
+    }
+  ]
+}

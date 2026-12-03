@@ -1,0 +1,72 @@
+{
+  "id": "t-cell-journey",
+  "descriptionFactIds": [
+    "t-cell.f1",
+    "t-cell.f2",
+    "t-cell.f5",
+    "t-cell.f6",
+    "t-cell.f4",
+    "dendritic-cell.f3",
+    "antigen-presentation.f2"
+  ],
+  "layers": [
+    "shapes",
+    "arrows",
+    "labels"
+  ],
+  "title": "T cell development and activation",
+  "description": "From left to right: a blood-forming stem cell in bone marrow; maturation in the thymus; meeting an antigen-presenting cell in a lymph node; then becoming mainly a CD8+ cytotoxic or a CD4+ helper T cell.",
+  "simplified": "Selection in the thymus, extra activation signals and cell multiplication are not drawn. The box shapes are not organ anatomy.",
+  "size": [
+    1000,
+    500
+  ],
+  "legend": [
+    "Circle with a large centre: stem cell or T cell",
+    "Star shape: dendritic cell",
+    "Rounded boxes: places, not anatomy",
+    "Arrow: leads to"
+  ],
+  "steps": [
+    "A T cell matures in the thymus.",
+    "It meets an antigen-presenting cell in a lymph node.",
+    "It becomes mainly a cytotoxic or helper T cell."
+  ],
+  "elements": [
+    {"id": "marrow", "kind": "rrect", "layer": "shapes", "step": 0, "points": [20, 150, 200, 260, 30], "fill": "surface", "stroke": "primary"},
+    {"id": "m-t", "kind": "text", "layer": "labels", "step": 0, "points": [120, 180, 180, 30], "text": "Bone marrow", "size": 18},
+    {"id": "stem", "kind": "circle", "layer": "shapes", "step": 0, "points": [120, 285, 45], "fill": "primarySoft", "stroke": "primary"},
+    {"id": "stem-nucleus", "kind": "circle", "layer": "shapes", "step": 0, "points": [120, 285, 25], "fill": "primary"},
+    {"id": "s-t", "kind": "text", "layer": "labels", "step": 0, "points": [120, 365, 180, 48], "text": "Blood-forming stem cell", "size": 15},
+    {"id": "thymus", "kind": "rrect", "layer": "shapes", "step": 1, "points": [280, 150, 200, 260, 30], "fill": "surface", "stroke": "primary"},
+    {"id": "th-t", "kind": "text", "layer": "labels", "step": 1, "points": [380, 180, 180, 30], "text": "Thymus", "size": 18},
+    {"id": "young", "kind": "circle", "layer": "shapes", "step": 1, "points": [380, 285, 40], "fill": "primarySoft", "stroke": "primary"},
+    {"id": "young-nucleus", "kind": "circle", "layer": "shapes", "step": 1, "points": [380, 285, 22], "fill": "primary"},
+    {"id": "y-t", "kind": "text", "layer": "labels", "step": 1, "points": [380, 365, 180, 48], "text": "T cells mature", "size": 15},
+    {"id": "node", "kind": "rrect", "layer": "shapes", "step": 2, "points": [540, 110, 220, 340, 100], "fill": "surface", "stroke": "secondary"},
+    {"id": "n-t", "kind": "text", "layer": "labels", "step": 2, "points": [650, 145, 160, 30], "text": "Lymph node", "size": 18},
+    {"id": "apc", "kind": "polygon", "layer": "shapes", "step": 2, "points": [702.0, 235.0, 678.8, 246.9, 686.8, 271.8, 661.9, 263.8, 650.0, 287.0, 638.1, 263.8, 613.2, 271.8, 621.2, 246.9, 598.0, 235.0, 621.2, 223.1, 613.2, 198.2, 638.1, 206.2, 650.0, 183.0, 661.9, 206.2, 686.8, 198.2, 678.8, 223.1], "fill": "secondarySoft", "stroke": "secondary"},
+    {"id": "apc-nucleus", "kind": "circle", "layer": "shapes", "step": 2, "points": [650, 235, 13], "fill": "secondary"},
+    {"id": "meet", "kind": "circle", "layer": "shapes", "step": 2, "points": [650, 345, 40], "fill": "primarySoft", "stroke": "primary"},
+    {"id": "meet-nucleus", "kind": "circle", "layer": "shapes", "step": 2, "points": [650, 345, 22], "fill": "primary"},
+    {"id": "meet-t", "kind": "text", "layer": "labels", "step": 2, "points": [650, 410, 160, 30], "text": "Meets antigen", "size": 15},
+    {"id": "cd8", "kind": "circle", "layer": "shapes", "step": 3, "points": [895, 175, 48], "fill": "primarySoft", "stroke": "primary"},
+    {"id": "cd8-nucleus", "kind": "circle", "layer": "shapes", "step": 3, "points": [895, 175, 26], "fill": "primary"},
+    {"id": "c8", "kind": "text", "layer": "labels", "step": 3, "points": [895, 250, 180, 30], "text": "CD8+ cytotoxic", "size": 16},
+    {"id": "cd4", "kind": "circle", "layer": "shapes", "step": 3, "points": [895, 385, 48], "fill": "secondarySoft", "stroke": "secondary"},
+    {"id": "cd4-nucleus", "kind": "circle", "layer": "shapes", "step": 3, "points": [895, 385, 26], "fill": "secondary"},
+    {"id": "c4", "kind": "text", "layer": "labels", "step": 3, "points": [895, 460, 180, 30], "text": "CD4+ helper", "size": 16},
+    {"id": "x1", "kind": "arrow", "layer": "arrows", "step": 1, "points": [225, 280, 272, 280], "stroke": "muted"},
+    {"id": "x2", "kind": "arrow", "layer": "arrows", "step": 2, "points": [485, 280, 532, 280], "stroke": "muted"},
+    {"id": "x3", "kind": "arrow", "layer": "arrows", "step": 3, "points": [765, 260, 835, 200], "stroke": "muted"},
+    {"id": "x4", "kind": "arrow", "layer": "arrows", "step": 3, "points": [765, 315, 835, 370], "stroke": "muted"}
+  ],
+  "hotspots": [
+    {"elementId": "stem", "entryId": "hematopoietic-stem-cell", "label": "Hematopoietic stem cell"},
+    {"elementId": "thymus", "entryId": "thymus", "label": "Thymus"},
+    {"elementId": "node", "entryId": "lymph-node", "label": "Lymph node"},
+    {"elementId": "apc", "entryId": "dendritic-cell", "label": "Dendritic cell"},
+    {"elementId": "cd8", "entryId": "cytotoxic-t-cell", "label": "Cytotoxic T cell"},
+    {"elementId": "cd4", "entryId": "helper-t-cell", "label": "Helper T cell"}
+  ]
+}

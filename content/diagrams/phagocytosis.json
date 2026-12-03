@@ -1,0 +1,59 @@
+{
+  "id": "phagocytosis",
+  "descriptionFactIds": [
+    "phagocytosis.f1",
+    "phagocytosis.f2",
+    "macrophage.f1",
+    "neutrophil.f1",
+    "complement-system.f2"
+  ],
+  "layers": [
+    "shapes",
+    "arrows",
+    "labels"
+  ],
+  "title": "Stages of phagocytosis",
+  "description": "Three stages with a macrophage: it meets a microbe, engulfs it into an enclosed pocket, and the microbe is broken apart. Neutrophils are phagocytes too, and complement coating makes pathogens easier to take in.",
+  "simplified": "The compartments and chemicals used to kill the microbe are not shown; the pocket and fragments are a drawing convention.",
+  "size": [
+    1000,
+    500
+  ],
+  "legend": [
+    "Large teal circle: macrophage",
+    "Coral capsule: microbe",
+    "Small coral dots: broken-up microbe",
+    "Arrow: next stage"
+  ],
+  "steps": [
+    "A phagocyte meets a microbe.",
+    "It engulfs the microbe.",
+    "The microbe is killed."
+  ],
+  "elements": [
+    {"id": "mac1", "kind": "circle", "layer": "shapes", "step": 0, "points": [160, 270, 105], "fill": "secondarySoft", "stroke": "secondary"},
+    {"id": "mac1-n", "kind": "circle", "layer": "shapes", "step": 0, "points": [115, 310, 30], "fill": "secondary"},
+    {"id": "microbe1", "kind": "rrect", "layer": "shapes", "step": 1, "points": [290, 245, 60, 32, 16], "fill": "accent"},
+    {"id": "mac2", "kind": "circle", "layer": "shapes", "step": 2, "points": [500, 270, 105], "fill": "secondarySoft", "stroke": "secondary"},
+    {"id": "mac2-n", "kind": "circle", "layer": "shapes", "step": 2, "points": [455, 310, 30], "fill": "secondary"},
+    {"id": "pocket", "kind": "circle", "layer": "shapes", "step": 2, "points": [545, 250, 40], "fill": "surface", "stroke": "secondary"},
+    {"id": "microbe2", "kind": "rrect", "layer": "shapes", "step": 2, "points": [520, 236, 50, 28, 14], "fill": "accent"},
+    {"id": "mac3", "kind": "circle", "layer": "shapes", "step": 3, "points": [840, 270, 105], "fill": "secondarySoft", "stroke": "secondary"},
+    {"id": "mac3-n", "kind": "circle", "layer": "shapes", "step": 3, "points": [795, 310, 30], "fill": "secondary"},
+    {"id": "bit0", "kind": "circle", "layer": "shapes", "step": 3, "points": [868, 232, 8], "fill": "accent"},
+    {"id": "bit1", "kind": "circle", "layer": "shapes", "step": 3, "points": [895, 255, 8], "fill": "accent"},
+    {"id": "bit2", "kind": "circle", "layer": "shapes", "step": 3, "points": [872, 268, 8], "fill": "accent"},
+    {"id": "bit3", "kind": "circle", "layer": "shapes", "step": 3, "points": [888, 235, 8], "fill": "accent"},
+    {"id": "a1", "kind": "arrow", "layer": "arrows", "step": 2, "points": [350, 140, 420, 140], "stroke": "muted"},
+    {"id": "a2", "kind": "arrow", "layer": "arrows", "step": 3, "points": [650, 140, 720, 140], "stroke": "muted"},
+    {"id": "t1", "kind": "text", "layer": "labels", "step": 1, "points": [190, 430, 300, 56], "text": "A phagocyte meets a microbe", "size": 17},
+    {"id": "t2", "kind": "text", "layer": "labels", "step": 2, "points": [500, 430, 280, 56], "text": "It engulfs the microbe", "size": 17},
+    {"id": "t3", "kind": "text", "layer": "labels", "step": 3, "points": [840, 430, 280, 56], "text": "The microbe is killed", "size": 17},
+    {"id": "l-mic", "kind": "text", "layer": "labels", "step": 1, "points": [320, 305, 110, 28], "text": "Microbe", "size": 15},
+    {"id": "h", "kind": "text", "layer": "labels", "step": 0, "points": [500, 60, 500, 34], "text": "Shown: a macrophage", "size": 20}
+  ],
+  "hotspots": [
+    {"elementId": "mac1", "entryId": "macrophage", "label": "Macrophage"},
+    {"elementId": "pocket", "entryId": "phagocytosis", "label": "Phagocytosis"}
+  ]
+}

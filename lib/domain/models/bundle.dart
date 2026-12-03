@@ -5,6 +5,7 @@ import 'diagram.dart';
 import 'entry.dart';
 import 'reader.dart';
 import 'study.dart';
+import 'topic.dart';
 
 /// A term imported from the Cell Ontology (CC BY 4.0); its wording is quoted, not ours.
 class OntologyTerm {
@@ -24,6 +25,7 @@ class ContentBundle {
     required this.citations,
     required this.entries,
     required this.diagrams,
+    required this.topics,
     required this.flashcards,
     required this.questions,
     required this.walkthroughs,
@@ -34,6 +36,7 @@ class ContentBundle {
   final List<Citation> citations;
   final List<Entry> entries;
   final List<Diagram> diagrams;
+  final List<Topic> topics;
   final List<Flashcard> flashcards;
   final List<Question> questions;
   final List<Walkthrough> walkthroughs;
@@ -48,6 +51,7 @@ class ContentBundle {
       citations: r.objects('citations', Citation.read),
       entries: r.objects('entries', Entry.read),
       diagrams: r.objects('diagrams', Diagram.read),
+      topics: r.objects('topics', Topic.read)..sort((a, b) => a.order.compareTo(b.order)),
       flashcards: r.objects('flashcards', Flashcard.read),
       questions: r.objects('questions', Question.read),
       walkthroughs: r.objects('walkthroughs', Walkthrough.read),

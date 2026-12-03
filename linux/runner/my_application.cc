@@ -1,5 +1,7 @@
 #include "my_application.h"
 
+#include <cstring>
+
 #include <flutter_linux/flutter_linux.h>
 
 #include "flutter/generated_plugin_registrant.h"
@@ -47,6 +49,30 @@ static gboolean save_window_state(GtkWidget* widget, GdkEvent*, gpointer) {
   g_mkdir_with_parents(dir, 0700);
   g_key_file_save_to_file(file, path, nullptr);
   return FALSE;  // Let the window close.
+}
+
+// Handles the system save dialog for exported images.
+static void save_channel_cb(FlMethodChannel*, FlMethodCall* call, gpointer window) {
+  g_autoptr(FlMethodResponse) response = nullptr;
+  if (strcmp(fl_method_call_get_name(call), "choosePngPath") != 0) {
+    response = FL_METHOD_RESPONSE(fl_method_not_implemented_response_new());
+  } else {
+    g_autoptr(GtkFileChooserNative) dialog = gtk_file_chooser_native_new(
+        "Save image", GTK_WINDOW(window), GTK_FILE_CHOOSER_ACTION_SAVE, "_Save", "_Cancel");
+    GtkFileChooser* chooser = GTK_FILE_CHOOSER(dialog);
+    gtk_file_chooser_set_do_overwrite_confirmation(chooser, TRUE);
+    FlValue* name = fl_method_call_get_args(call);
+    if (fl_value_get_type(name) == FL_VALUE_TYPE_STRING) {
+      gtk_file_chooser_set_current_name(chooser, fl_value_get_string(name));
+    }
+    g_autoptr(FlValue) result = nullptr;
+    if (gtk_native_dialog_run(GTK_NATIVE_DIALOG(dialog)) == GTK_RESPONSE_ACCEPT) {
+      g_autofree gchar* path = gtk_file_chooser_get_filename(chooser);
+      if (path != nullptr) result = fl_value_new_string(path);
+    }
+    response = FL_METHOD_RESPONSE(fl_method_success_response_new(result));
+  }
+  fl_method_call_respond(call, response, nullptr);
 }
 
 // Called when first Flutter frame received.
@@ -100,6 +126,13 @@ static void my_application_activate(GApplication* application) {
   gtk_widget_realize(GTK_WIDGET(view));
 
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
+
+  g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
+  // Kept for the life of the application.
+  static FlMethodChannel* save_channel = nullptr;
+  save_channel = fl_method_channel_new(fl_engine_get_binary_messenger(fl_view_get_engine(view)),
+                                       "immunoatlas/save", FL_METHOD_CODEC(codec));
+  fl_method_channel_set_method_call_handler(save_channel, save_channel_cb, window, nullptr);
 
   gtk_widget_grab_focus(GTK_WIDGET(view));
 }

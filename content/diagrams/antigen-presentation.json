@@ -1,0 +1,73 @@
+{
+  "id": "antigen-presentation",
+  "title": "Antigen presentation: MHC class I and class II",
+  "description": "Two panels. Left: a nucleated cell shows a peptide that came from inside it on an MHC class I molecule, and a CD8+ cytotoxic T cell recognizes it with its T cell receptor. Right: an antigen-presenting cell takes in material from outside, shows a peptide from it on an MHC class II molecule, and a CD4+ helper T cell recognizes it.",
+  "descriptionFactIds": [
+    "mhc-class-i.f1",
+    "mhc-class-i.f2",
+    "mhc-class-i.f3",
+    "mhc-class-ii.f1",
+    "mhc-class-ii.f2",
+    "mhc-class-ii.f3",
+    "t-cell-receptor.f1",
+    "antigen-presentation.f1"
+  ],
+  "simplified": "Peptide processing and loading inside the cell, other activation signals and other routes are left out.",
+  "size": [
+    1000,
+    580
+  ],
+  "legend": [
+    "Cup shape: MHC molecule",
+    "Small coral circle: peptide",
+    "Two dark bars: T cell receptor",
+    "Circle with a large centre: T cell"
+  ],
+  "layers": [
+    "shapes",
+    "arrows",
+    "labels"
+  ],
+  "steps": [
+    "A peptide becomes available: made inside, or taken in from outside.",
+    "The peptide is displayed on MHC at the cell surface.",
+    "A T cell with a matching receptor recognizes it."
+  ],
+  "elements": [
+    {"id": "h1", "kind": "text", "layer": "labels", "step": 0, "points": [250, 30, 400, 32], "text": "MHC class I", "size": 22},
+    {"id": "h2", "kind": "text", "layer": "labels", "step": 0, "points": [750, 30, 400, 32], "text": "MHC class II", "size": 22},
+    {"id": "divider", "kind": "rrect", "layer": "shapes", "step": 0, "points": [499, 60, 2, 500, 1], "fill": "muted"},
+    {"id": "cell1", "kind": "rrect", "layer": "shapes", "step": 0, "points": [70, 340, 360, 190, 60], "fill": "primarySoft", "stroke": "primary"},
+    {"id": "cell2", "kind": "rrect", "layer": "shapes", "step": 0, "points": [570, 340, 360, 190, 60], "fill": "secondarySoft", "stroke": "secondary"},
+    {"id": "c1", "kind": "text", "layer": "labels", "step": 0, "points": [250, 505, 320, 28], "text": "Any nucleated cell", "size": 17},
+    {"id": "c2", "kind": "text", "layer": "labels", "step": 0, "points": [750, 505, 320, 28], "text": "Antigen-presenting cell", "size": 17},
+    {"id": "inside", "kind": "circle", "layer": "shapes", "step": 1, "points": [250, 420, 9], "fill": "accent"},
+    {"id": "t-inside", "kind": "text", "layer": "labels", "step": 1, "points": [250, 455, 320, 26], "text": "Peptide from inside the cell", "size": 15},
+    {"id": "outside", "kind": "circle", "layer": "shapes", "step": 1, "points": [930, 300, 13], "fill": "accent"},
+    {"id": "uptake", "kind": "arrow", "layer": "arrows", "step": 1, "points": [918, 314, 830, 400], "stroke": "muted"},
+    {"id": "taken", "kind": "circle", "layer": "shapes", "step": 1, "points": [810, 420, 9], "fill": "accent"},
+    {"id": "t-outside", "kind": "text", "layer": "labels", "step": 1, "points": [750, 455, 320, 26], "text": "Peptide from material taken in", "size": 15},
+    {"id": "mhc1", "kind": "polygon", "layer": "shapes", "step": 2, "points": [226, 306, 240, 306, 240, 322, 260, 322, 260, 306, 274, 306, 274, 340, 226, 340], "fill": "primary"},
+    {"id": "p1", "kind": "circle", "layer": "shapes", "step": 2, "points": [250, 310, 9], "fill": "accent"},
+    {"id": "up1", "kind": "arrow", "layer": "arrows", "step": 2, "points": [250, 405, 250, 348], "stroke": "muted"},
+    {"id": "mhc2", "kind": "polygon", "layer": "shapes", "step": 2, "points": [726, 306, 740, 306, 740, 322, 760, 322, 760, 306, 774, 306, 774, 340, 726, 340], "fill": "secondary"},
+    {"id": "p2", "kind": "circle", "layer": "shapes", "step": 2, "points": [750, 310, 9], "fill": "accent"},
+    {"id": "up2", "kind": "arrow", "layer": "arrows", "step": 2, "points": [790, 405, 760, 348], "stroke": "muted"},
+    {"id": "tcr1-a", "kind": "rrect", "layer": "shapes", "step": 3, "points": [241, 228, 6, 72, 3], "fill": "ink"},
+    {"id": "tcr1-b", "kind": "rrect", "layer": "shapes", "step": 3, "points": [253, 228, 6, 72, 3], "fill": "ink"},
+    {"id": "cd8", "kind": "circle", "layer": "shapes", "step": 3, "points": [250, 175, 56], "fill": "primarySoft", "stroke": "primary"},
+    {"id": "cd8-nucleus", "kind": "circle", "layer": "shapes", "step": 3, "points": [250, 175, 31], "fill": "primary"},
+    {"id": "tcr2-a", "kind": "rrect", "layer": "shapes", "step": 3, "points": [741, 228, 6, 72, 3], "fill": "ink"},
+    {"id": "tcr2-b", "kind": "rrect", "layer": "shapes", "step": 3, "points": [753, 228, 6, 72, 3], "fill": "ink"},
+    {"id": "cd4", "kind": "circle", "layer": "shapes", "step": 3, "points": [750, 175, 56], "fill": "secondarySoft", "stroke": "secondary"},
+    {"id": "cd4-nucleus", "kind": "circle", "layer": "shapes", "step": 3, "points": [750, 175, 31], "fill": "secondary"},
+    {"id": "n8", "kind": "text", "layer": "labels", "step": 3, "points": [250, 95, 300, 28], "text": "CD8+ cytotoxic T cell", "size": 17},
+    {"id": "n4", "kind": "text", "layer": "labels", "step": 3, "points": [750, 95, 300, 28], "text": "CD4+ helper T cell", "size": 17}
+  ],
+  "hotspots": [
+    {"elementId": "mhc1", "entryId": "mhc-class-i", "label": "MHC class I molecule"},
+    {"elementId": "mhc2", "entryId": "mhc-class-ii", "label": "MHC class II molecule"},
+    {"elementId": "cd8", "entryId": "cytotoxic-t-cell", "label": "Cytotoxic T cell"},
+    {"elementId": "cd4", "entryId": "helper-t-cell", "label": "Helper T cell"}
+  ]
+}

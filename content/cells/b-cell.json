@@ -59,6 +59,14 @@
         "marshall-bcells"
       ],
       "simplified": false
+    },
+    {
+      "id": "b-cell.f6",
+      "statement": "Cytokines from nearby helper T cells help a B cell multiply and influence which type of antibody it will make.",
+      "citations": [
+        "marshall-antibody"
+      ],
+      "simplified": false
     }
   ],
   "relations": [

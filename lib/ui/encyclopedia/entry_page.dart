@@ -11,11 +11,18 @@ import 'sources_panel.dart';
 
 /// The entry page.
 class EntryPage extends StatelessWidget {
-  const EntryPage({super.key, required this.entry, required this.bundle, required this.onOpen, required this.openLink});
+  const EntryPage({
+    super.key,
+    required this.entry,
+    required this.bundle,
+    required this.onOpen,
+    required this.onOpenDiagram,
+    required this.openLink,
+  });
 
   final Entry entry;
   final ContentBundle bundle;
-  final ValueChanged<String> onOpen;
+  final ValueChanged<String> onOpen, onOpenDiagram;
   final Future<bool> Function(String url) openLink;
 
   /// Builds the page top to bottom.
@@ -27,6 +34,7 @@ class EntryPage extends StatelessWidget {
     final disease = entry.type == EntryType.disorderConcept || entry.tags.contains('disease');
     final term = bundle.ontology.where((t) => t.id == entry.ontologyId).firstOrNull;
     final definition = term?.definition;
+    final diagrams = bundle.diagrams.where((d) => d.hotspots.any((h) => h.entryId == entry.id)).toList();
     final relations = <(String, String)>{
       for (final r in entry.relations) (relationName(r.type, incoming: false), r.target),
       for (final other in bundle.entries)
@@ -110,6 +118,19 @@ class EntryPage extends StatelessWidget {
                             SelectionContainer.disabled(
                               child: ActionChip(label: Text('$label: ${other.title}'), onPressed: () => onOpen(id)),
                             ),
+                      ],
+                    ),
+                  ],
+                  if (diagrams.isNotEmpty) ...[
+                    const Heading('Diagrams'),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final d in diagrams)
+                          SelectionContainer.disabled(
+                            child: OutlinedButton(onPressed: () => onOpenDiagram(d.id), child: Text(d.title)),
+                          ),
                       ],
                     ),
                   ],

@@ -1,0 +1,75 @@
+{
+  "id": "inflammation-steps",
+  "descriptionFactIds": [
+    "inflammation.f1",
+    "inflammation.f2",
+    "inflammation.f4",
+    "inflammation.f3",
+    "mast-cell.f3",
+    "neutrophil.f4"
+  ],
+  "layers": [
+    "shapes",
+    "arrows",
+    "labels"
+  ],
+  "title": "Steps of inflammation",
+  "description": "Four boxes from left to right: infection or injury; signalling proteins such as TNF, IL-1 and IL-6; neutrophils and monocytes recruited; and the signs heat, redness, swelling and pain.",
+  "simplified": "Drawn as one straight line, but the stages overlap and feed back. Blood vessel changes and how inflammation ends are not drawn. Educational only, not medical advice.",
+  "size": [
+    1000,
+    460
+  ],
+  "legend": [
+    "Coral capsule: microbe",
+    "Small teal dots: signalling proteins",
+    "Circle with a lobed centre: neutrophil",
+    "Circle with a large centre: monocyte",
+    "Arrow: leads to"
+  ],
+  "steps": [
+    "Infection or injury occurs.",
+    "Signalling proteins are released.",
+    "Neutrophils and monocytes arrive.",
+    "The classical signs appear."
+  ],
+  "elements": [
+    {"id": "trigger", "kind": "rrect", "layer": "shapes", "step": 1, "points": [20, 150, 210, 230, 22], "fill": "accentSoft", "stroke": "accent"},
+    {"id": "trigger-t", "kind": "text", "layer": "labels", "step": 1, "points": [125, 180, 190, 44], "text": "Infection or injury", "size": 17},
+    {"id": "germ0", "kind": "rrect", "layer": "shapes", "step": 1, "points": [80, 260, 44, 22, 11], "fill": "accent"},
+    {"id": "germ1", "kind": "rrect", "layer": "shapes", "step": 1, "points": [150, 300, 44, 22, 11], "fill": "accent"},
+    {"id": "germ2", "kind": "rrect", "layer": "shapes", "step": 1, "points": [100, 335, 44, 22, 11], "fill": "accent"},
+    {"id": "signals", "kind": "rrect", "layer": "shapes", "step": 2, "points": [270, 150, 210, 230, 22], "fill": "surface", "stroke": "secondary"},
+    {"id": "signals-t", "kind": "text", "layer": "labels", "step": 2, "points": [375, 180, 190, 44], "text": "Signals released", "size": 17},
+    {"id": "cyt0", "kind": "circle", "layer": "shapes", "step": 2, "points": [330, 250, 10], "fill": "secondary"},
+    {"id": "cyt1", "kind": "circle", "layer": "shapes", "step": 2, "points": [380, 230, 10], "fill": "secondary"},
+    {"id": "cyt2", "kind": "circle", "layer": "shapes", "step": 2, "points": [420, 280, 10], "fill": "secondary"},
+    {"id": "cyt3", "kind": "circle", "layer": "shapes", "step": 2, "points": [350, 310, 10], "fill": "secondary"},
+    {"id": "cyt4", "kind": "circle", "layer": "shapes", "step": 2, "points": [405, 340, 10], "fill": "secondary"},
+    {"id": "cyt5", "kind": "circle", "layer": "shapes", "step": 2, "points": [320, 350, 10], "fill": "secondary"},
+    {"id": "sig", "kind": "text", "layer": "labels", "step": 2, "points": [375, 405, 210, 30], "text": "TNF, IL-1, IL-6", "size": 16},
+    {"id": "cells", "kind": "rrect", "layer": "shapes", "step": 3, "points": [520, 150, 210, 230, 22], "fill": "surface", "stroke": "secondary"},
+    {"id": "cells-t", "kind": "text", "layer": "labels", "step": 3, "points": [625, 180, 190, 44], "text": "Cells recruited", "size": 17},
+    {"id": "neut", "kind": "circle", "layer": "shapes", "step": 3, "points": [580, 285, 38], "fill": "surface", "stroke": "secondary"},
+    {"id": "lobe0", "kind": "circle", "layer": "shapes", "step": 3, "points": [568, 277, 11], "fill": "secondary"},
+    {"id": "lobe1", "kind": "circle", "layer": "shapes", "step": 3, "points": [591, 275, 11], "fill": "secondary"},
+    {"id": "lobe2", "kind": "circle", "layer": "shapes", "step": 3, "points": [581, 298, 11], "fill": "secondary"},
+    {"id": "mono", "kind": "circle", "layer": "shapes", "step": 3, "points": [675, 320, 38], "fill": "surface", "stroke": "secondary"},
+    {"id": "mono-n", "kind": "circle", "layer": "shapes", "step": 3, "points": [667, 325, 20], "fill": "secondary"},
+    {"id": "cl", "kind": "text", "layer": "labels", "step": 3, "points": [625, 405, 210, 44], "text": "Neutrophils and monocytes", "size": 15},
+    {"id": "signs", "kind": "rrect", "layer": "shapes", "step": 4, "points": [770, 150, 210, 230, 22], "fill": "primarySoft", "stroke": "primary"},
+    {"id": "signs-t", "kind": "text", "layer": "labels", "step": 4, "points": [875, 180, 190, 44], "text": "Signs", "size": 17},
+    {"id": "sign0", "kind": "text", "layer": "labels", "step": 4, "points": [875, 235, 180, 30], "text": "Heat", "size": 18},
+    {"id": "sign1", "kind": "text", "layer": "labels", "step": 4, "points": [875, 273, 180, 30], "text": "Redness", "size": 18},
+    {"id": "sign2", "kind": "text", "layer": "labels", "step": 4, "points": [875, 311, 180, 30], "text": "Swelling", "size": 18},
+    {"id": "sign3", "kind": "text", "layer": "labels", "step": 4, "points": [875, 349, 180, 30], "text": "Pain", "size": 18},
+    {"id": "ar0", "kind": "arrow", "layer": "arrows", "step": 2, "points": [232, 265, 268, 265], "stroke": "muted"},
+    {"id": "ar1", "kind": "arrow", "layer": "arrows", "step": 3, "points": [482, 265, 518, 265], "stroke": "muted"},
+    {"id": "ar2", "kind": "arrow", "layer": "arrows", "step": 4, "points": [732, 265, 768, 265], "stroke": "muted"}
+  ],
+  "hotspots": [
+    {"elementId": "signals", "entryId": "cytokine", "label": "Cytokines"},
+    {"elementId": "neut", "entryId": "neutrophil", "label": "Neutrophil"},
+    {"elementId": "signs", "entryId": "inflammation", "label": "Inflammation"}
+  ]
+}

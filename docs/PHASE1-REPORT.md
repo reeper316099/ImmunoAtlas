@@ -94,3 +94,7 @@ See `../ALGORITHMS.md`.
 
 Also for Phase 2: file save dialogs need the user-selected file entitlement; the template bundles Material icons
 (a font, license to record) and `cupertino_icons` (remove).
+
+## Correction (Milestone B)
+`file_selector` cannot be used: `file_selector_platform_interface` depends on `http`. Phase 1 checked only direct
+dependencies. Save dialogs are now native runner code.

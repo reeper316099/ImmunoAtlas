@@ -84,7 +84,7 @@ void main() {
 
   group('diagram validator', () {
     /// Validates the sample diagram after an optional change.
-    String check(void Function(Map<String, Object?>) change, {String provenance = '## d1\n'}) {
+    String check(void Function(Map<String, Object?>) change, {String provenance = '## d1\n`alpha.f1`\n'}) {
       final diagram = first(sampleContent(), 'diagrams');
       change(diagram);
       return validateDiagramSource('d1.json', jsonEncode(diagram), provenance).join('\n');
@@ -105,6 +105,14 @@ void main() {
     test(
       'rejects a dangling hotspot',
       () => expect(check((d) => first(d, 'hotspots')['elementId'] = 'x'), contains('missing element')),
+    );
+    test(
+      'rejects provenance that omits a fact',
+      () => expect(check((_) {}, provenance: '## d1\n'), contains('alpha.f1')),
+    );
+    test(
+      'rejects shapes outside the drawing',
+      () => expect(check((d) => first(d, 'elements')['points'] = [5, 5, 10]), contains('outside the drawing')),
     );
     test('rejects a missing provenance record', () => expect(check((_) {}, provenance: ''), contains('no "## d1"')));
     test(

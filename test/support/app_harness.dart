@@ -21,6 +21,7 @@ Future<List<String>> pumpApp(
   Size size = const Size(1100, 720),
   double textScale = 1,
   bool? dark,
+  Future<String?> Function(Uint8List, String)? savePng,
 }) async {
   tester.view
     ..physicalSize = size
@@ -33,6 +34,7 @@ Future<List<String>> pumpApp(
     ImmunoAtlasApp(
       content: ContentReady(realContent()),
       progress: Progress(darkMode: dark),
+      savePng: savePng ?? (_, _) async => null,
       openLink: (url) async {
         opened.add(url);
         return true;

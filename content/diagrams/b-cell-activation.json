@@ -1,0 +1,78 @@
+{
+  "id": "b-cell-activation",
+  "title": "B cell activation",
+  "description": "A B cell binds an antigen with its surface receptor. Cytokines from a helper T cell help it. The B cell multiplies, and its descendants become plasma cells that release antibodies, or memory B cells that persist.",
+  "descriptionFactIds": [
+    "b-cell.f3",
+    "b-cell.f4",
+    "b-cell.f6",
+    "plasma-cell.f1",
+    "plasma-cell.f2",
+    "memory-b-cell.f1",
+    "antibody.f1"
+  ],
+  "simplified": "Where this happens, how the B cell and helper T cell contact each other, and class switching details are left out. Some responses differ.",
+  "size": [
+    1000,
+    560
+  ],
+  "legend": [
+    "Circle with a large centre: lymphocyte (indigo: B lineage, teal: helper T cell)",
+    "Coral circle: antigen",
+    "Y shape: antibody or B cell receptor",
+    "Oval with an off-centre dot: plasma cell",
+    "Arrow: leads to or acts on"
+  ],
+  "layers": [
+    "shapes",
+    "arrows",
+    "labels"
+  ],
+  "steps": [
+    "The B cell's receptor binds antigen.",
+    "Cytokines from a helper T cell help the B cell.",
+    "The B cell multiplies.",
+    "Descendants become plasma cells or memory B cells."
+  ],
+  "elements": [
+    {"id": "bcell", "kind": "circle", "layer": "shapes", "step": 0, "points": [170, 300, 62], "fill": "primarySoft", "stroke": "primary"},
+    {"id": "bcell-nucleus", "kind": "circle", "layer": "shapes", "step": 0, "points": [170, 300, 34], "fill": "primary"},
+    {"id": "receptor", "kind": "polygon", "layer": "shapes", "step": 1, "points": [92.4, 216.8, 100.4, 212.0, 110.0, 228.0, 119.6, 212.0, 127.6, 216.8, 114.8, 237.6, 114.8, 258.4, 105.2, 258.4, 105.2, 237.6], "fill": "primary"},
+    {"id": "antigen", "kind": "circle", "layer": "shapes", "step": 1, "points": [86, 190, 16], "fill": "accent"},
+    {"id": "l-ag", "kind": "text", "layer": "labels", "step": 1, "points": [86, 150, 140, 28], "text": "Antigen", "size": 16},
+    {"id": "l-b", "kind": "text", "layer": "labels", "step": 0, "points": [170, 395, 160, 28], "text": "B cell", "size": 18},
+    {"id": "helper", "kind": "circle", "layer": "shapes", "step": 2, "points": [330, 110, 52], "fill": "secondarySoft", "stroke": "secondary"},
+    {"id": "helper-nucleus", "kind": "circle", "layer": "shapes", "step": 2, "points": [330, 110, 29], "fill": "secondary"},
+    {"id": "l-th", "kind": "text", "layer": "labels", "step": 2, "points": [330, 36, 200, 28], "text": "Helper T cell", "size": 18},
+    {"id": "cytokines", "kind": "arrow", "layer": "arrows", "step": 2, "points": [310, 170, 235, 245], "stroke": "muted"},
+    {"id": "l-cy", "kind": "text", "layer": "labels", "step": 2, "points": [345, 215, 140, 26], "text": "cytokines", "size": 15},
+    {"id": "clone0", "kind": "circle", "layer": "shapes", "step": 3, "points": [440, 230, 34], "fill": "primarySoft", "stroke": "primary"},
+    {"id": "clone0-nucleus", "kind": "circle", "layer": "shapes", "step": 3, "points": [440, 230, 19], "fill": "primary"},
+    {"id": "clone1", "kind": "circle", "layer": "shapes", "step": 3, "points": [505, 300, 34], "fill": "primarySoft", "stroke": "primary"},
+    {"id": "clone1-nucleus", "kind": "circle", "layer": "shapes", "step": 3, "points": [505, 300, 19], "fill": "primary"},
+    {"id": "clone2", "kind": "circle", "layer": "shapes", "step": 3, "points": [440, 370, 34], "fill": "primarySoft", "stroke": "primary"},
+    {"id": "clone2-nucleus", "kind": "circle", "layer": "shapes", "step": 3, "points": [440, 370, 19], "fill": "primary"},
+    {"id": "grow", "kind": "arrow", "layer": "arrows", "step": 3, "points": [245, 300, 385, 300], "stroke": "muted"},
+    {"id": "l-gr", "kind": "text", "layer": "labels", "step": 3, "points": [320, 328, 130, 26], "text": "Multiplies", "size": 15},
+    {"id": "plasma", "kind": "rrect", "layer": "shapes", "step": 4, "points": [640, 130, 150, 110, 55], "fill": "primarySoft", "stroke": "primary"},
+    {"id": "plasma-n", "kind": "circle", "layer": "shapes", "step": 4, "points": [690, 185, 28], "fill": "primary"},
+    {"id": "l-pl", "kind": "text", "layer": "labels", "step": 4, "points": [715, 262, 180, 28], "text": "Plasma cell", "size": 18},
+    {"id": "memory", "kind": "circle", "layer": "shapes", "step": 4, "points": [715, 430, 52], "fill": "primarySoft", "stroke": "primary"},
+    {"id": "memory-nucleus", "kind": "circle", "layer": "shapes", "step": 4, "points": [715, 430, 29], "fill": "primary"},
+    {"id": "l-me", "kind": "text", "layer": "labels", "step": 4, "points": [715, 505, 200, 28], "text": "Memory B cell", "size": 18},
+    {"id": "to-plasma", "kind": "arrow", "layer": "arrows", "step": 4, "points": [530, 255, 630, 200], "stroke": "muted"},
+    {"id": "to-memory", "kind": "arrow", "layer": "arrows", "step": 4, "points": [530, 345, 655, 410], "stroke": "muted"},
+    {"id": "antibody", "kind": "polygon", "layer": "shapes", "step": 4, "points": [845.8, 83.6, 856.8, 77.0, 870.0, 99.0, 883.2, 77.0, 894.2, 83.6, 876.6, 112.2, 876.6, 140.8, 863.4, 140.8, 863.4, 112.2], "fill": "primary"},
+    {"id": "antibody1", "kind": "polygon", "layer": "shapes", "step": 4, "points": [900.8, 158.6, 911.8, 152.0, 925.0, 174.0, 938.2, 152.0, 949.2, 158.6, 931.6, 187.2, 931.6, 215.8, 918.4, 215.8, 918.4, 187.2], "fill": "primary"},
+    {"id": "antibody2", "kind": "polygon", "layer": "shapes", "step": 4, "points": [845.8, 233.6, 856.8, 227.0, 870.0, 249.0, 883.2, 227.0, 894.2, 233.6, 876.6, 262.2, 876.6, 290.8, 863.4, 290.8, 863.4, 262.2], "fill": "primary"},
+    {"id": "secrete", "kind": "arrow", "layer": "arrows", "step": 4, "points": [800, 185, 845, 185], "stroke": "muted"},
+    {"id": "l-ab", "kind": "text", "layer": "labels", "step": 4, "points": [890, 320, 170, 28], "text": "Antibodies", "size": 18}
+  ],
+  "hotspots": [
+    {"elementId": "bcell", "entryId": "b-cell", "label": "B cell"},
+    {"elementId": "helper", "entryId": "helper-t-cell", "label": "Helper T cell"},
+    {"elementId": "plasma", "entryId": "plasma-cell", "label": "Plasma cell"},
+    {"elementId": "memory", "entryId": "memory-b-cell", "label": "Memory B cell"},
+    {"elementId": "antibody", "entryId": "antibody", "label": "Antibody"}
+  ]
+}

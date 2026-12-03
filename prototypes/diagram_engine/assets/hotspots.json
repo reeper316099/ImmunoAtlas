@@ -1,0 +1,4 @@
+{"size":[800,420],"hotspots":[
+ {"id":"mhc1","label":"MHC class I","rect":[160,150,80,70]},
+ {"id":"mhc2","label":"MHC class II","rect":[560,150,80,70]},
+ {"id":"tcell","label":"T cells","rect":[80,40,640,80]}]}

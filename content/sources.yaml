@@ -1,0 +1,4 @@
+# Citation keys. Add a key only after reading the cited section yourself.
+# Each key has: source, locator (section, never long quotes), accessed (YYYY-MM-DD), license, url.
+# Approved sources and their licenses are listed in docs/PHASE1-REPORT.md.
+citations: {}

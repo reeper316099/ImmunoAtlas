@@ -1,0 +1,451 @@
+{
+ "source": {
+  "attribution": "Names, definitions, synonyms and parent links from the Cell Ontology, release v2026-11-13, CC BY 4.0. A subset of terms was selected and reformatted.",
+  "license": "CC BY 4.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+  "name": "Cell Ontology",
+  "sha256": "a52f630de5ed1649541835a5fe2f1417c282dac5e173b563e5d79afcbeb64a96",
+  "url": "https://github.com/obophenotype/cell-ontology/releases/download/v2026-11-13/cl-basic.json",
+  "version": "v2026-11-13"
+ },
+ "terms": [
+  {
+   "definition": "A stem cell from which all cells of the lymphoid and myeloid lineages develop, including blood cells and cells of the immune system. Hematopoietic stem cells lack cell markers of effector cells (lin-negative). Lin-negative is defined by lacking one or more of the following cell surface markers: CD2, CD3 epsilon, CD4, CD5 ,CD8 alpha chain, CD11b, CD14, CD19, CD20, CD56, ly6G, ter119.",
+   "id": "CL:0000037",
+   "label": "hematopoietic stem cell",
+   "parents": [
+    {
+     "id": "CL:0000255",
+     "label": "eukaryotic cell"
+    },
+    {
+     "id": "CL:0000723",
+     "label": "somatic stem cell"
+    },
+    {
+     "id": "CL:0008001",
+     "label": "hematopoietic precursor cell"
+    },
+    {
+     "id": "CL:0011026",
+     "label": "progenitor cell"
+    }
+   ],
+   "synonyms": [
+    "blood forming stem cell",
+    "hemopoietic stem cell"
+   ]
+  },
+  {
+   "definition": "A progenitor cell committed to myeloid lineage, including the megakaryocyte and erythroid lineages.",
+   "id": "CL:0000049",
+   "label": "common myeloid progenitor",
+   "parents": [
+    {
+     "id": "CL:0002032",
+     "label": "hematopoietic oligopotent progenitor cell"
+    }
+   ],
+   "synonyms": [
+    "common myeloid precursor"
+   ]
+  },
+  {
+   "definition": "A oligopotent progenitor cell committed to the lymphoid lineage.",
+   "id": "CL:0000051",
+   "label": "common lymphoid progenitor",
+   "parents": [
+    {
+     "id": "CL:0002032",
+     "label": "hematopoietic oligopotent progenitor cell"
+    },
+    {
+     "id": "CL:0011026",
+     "label": "progenitor cell"
+    }
+   ],
+   "synonyms": [
+    "common lymphocyte precursor",
+    "common lymphocyte progenitor",
+    "common lymphoid precursor"
+   ]
+  },
+  {
+   "definition": "A type of lymphocyte whose defining characteristic is the expression of a T cell receptor complex.",
+   "id": "CL:0000084",
+   "label": "T cell",
+   "parents": [
+    {
+     "id": "CL:0000542",
+     "label": "lymphocyte"
+    }
+   ],
+   "synonyms": [
+    "T lymphocyte",
+    "T-cell",
+    "T-lymphocyte"
+   ]
+  },
+  {
+   "definition": "A leukocyte with abundant granules in the cytoplasm.",
+   "id": "CL:0000094",
+   "label": "granulocyte",
+   "parents": [
+    {
+     "id": "CL:0000081",
+     "label": "blood cell"
+    },
+    {
+     "id": "CL:0000766",
+     "label": "myeloid leukocyte"
+    }
+   ],
+   "synonyms": [
+    "granular leucocyte",
+    "granular leukocyte",
+    "polymorphonuclear leukocyte"
+   ]
+  },
+  {
+   "definition": "A cell that is found in almost all tissues containing numerous basophilic granules and capable of releasing large amounts of histamine and heparin upon activation. Progenitors leave bone marrow and mature in connective and mucosal tissue. Mature mast cells are found in all tissues, except the bloodstream. Their phenotype is CD117-high, CD123-negative, CD193-positive, CD200R3-positive, and FceRI-high. Stem-cell factor (KIT-ligand; SCF) is the main controlling signal of their survival and development.",
+   "id": "CL:0000097",
+   "label": "mast cell",
+   "parents": [
+    {
+     "id": "CL:0000766",
+     "label": "myeloid leukocyte"
+    },
+    {
+     "id": "CL:0002274",
+     "label": "histamine secreting cell"
+    }
+   ],
+   "synonyms": [
+    "histaminocyte",
+    "labrocyte",
+    "mastocyte"
+   ]
+  },
+  {
+   "definition": "A mononuclear phagocyte present in variety of tissues, typically differentiated from monocytes, capable of phagocytosing a variety of extracellular particulate material, including immune complexes, microorganisms, and dead cells.",
+   "id": "CL:0000235",
+   "label": "macrophage",
+   "parents": [
+    {
+     "id": "CL:0000113",
+     "label": "mononuclear phagocyte"
+    },
+    {
+     "id": "CL:0000145",
+     "label": "professional antigen presenting cell"
+    },
+    {
+     "id": "CL:0000766",
+     "label": "myeloid leukocyte"
+    }
+   ],
+   "synonyms": [
+    "histiocyte"
+   ]
+  },
+  {
+   "definition": "A lymphocyte of B lineage that is capable of B cell mediated immunity.",
+   "id": "CL:0000236",
+   "label": "B cell",
+   "parents": [
+    {
+     "id": "CL:0000945",
+     "label": "lymphocyte of B lineage"
+    }
+   ],
+   "synonyms": [
+    "B lymphocyte",
+    "B-cell",
+    "B-lymphocyte"
+   ]
+  },
+  {
+   "definition": "A cell of hematopoietic origin, typically resident in particular tissues, specialized in the uptake, processing, and transport of antigens to lymph nodes for the purpose of stimulating an immune response via T cell activation. These cells are lineage negative (CD3-negative, CD19-negative, CD34-negative, and CD56-negative).",
+   "id": "CL:0000451",
+   "label": "dendritic cell",
+   "parents": [
+    {
+     "id": "CL:0000113",
+     "label": "mononuclear phagocyte"
+    },
+    {
+     "id": "CL:0000145",
+     "label": "professional antigen presenting cell"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "definition": "A lymphocyte is a leukocyte commonly found in the blood and lymph that has the characteristics of a large nucleus, a neutral staining cytoplasm, and prominent heterochromatin.",
+   "id": "CL:0000542",
+   "label": "lymphocyte",
+   "parents": [
+    {
+     "id": "CL:0000842",
+     "label": "mononuclear leukocyte"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "definition": "Myeloid mononuclear recirculating leukocyte that can act as a precursor of tissue macrophages, osteoclasts and some populations of tissue dendritic cells.",
+   "id": "CL:0000576",
+   "label": "monocyte",
+   "parents": [
+    {
+     "id": "CL:0000113",
+     "label": "mononuclear phagocyte"
+    },
+    {
+     "id": "CL:0000766",
+     "label": "myeloid leukocyte"
+    },
+    {
+     "id": "CL:0011026",
+     "label": "progenitor cell"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "definition": "A lymphocyte that can spontaneously kill a variety of target cells without prior antigenic activation via germline encoded activation receptors and also regulate immune responses via cytokine release and direct contact with other cells.",
+   "id": "CL:0000623",
+   "label": "natural killer cell",
+   "parents": [
+    {
+     "id": "CL:0001067",
+     "label": "group 1 innate lymphoid cell"
+    }
+   ],
+   "synonyms": [
+    "NK cell"
+   ]
+  },
+  {
+   "definition": "A mature alpha-beta T cell that expresses an alpha-beta T cell receptor and the CD4 coreceptor.",
+   "id": "CL:0000624",
+   "label": "CD4-positive, alpha-beta T cell",
+   "parents": [
+    {
+     "id": "CL:0000791",
+     "label": "mature alpha-beta T cell"
+    }
+   ],
+   "synonyms": [
+    "CD4-positive, alpha-beta T lymphocyte",
+    "CD4-positive, alpha-beta T-cell",
+    "CD4-positive, alpha-beta T-lymphocyte"
+   ]
+  },
+  {
+   "definition": "A T cell expressing an alpha-beta T cell receptor and the CD8 coreceptor.",
+   "id": "CL:0000625",
+   "label": "CD8-positive, alpha-beta T cell",
+   "parents": [
+    {
+     "id": "CL:0000791",
+     "label": "mature alpha-beta T cell"
+    }
+   ],
+   "synonyms": [
+    "CD8-positive, alpha-beta T lymphocyte",
+    "CD8-positive, alpha-beta T-cell",
+    "CD8-positive, alpha-beta T-lymphocyte"
+   ]
+  },
+  {
+   "definition": "An achromatic cell of the myeloid or lymphoid lineages capable of ameboid movement, found in blood or other tissue.",
+   "id": "CL:0000738",
+   "label": "leukocyte",
+   "parents": [
+    {
+     "id": "CL:0000219",
+     "label": "motile cell"
+    },
+    {
+     "id": "CL:0000255",
+     "label": "eukaryotic cell"
+    },
+    {
+     "id": "CL:0000988",
+     "label": "hematopoietic cell"
+    },
+    {
+     "id": "CL:0002242",
+     "label": "nucleate cell"
+    }
+   ],
+   "synonyms": [
+    "WBC",
+    "leucocyte",
+    "white blood cell"
+   ]
+  },
+  {
+   "definition": "Any of the immature or mature forms of a granular leukocyte that in its mature form has an irregularly shaped, pale-staining nucleus that is partially constricted into two lobes, and with cytoplasm that contains coarse, bluish-black granules of variable size. Basophils contain vasoactive amines such as histamine and serotonin, which are released on appropriate stimulation. A basophil is CD123-positive, CD193-positive, CD203c-positive, and FceRIa-positive.",
+   "id": "CL:0000767",
+   "label": "basophil",
+   "parents": [
+    {
+     "id": "CL:0000094",
+     "label": "granulocyte"
+    }
+   ],
+   "synonyms": [
+    "basophilic leucocyte",
+    "basophilic leukocyte"
+   ]
+  },
+  {
+   "definition": "Any of the immature or mature forms of a granular leukocyte with a nucleus that usually has two lobes connected by one or more slender threads of chromatin, and cytoplasm containing coarse, round granules that are uniform in size and which can be stained by the dye eosin. Eosinophils are CD9-positive, CD191-positive, and CD193-positive.",
+   "id": "CL:0000771",
+   "label": "eosinophil",
+   "parents": [
+    {
+     "id": "CL:0000094",
+     "label": "granulocyte"
+    }
+   ],
+   "synonyms": [
+    "eosinocyte",
+    "eosinophilic granulocyte",
+    "eosinophilic leucocyte",
+    "eosinophilic leukocyte"
+   ]
+  },
+  {
+   "definition": "Any of the immature or mature forms of a granular leukocyte that in its mature form has a nucleus with three to five lobes connected by slender threads of chromatin, and cytoplasm containing fine inconspicuous granules and stainable by neutral dyes.",
+   "id": "CL:0000775",
+   "label": "neutrophil",
+   "parents": [
+    {
+     "id": "CL:0000094",
+     "label": "granulocyte"
+    }
+   ],
+   "synonyms": [
+    "neutrocyte",
+    "neutrophil leucocyte",
+    "neutrophil leukocyte",
+    "neutrophilic leucocyte",
+    "neutrophilic leukocyte"
+   ]
+  },
+  {
+   "definition": "A terminally differentiated, post-mitotic, antibody secreting cell of the B cell lineage with the phenotype CD138-positive, surface immunonoglobulin-negative, and MHC Class II-negative. Plasma cells are oval or round with extensive rough endoplasmic reticulum, a well-developed Golgi apparatus, and a round nucleus having a characteristic cartwheel heterochromatin pattern and are devoted to producing large amounts of immunoglobulin.",
+   "id": "CL:0000786",
+   "label": "plasma cell",
+   "parents": [
+    {
+     "id": "CL:0000946",
+     "label": "antibody secreting cell"
+    }
+   ],
+   "synonyms": [
+    "plasma B cell",
+    "plasma B-cell",
+    "plasmacyte",
+    "plasmocyte"
+   ]
+  },
+  {
+   "definition": "A memory B cell is a mature B cell that is long-lived, readily activated upon re-encounter of its antigenic determinant, and has been selected for expression of higher affinity immunoglobulin. This cell type has the phenotype CD19-positive, CD20-positive, MHC Class II-positive, and CD138-negative.",
+   "id": "CL:0000787",
+   "label": "memory B cell",
+   "parents": [
+    {
+     "id": "CL:0000785",
+     "label": "mature B cell"
+    }
+   ],
+   "synonyms": [
+    "memory B lymphocyte",
+    "memory B-cell",
+    "memory B-lymphocyte"
+   ]
+  },
+  {
+   "definition": "A long-lived, antigen-experienced T cell that has acquired a memory phenotype including distinct surface markers and the ability to differentiate into an effector T cell upon antigen reexposure.",
+   "id": "CL:0000813",
+   "label": "memory T cell",
+   "parents": [
+    {
+     "id": "CL:0002419",
+     "label": "mature T cell"
+    }
+   ],
+   "synonyms": [
+    "memory T lymphocyte",
+    "memory T-cell",
+    "memory T-lymphocyte"
+   ]
+  },
+  {
+   "definition": "A T cell which regulates overall immune responses as well as the responses of other T cell subsets through direct cell-cell contact and cytokine release.",
+   "id": "CL:0000815",
+   "label": "regulatory T cell",
+   "parents": [
+    {
+     "id": "CL:0002419",
+     "label": "mature T cell"
+    }
+   ],
+   "synonyms": [
+    "Treg",
+    "regulatory T lymphocyte",
+    "regulatory T-cell",
+    "regulatory T-lymphocyte"
+   ]
+  },
+  {
+   "definition": "A mature T cell that differentiated and acquired cytotoxic function with the phenotype perforin-positive and granzyme-B positive.",
+   "id": "CL:0000910",
+   "label": "cytotoxic T cell",
+   "parents": [
+    {
+     "id": "CL:0000911",
+     "label": "effector T cell"
+    }
+   ],
+   "synonyms": [
+    "cytotoxic T lymphocyte",
+    "cytotoxic T-cell",
+    "cytotoxic T-lymphocyte"
+   ]
+  },
+  {
+   "definition": "A effector T cell that provides help in the form of secreted cytokines to other immune cells.",
+   "id": "CL:0000912",
+   "label": "helper T cell",
+   "parents": [
+    {
+     "id": "CL:0000911",
+     "label": "effector T cell"
+    }
+   ],
+   "synonyms": [
+    "T-helper cell",
+    "helper T lymphocyte",
+    "helper T-cell",
+    "helper T-lymphocyte"
+   ]
+  },
+  {
+   "definition": "A lymphocyte that lacks characteristic T cell, B cell, myeloid cell, and dendritic cell markers, that functions as part of the innate immune response to produce cytokines and other effector responses.",
+   "id": "CL:0001065",
+   "label": "innate lymphoid cell",
+   "parents": [
+    {
+     "id": "CL:0000542",
+     "label": "lymphocyte"
+    }
+   ],
+   "synonyms": []
+  }
+ ]
+}

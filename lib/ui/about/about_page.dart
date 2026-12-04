@@ -69,6 +69,12 @@ class AboutPage extends StatelessWidget {
         ),
         link(ontologyUrl),
         link('https://creativecommons.org/licenses/by/4.0/'),
+        const Heading('Licences'),
+        const Text('ImmunoAtlas code: MIT. Its text, diagrams and icon: CC BY 4.0, by reeper316099.'),
+        TextButton(
+          onPressed: () => showLicensePage(context: context, applicationName: 'ImmunoAtlas'),
+          child: const Text('Open-source licences'),
+        ),
       ],
     );
   }

@@ -76,3 +76,13 @@ stops at the end; play after the end restarts. Reduced motion disables playback 
 Rows are depth. Leaves take consecutive columns; a parent is midway between its first and last child, so subtrees
 never share columns. Roots and siblings are ordered by id. The first listed parent forms the tree; further parents
 are returned separately to be drawn as extra links. Loops are rejected.
+
+## Decks, queues and progress
+These rules are our own choices (`lib/domain/study/study.dart`).
+- One deck per topic. A card or question belongs if the topic cites its fact or links its entry.
+- Session queue: due cards first (oldest due date first), then up to 20 never-seen cards in content order.
+- Mastered: next review is 6 or more days away.
+- Weak areas count reviews rated again or hard.
+- Streak: consecutive days with at least one review, ending today or yesterday.
+- Quiz results are not saved.
+- CSV export quotes every field and prefixes `'` to text that a spreadsheet could read as a formula.

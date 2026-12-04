@@ -151,6 +151,14 @@ void main() {
     });
   }
 
+  testWidgets('About states our licence and opens the package notices', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(nav('About'));
+    await tester.pumpAndSettle();
+    await scrollTap(tester, find.text('Open-source licences'));
+    expect(find.byType(LicensePage), findsOneWidget);
+  });
+
   testWidgets('every entry page builds', (tester) async {
     await pumpApp(tester);
     for (final Entry e in realContent().entries) {

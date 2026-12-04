@@ -2042,7 +2042,7 @@
     },
     {
      "id": "inflammation.f2",
-     "statement": "Inflammation is driven by signalling proteins (including TNF, IL-1 and IL-6) and by incoming cells such as monocytes and neutrophils.",
+     "statement": "Important drivers of inflammation are an overproduction of inflammatory signalling proteins (including TNF, IL-1 and IL-6) and the recruitment of cells such as neutrophils and monocytes.",
      "citations": [
       "marshall-inflammation"
      ],
@@ -7078,7 +7078,7 @@
    "entryId": "inflammation",
    "factId": "inflammation.f2",
    "front": "What drives inflammation?",
-   "back": "Inflammation is driven by signalling proteins (including TNF, IL-1 and IL-6) and by incoming cells such as monocytes and neutrophils.",
+   "back": "Important drivers of inflammation are an overproduction of inflammatory signalling proteins (including TNF, IL-1 and IL-6) and the recruitment of cells such as neutrophils and monocytes.",
    "source": "authored"
   },
   {
@@ -7869,7 +7869,7 @@
      "seconds": 11
     },
     {
-     "text": "Inflammation is driven by signalling proteins (including TNF, IL-1 and IL-6) and by incoming cells such as monocytes and neutrophils. Heat, pain, redness and swelling are the traditional signs of inflammation.",
+     "text": "Important drivers of inflammation are an overproduction of inflammatory signalling proteins (including TNF, IL-1 and IL-6) and the recruitment of cells such as neutrophils and monocytes. Heat, pain, redness and swelling are the traditional signs of inflammation.",
      "simplified": "Stages overlap; they are not a strict sequence.",
      "factIds": [
       "inflammation.f2",

@@ -35,8 +35,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - if: matrix.target == 'linux'
-        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libstdc++-12-dev
+        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libstdc++-12-dev xvfb
       - run: scripts/install_flutter.sh
       - run: flutter build ${{ matrix.target }} --release
       # File renaming differs between operating systems, so the save logic is tested on each.
       - run: flutter test test/unit/progress_store_test.dart
+      # The end-to-end journeys in a real window, on a virtual display.
+      - if: matrix.target == 'linux'
+        run: xvfb-run -a flutter test integration_test -d linux

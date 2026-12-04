@@ -56,7 +56,7 @@ flutter_lints 6.0.0; pipeline: requests 2.34.2, pytest 9.2.0, ruff 0.17.6.
 Skip `printing` (pdf plus a save dialog is enough).
 
 ## Diagram engines
-Prototype in `prototypes/diagram_engine`; screenshots in its `shots/` folder. `flutter analyze`: no issues. 9 tests passed
+Prototype (since removed; see git history under `prototypes/diagram_engine`). `flutter analyze`: no issues. 9 tests passed
 (hotspot taps, one semantics label, renders for step, layer and 150% text). The biology in it is placeholder.
 
 | | (a) SVG + overlay | (b) JSON + CustomPainter |

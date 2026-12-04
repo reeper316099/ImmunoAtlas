@@ -15,8 +15,9 @@ walkthroughs, flashcards and quizzes. Built with Flutter for macOS, Windows and 
 Screenshots come from Flutter's test renderer, so they differ slightly from the real window.
 
 ## Download
-Installers will appear on the [Releases page](https://github.com/reeper316099/ImmunoAtlas/releases). **No release has
-been published yet.** The installers are unsigned; see [install steps](docs/INSTALL.md).
+Get the v0.1.0 installers for macOS, Windows and Linux from the
+[Releases page](https://github.com/reeper316099/ImmunoAtlas/releases). They are unsigned; see
+[install steps](docs/INSTALL.md).
 
 ## What is in it
 - 35 entries (16 cells, 7 molecules, 4 processes, 3 organs, 3 disorder concepts, 2 other concepts), 121 cited facts

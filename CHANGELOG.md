@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (not yet released)
+## 0.1.0 (2026-12-03)
 - Encyclopedia of 35 draft entries with search, glossary, lineage view and cited sources.
 - Seven original diagrams with hotspots, layers, steps, zoom and PNG export.
 - Four topic pages and three walkthroughs.

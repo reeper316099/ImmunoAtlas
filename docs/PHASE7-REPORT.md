@@ -15,7 +15,7 @@ Run on one machine: macOS 27, Apple Silicon, Flutter 3.50.1. "PASS" means run an
 | Offline: running release app | PASS (limited) | Three launches, no network socket open 4 s after the window appeared. Idle only, not clicked through. |
 | Offline: with the network turned off | NOT RUN | Needs a person: turn Wi-Fi off and use the app. |
 | Integration test, macOS | PASS | `integration_test/app_test.dart`: search, entry, hotspot, walkthrough, flashcard, quiz start, PNG and CSV export, restart keeps dark mode and progress, damaged file set aside. The save dialog is replaced by a stand-in. |
-| Integration test, Linux (xvfb) | NOT RUN | Step added to CI; runs on the next push. |
+| Integration test, Linux (xvfb) | PASS | Ran in CI on cb119b2 (run 47247226731), not on a local machine. |
 | Integration test, Windows | NOT RUN | |
 | Text contrast and control labels | PASS | Flutter's guideline checks on every destination, light and dark. Does not cover text drawn inside diagrams. |
 | 150% and 200% text | PASS | No overflow. Diagram labels shrink: 43 of 67 at 150% (worst keeps 82%), 64 of 67 at 200% (worst keeps 61%). |

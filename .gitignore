@@ -53,3 +53,6 @@ pipeline/cache/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+
+# Installers built by scripts/package_*.sh
+/dist/

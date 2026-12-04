@@ -1,0 +1,92 @@
+name: release
+# A tag like v0.1.0 builds the installers and attaches them to a draft GitHub Release.
+# Running it by hand from the Actions tab builds and tests the installers without releasing anything.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: github.ref_type == 'tag'
+        run: test "v$(scripts/version.sh)" = "$GITHUB_REF_NAME" || { echo "tag does not match pubspec version"; exit 1; }
+      - run: scripts/install_flutter.sh
+      - run: scripts/check.sh
+
+  package:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, target: linux }
+          - { os: windows-2025, target: windows }
+          - { os: macos-15, target: macos }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: matrix.target == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libstdc++-12-dev xvfb
+      - run: scripts/install_flutter.sh
+      - run: scripts/package_${{ matrix.target }}.sh
+
+      # Install each package and check the app is still running after a few seconds.
+      - if: matrix.target == 'linux'
+        run: |
+          sudo apt-get install -y ./dist/*.deb
+          code=0
+          xvfb-run -a timeout 10 /opt/immunoatlas/immunoatlas || code=$?
+          test "$code" = 124
+      - if: matrix.target == 'windows'
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist\*.exe
+          Start-Process $setup.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+          $app = Start-Process "$env:LOCALAPPDATA\Programs\ImmunoAtlas\immunoatlas.exe" -PassThru
+          Start-Sleep -Seconds 10
+          if ($app.HasExited) { throw "the installed app exited early" }
+          Stop-Process -Id $app.Id
+      - if: matrix.target == 'macos'
+        run: |
+          mount=$(mktemp -d)
+          hdiutil attach -quiet -nobrowse -mountpoint "$mount" dist/*.dmg
+          codesign --verify --deep --strict "$mount/ImmunoAtlas.app"
+          "$mount/ImmunoAtlas.app/Contents/MacOS/immunoatlas" &
+          pid=$!
+          sleep 10
+          kill "$pid"
+          hdiutil detach -quiet "$mount" || true
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installer-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    if: github.ref_type == 'tag'
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+      - run: cd dist && sha256sum * > SHA256SUMS && cat SHA256SUMS
+      # Draft: a person reads it over and presses Publish.
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --draft --verify-tag
+          --title "ImmunoAtlas $GITHUB_REF_NAME"
+          --notes "Unsigned builds. Install steps are in docs/INSTALL.md. Educational only, not medical advice."

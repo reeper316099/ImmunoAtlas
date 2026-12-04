@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ImmunoAtlas
+Comment=Learn about the immune system, offline
+Exec=/opt/immunoatlas/immunoatlas
+Icon=com.reeper316099.immunoatlas
+Categories=Education;Science;
+StartupWMClass=com.reeper316099.immunoatlas
+Terminal=false

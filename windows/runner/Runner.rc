@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.reeper316099" "\0"
-            VALUE "FileDescription", "immunoatlas" "\0"
+            VALUE "FileDescription", "ImmunoAtlas" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "immunoatlas" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.reeper316099. All rights reserved." "\0"
             VALUE "OriginalFilename", "immunoatlas.exe" "\0"
-            VALUE "ProductName", "immunoatlas" "\0"
+            VALUE "ProductName", "ImmunoAtlas" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

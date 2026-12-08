@@ -10,6 +10,7 @@ import 'package:immunoatlas/data/content_loader.dart';
 import 'package:immunoatlas/data/progress_store.dart';
 import 'package:immunoatlas/domain/models/bundle.dart';
 import 'package:immunoatlas/domain/progress/progress.dart';
+import 'package:immunoatlas/ui/theme/motion_preference.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -33,9 +34,17 @@ Future<void> until(WidgetTester tester, bool Function() done) async {
   expect(done(), isTrue);
 }
 
+/// The number on the "Reviews in total" card.
+Finder reviewsInTotal(String count) =>
+    find.descendant(of: find.byKey(const ValueKey('stat-reviews')), matching: find.text(count));
+
 /// Runs the journeys.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('the macOS runner answers the motion setting', (tester) async {
+    expect(await reduceMotionChannel.invokeMethod<bool>('get'), isNotNull);
+  }, skip: !Platform.isMacOS);
 
   testWidgets('search, diagram, walkthrough, study, export, restart, damaged file', (tester) async {
     final dir = Directory.systemTemp.createTempSync('immunoatlas_it');
@@ -112,7 +121,7 @@ void main() {
     expect(Theme.of(tester.element(find.byType(Scaffold))).brightness, wasDark ? Brightness.light : Brightness.dark);
     await press(tester, nav('Study'));
     await press(tester, find.widgetWithText(ChoiceChip, 'Progress'));
-    expect(find.textContaining('Reviews in total: 1.'), findsOneWidget);
+    expect(reviewsInTotal('1'), findsOneWidget);
 
     // A damaged file is set aside and the app starts fresh.
     file.writeAsStringSync('{not json');

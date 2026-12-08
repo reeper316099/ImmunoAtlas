@@ -10,6 +10,7 @@ import 'data/progress_store.dart';
 import 'domain/progress/progress.dart';
 import 'ui/diagrams/viewer_page.dart';
 import 'ui/shell/shell.dart';
+import 'ui/theme/motion_preference.dart';
 import 'ui/theme/theme.dart';
 
 /// The application. Theme follows the system until the user toggles it, then the choice is saved.
@@ -65,27 +66,31 @@ class _ImmunoAtlasAppState extends State<ImmunoAtlasApp> {
 
   /// Rebuilds when settings change.
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: _progress,
-    builder: (context, progress, _) => MaterialApp(
-      title: 'ImmunoAtlas',
-      debugShowCheckedModeBanner: false,
-      theme: buildTheme(Brightness.light),
-      darkTheme: buildTheme(Brightness.dark),
-      themeMode: switch (progress.darkMode) {
-        null => ThemeMode.system,
-        true => ThemeMode.dark,
-        false => ThemeMode.light,
-      },
-      home: Builder(
-        builder: (context) => Shell(
-          content: widget.content,
-          progress: progress,
-          onProgress: _update,
-          openLink: widget.openLink,
-          savePng: widget.savePng,
-          startupNotice: widget.startupNotice,
-          onToggleDark: () => _toggleDark(Theme.of(context).brightness == Brightness.dark),
+  Widget build(BuildContext context) => MotionPreference(
+    child: ValueListenableBuilder(
+      valueListenable: _progress,
+      builder: (context, progress, _) => MaterialApp(
+        title: 'ImmunoAtlas',
+        debugShowCheckedModeBanner: false,
+        themeAnimationDuration: (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : Motion.base,
+        themeAnimationCurve: Motion.ease,
+        theme: buildTheme(Brightness.light),
+        darkTheme: buildTheme(Brightness.dark),
+        themeMode: switch (progress.darkMode) {
+          null => ThemeMode.system,
+          true => ThemeMode.dark,
+          false => ThemeMode.light,
+        },
+        home: Builder(
+          builder: (context) => Shell(
+            content: widget.content,
+            progress: progress,
+            onProgress: _update,
+            openLink: widget.openLink,
+            savePng: widget.savePng,
+            startupNotice: widget.startupNotice,
+            onToggleDark: () => _toggleDark(Theme.of(context).brightness == Brightness.dark),
+          ),
         ),
       ),
     ),

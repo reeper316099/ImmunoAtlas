@@ -12,7 +12,8 @@ walkthroughs, flashcards and quizzes. Built with Flutter for macOS, Windows and 
 |---|---|
 | ![Antigen presentation](docs/screenshots/diagram-antigen-presentation-light.png) | ![Walkthrough](docs/screenshots/walkthrough-dark.png) |
 
-Screenshots come from Flutter's test renderer, so they differ slightly from the real window.
+Screenshots come from Flutter's test renderer, so they differ slightly from the real window. They show the
+current source; the v0.1.0 installers have the earlier look.
 
 ## Download
 Get the v0.1.0 installers for macOS, Windows and Linux from the
@@ -47,6 +48,8 @@ Algorithms are written from scratch and described in [ALGORITHMS.md](ALGORITHMS.
 ## Checks and results
 Measured on 2026-12-03; details in the [testing report](docs/PHASE7-REPORT.md) and [review log](docs/REVIEW-LOG.md).
 - 160 unit, widget, property and picture tests pass. Line coverage: domain 95.8%, UI 96.7%, data 84.7%.
+- The later redesign was checked separately on 2026-12-07, on macOS only:
+  [verification report](docs/GLOWUP-VERIFICATION.md).
 - An end-to-end test passed on macOS and, in CI, on Linux. It has not run on Windows.
 - Spot-check: 40 of 121 facts compared with the source by the same AI that wrote them; 1 was overstated and fixed.
   This is not an independent review.
@@ -66,7 +69,8 @@ scripts/check.sh          # all checks
 - Little on antibody structure and organs; nothing on the spleen, transplants or cancer immunity.
 - Fewer cards and questions than planned (150 and 100). Wrong quiz options are unchecked.
 - Quiz results are not saved. Labelling questions use drop-downs.
-- Diagram labels shrink at large text sizes.
+- Diagram labels shrink at large text sizes. A zoomed diagram can only be moved with a pointer.
+- Windows does not pass its reduce-motion setting to the app.
 - Not tried by hand: save dialogs, screen readers, use with the network off, and the Windows and Linux windows.
 - Installers are unsigned. Linux package needs Ubuntu 24.04 or newer.
 
@@ -78,7 +82,7 @@ requirements and approved each phase.
 _TODO: to be written by the project owner, in their own words._
 
 ## More
-[Content guide](docs/CONTENT-GUIDE.md) · [Diagram style](docs/DIAGRAM-STYLE.md) ·
+[Design](docs/DESIGN.md) · [Content guide](docs/CONTENT-GUIDE.md) · [Diagram style](docs/DIAGRAM-STYLE.md) ·
 [Diagram provenance](docs/DIAGRAM-PROVENANCE.md) · [Data sources](DATA-SOURCES.md) ·
 [Releasing](docs/RELEASING.md) · [Changelog](CHANGELOG.md)
 

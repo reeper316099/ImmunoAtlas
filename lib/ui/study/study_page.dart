@@ -16,6 +16,8 @@ import '../encyclopedia/common.dart';
 import 'dashboard.dart';
 import 'flashcards.dart';
 import 'quiz.dart';
+import '../theme/components.dart';
+import '../theme/theme.dart';
 
 enum StudyTab {
   flashcards('Flashcards'),
@@ -69,20 +71,23 @@ class _StudyPageState extends State<StudyPage> {
     final decks = decksOf(widget.bundle);
     final today = dayNumber(DateTime.now());
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(Space.xxl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Heading('Study', large: true),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
+          Segmented(
             children: [
               for (final t in StudyTab.values)
-                ChoiceChip(label: Text(t.title), selected: _tab == t, onSelected: (_) => setState(() => _tab = t)),
+                ChoiceChip(
+                  label: Text(t.title),
+                  selected: _tab == t,
+                  showCheckmark: false,
+                  onSelected: (_) => setState(() => _tab = t),
+                ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: Space.l),
           switch (_tab) {
             StudyTab.flashcards => FlashcardsView(
               decks: decks,
@@ -98,32 +103,48 @@ class _StudyPageState extends State<StudyPage> {
               today: today,
               onProgress: widget.onProgress,
             ),
-            StudyTab.exports => Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                OutlinedButton(
-                  onPressed: () => _export(
-                    () async => Uint8List.fromList(utf8.encode(flashcardCsv(widget.bundle, DateTime.now()))),
-                    'immunoatlas-flashcards.csv',
+            StudyTab.exports => ReadingColumn(
+              child: Column(
+                children: [
+                  Panel(
+                    children: [
+                      Text('Flashcards', style: Theme.of(context).textTheme.titleMedium),
+                      const SizedBox(height: Space.m),
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.table_chart_outlined),
+                        onPressed: () => _export(
+                          () async => Uint8List.fromList(utf8.encode(flashcardCsv(widget.bundle, DateTime.now()))),
+                          'immunoatlas-flashcards.csv',
+                        ),
+                        label: const Text('Export all flashcards (CSV)'),
+                      ),
+                    ],
                   ),
-                  child: const Text('Export all flashcards (CSV)'),
-                ),
-                const Heading('Study sheets (PDF)'),
-                for (final t in widget.bundle.topics)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: OutlinedButton(
-                      onPressed: () {
-                        final family = Theme.of(context).textTheme.bodyMedium?.fontFamily;
-                        _export(
-                          () => studySheetPdf(widget.bundle, t, DateTime.now(), fontFamily: family),
-                          'study-sheet-${t.id}.pdf',
-                        );
-                      },
-                      child: Text(t.title),
-                    ),
+                  Panel(
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: Text('Study sheets (PDF)', style: Theme.of(context).textTheme.titleMedium),
+                      ),
+                      const SizedBox(height: Space.m),
+                      for (final t in widget.bundle.topics)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: Space.s),
+                          child: OutlinedButton(
+                            onPressed: () {
+                              final family = Theme.of(context).textTheme.bodyMedium?.fontFamily;
+                              _export(
+                                () => studySheetPdf(widget.bundle, t, DateTime.now(), fontFamily: family),
+                                'study-sheet-${t.id}.pdf',
+                              );
+                            },
+                            child: Text(t.title),
+                          ),
+                        ),
+                    ],
                   ),
-              ],
+                ],
+              ),
             ),
           },
         ],

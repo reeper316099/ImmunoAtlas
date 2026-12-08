@@ -12,6 +12,7 @@ import '../../domain/quiz/grader.dart';
 import '../../domain/study/study.dart';
 import '../diagrams/painter.dart';
 import '../encyclopedia/common.dart';
+import '../theme/components.dart';
 import '../theme/theme.dart';
 
 /// Questions per quiz.
@@ -78,20 +79,25 @@ class _QuizViewState extends State<QuizView> {
     });
   }
 
-  /// A labelled drop-down for matching and labelling.
+  /// A labelled drop-down for matching and labelling. It takes the full width, so long choices
+  /// wrap instead of running off the edge.
   Widget _picker(String key, String label) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 4),
-    child: Wrap(
-      spacing: 12,
-      crossAxisAlignment: WrapCrossAlignment.center,
+    padding: const EdgeInsets.symmetric(vertical: Space.xs),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label),
-        DropdownButton<String>(
-          key: ValueKey('pick-$key'),
-          value: _pairs[key],
-          hint: const Text('Choose'),
-          items: [for (final c in _choices) DropdownMenuItem(value: c, child: Text(c))],
-          onChanged: _grade != null ? null : (v) => setState(() => v == null ? _pairs.remove(key) : _pairs[key] = v),
+        FocusRing(
+          radius: Radii.small,
+          child: DropdownButton<String>(
+            key: ValueKey('pick-$key'),
+            isExpanded: true,
+            itemHeight: null,
+            value: _pairs[key],
+            hint: const Text('Choose'),
+            items: [for (final c in _choices) DropdownMenuItem(value: c, child: Text(c))],
+            onChanged: _grade != null ? null : (v) => setState(() => v == null ? _pairs.remove(key) : _pairs[key] = v),
+          ),
         ),
       ],
     ),
@@ -126,7 +132,12 @@ class _QuizViewState extends State<QuizView> {
                     Positioned(
                       left: rectOf(e).center.dx * scale - 12,
                       top: rectOf(e).center.dy * scale - 12,
-                      child: CircleAvatar(radius: 12, child: Text('${i + 1}')),
+                      child: CircleAvatar(
+                        radius: 12,
+                        backgroundColor: tokensOf(context).primary,
+                        foregroundColor: tokensOf(context).onPrimary,
+                        child: Text('${i + 1}'),
+                      ),
                     ),
               ],
             );
@@ -142,9 +153,21 @@ class _QuizViewState extends State<QuizView> {
       onPressed: _grade == null && _pairs.length == needed ? () => _answer(Pairing({..._pairs})) : null,
       child: const Text('Check answer'),
     );
+    // Answers are full-width rows with the text on the left, easier to scan than loose pills.
     Widget option(String text, Answer answer) => Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: OutlinedButton(onPressed: _grade == null ? () => _answer(answer) : null, child: Text(text)),
+      padding: const EdgeInsets.only(bottom: Space.s),
+      child: SizedBox(
+        width: double.infinity,
+        child: OutlinedButton(
+          style: OutlinedButton.styleFrom(
+            alignment: Alignment.centerLeft,
+            padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.m),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.medium)),
+          ),
+          onPressed: _grade == null ? () => _answer(answer) : null,
+          child: Text(text),
+        ),
+      ),
     );
     switch (q.body) {
       case MultipleChoice(:final options):
@@ -182,8 +205,8 @@ class _QuizViewState extends State<QuizView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: Space.s,
+          runSpacing: Space.s,
           children: [
             for (final d in widget.decks)
               OutlinedButton(
@@ -192,44 +215,71 @@ class _QuizViewState extends State<QuizView> {
               ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: Space.l),
         if (_questions.isEmpty)
-          const Text('Choose a topic. Quiz results are not saved.')
-        else if (done) ...[
-          Heading('Finished: ${_questions.length - _missed.length} of ${_questions.length} fully correct'),
-          for (final q in _missed) Text('Missed: ${q.stem}'),
-          if (_missed.isNotEmpty)
-            FilledButton(onPressed: () => _start([..._missed]), child: const Text('Retry missed')),
-        ] else ...[
-          Text('Question ${_at + 1} of ${_questions.length}'),
-          Heading(_questions[_at].stem),
-          ..._controls(_questions[_at]),
-          if (_grade case final result?) ...[
-            Semantics(
-              liveRegion: true,
-              child: Notice(
-                label: result.correct == result.total ? 'Correct' : '${result.correct} of ${result.total} correct',
-                text: 'Answer: ${_solution(_questions[_at])}. ${_questions[_at].explanation}',
-              ),
-            ),
-            Wrap(
-              spacing: 8,
+          const ReadingColumn(
+            maxWidth: 640,
+            child: EmptyState(icon: Icons.quiz_outlined, title: 'Choose a topic', text: 'Quiz results are not saved.'),
+          )
+        else
+          ReadingColumn(
+            maxWidth: 640,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                for (final id in _questions[_at].entryIds)
-                  if (entries[id] case final e?)
-                    ActionChip(label: Text(e.title), onPressed: () => widget.onOpenEntry(e.id)),
+                if (done) ...[
+                  Heading('Finished: ${_questions.length - _missed.length} of ${_questions.length} fully correct'),
+                  for (final q in _missed) Text('Missed: ${q.stem}'),
+                  const SizedBox(height: Space.m),
+                  if (_missed.isNotEmpty)
+                    FilledButton(onPressed: () => _start([..._missed]), child: const Text('Retry missed')),
+                ] else ...[
+                  Text('Question ${_at + 1} of ${_questions.length}', style: Theme.of(context).textTheme.bodySmall),
+                  Panel(
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: Text(_questions[_at].stem, style: Theme.of(context).textTheme.titleLarge),
+                      ),
+                      const SizedBox(height: Space.m),
+                      ..._controls(_questions[_at]),
+                    ],
+                  ),
+                  if (_grade case final result?) ...[
+                    Appear(
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Notice(
+                          label: result.correct == result.total
+                              ? 'Correct'
+                              : '${result.correct} of ${result.total} correct',
+                          text: 'Answer: ${_solution(_questions[_at])}. ${_questions[_at].explanation}',
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: Space.s),
+                    Wrap(
+                      spacing: Space.s,
+                      runSpacing: Space.s,
+                      children: [
+                        for (final id in _questions[_at].entryIds)
+                          if (entries[id] case final e?)
+                            ActionChip(label: Text(e.title), onPressed: () => widget.onOpenEntry(e.id)),
+                      ],
+                    ),
+                    const SizedBox(height: Space.m),
+                    FilledButton(
+                      onPressed: () => setState(() {
+                        _at++;
+                        _prepare();
+                      }),
+                      child: Text(_at + 1 == _questions.length ? 'See summary' : 'Next question'),
+                    ),
+                  ],
+                ],
               ],
             ),
-            const SizedBox(height: 8),
-            FilledButton(
-              onPressed: () => setState(() {
-                _at++;
-                _prepare();
-              }),
-              child: Text(_at + 1 == _questions.length ? 'See summary' : 'Next question'),
-            ),
-          ],
-        ],
+          ),
       ],
     );
   }

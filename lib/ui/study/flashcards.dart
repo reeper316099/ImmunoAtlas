@@ -10,6 +10,8 @@ import '../../domain/progress/progress.dart';
 import '../../domain/srs/scheduler.dart';
 import '../../domain/study/study.dart';
 import '../encyclopedia/sources_panel.dart';
+import '../theme/components.dart';
+import '../theme/theme.dart';
 
 /// Picks a deck, then runs through its queue.
 class FlashcardsView extends StatefulWidget {
@@ -115,61 +117,107 @@ class _FlashcardsViewState extends State<FlashcardsView> {
       },
       child: Focus(
         focusNode: _focus,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final d in widget.decks)
-                  OutlinedButton(
-                    onPressed: () => _start(d),
-                    child: Text('${d.title}: ${sessionQueue(d.cards, widget.progress, today).length} ready'),
+        child: KeyAreaRing(
+          node: _focus,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Wrap(
+                spacing: Space.s,
+                runSpacing: Space.s,
+                children: [
+                  for (final d in widget.decks)
+                    OutlinedButton(
+                      onPressed: () => _start(d),
+                      child: Text('${d.title}: ${sessionQueue(d.cards, widget.progress, today).length} ready'),
+                    ),
+                ],
+              ),
+              const SizedBox(height: Space.l),
+              if (_last case final last?)
+                Semantics(liveRegion: true, child: Text(last, style: Theme.of(context).textTheme.bodySmall)),
+              if (queue == null)
+                const ReadingColumn(
+                  maxWidth: 640,
+                  child: EmptyState(
+                    icon: Icons.style_outlined,
+                    title: 'Choose a deck',
+                    text: 'Press F to flip, then 1 to 4 to rate.',
                   ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            if (_last case final last?) Semantics(liveRegion: true, child: Text(last)),
-            if (queue == null)
-              const Text('Choose a deck. Press F to flip, then 1 to 4 to rate.')
-            else if (queue.isEmpty)
-              const Text('Nothing left to review in this deck today.')
-            else ...[
-              Text('${queue.length} left'),
-              Card(
-                child: Container(
-                  width: 640,
-                  padding: const EdgeInsets.all(24),
+                )
+              else if (queue.isEmpty)
+                const ReadingColumn(
+                  maxWidth: 640,
+                  child: EmptyState(
+                    icon: Icons.task_alt,
+                    title: 'All done for today',
+                    pop: true,
+                    text: 'Nothing left to review in this deck today.',
+                  ),
+                )
+              else
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 640),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(queue.first.front, style: Theme.of(context).textTheme.titleLarge),
-                      if (_flipped) ...[
-                        const Divider(height: 24),
-                        Semantics(liveRegion: true, child: Text(queue.first.back)),
-                        TextButton(onPressed: () => _source(queue.first), child: const Text('Show source')),
-                      ],
+                      Text(
+                        '${queue.length} left',
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                      ),
+                      // Question and answer share one raised card, the focus of the screen.
+                      Panel(
+                        children: [
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 120),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(queue.first.front, style: Theme.of(context).textTheme.titleLarge),
+                                if (_flipped)
+                                  Appear(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        const Divider(height: Space.xxl),
+                                        Semantics(
+                                          liveRegion: true,
+                                          child: Text(queue.first.back, style: Theme.of(context).textTheme.bodyLarge),
+                                        ),
+                                        TextButton(
+                                          onPressed: () => _source(queue.first),
+                                          child: const Text('Show source'),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: Space.m),
+                      if (!_flipped)
+                        FilledButton(onPressed: _flip, child: const Text('Show answer (F)'))
+                      else
+                        // All four look the same, so none is nudged as the answer to pick.
+                        Wrap(
+                          spacing: Space.s,
+                          runSpacing: Space.s,
+                          children: [
+                            for (final (i, r) in Rating.values.indexed)
+                              OutlinedButton(
+                                onPressed: () => _rate(r),
+                                child: Text('${i + 1} ${r.name[0].toUpperCase()}${r.name.substring(1)}'),
+                              ),
+                          ],
+                        ),
                     ],
                   ),
                 ),
-              ),
-              if (!_flipped)
-                FilledButton(onPressed: _flip, child: const Text('Show answer (F)'))
-              else
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final (i, r) in Rating.values.indexed)
-                      OutlinedButton(
-                        onPressed: () => _rate(r),
-                        child: Text('${i + 1} ${r.name[0].toUpperCase()}${r.name.substring(1)}'),
-                      ),
-                  ],
-                ),
             ],
-          ],
+          ),
         ),
       ),
     );

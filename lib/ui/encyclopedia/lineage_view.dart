@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/graph/lineage_layout.dart';
 import '../../domain/models/entry.dart';
+import '../theme/components.dart';
 import '../theme/theme.dart';
 import 'common.dart';
 
@@ -51,7 +52,7 @@ class LineageView extends StatelessWidget {
               'Only the links our current source states are drawn. Intermediate progenitor stages are left out, '
               'and cells whose origin it does not describe are not shown.',
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: Space.m),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: SizedBox(
@@ -79,8 +80,8 @@ class LineageView extends StatelessWidget {
                     child: OutlinedButton(
                       style: OutlinedButton.styleFrom(
                         backgroundColor: t.surface,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Tokens.radius)),
-                        padding: const EdgeInsets.all(6),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.large)),
+                        padding: const EdgeInsets.all(Space.s),
                       ),
                       onPressed: () => onOpen(n.id),
                       child: Text(byId[n.id]?.title ?? n.id, textAlign: TextAlign.center),
@@ -91,27 +92,37 @@ class LineageView extends StatelessWidget {
           ),
         ),
         const Heading('The same links as a table'),
-        Table(
-          border: TableBorder.all(color: t.border),
-          children: [
-            const TableRow(
-              children: [
-                Padding(padding: EdgeInsets.all(8), child: Text('Cell')),
-                Padding(padding: EdgeInsets.all(8), child: Text('Derives from')),
-              ],
-            ),
-            for (final MapEntry(key: id, value: ps) in parents.entries)
-              if (ps.isNotEmpty)
-                TableRow(
-                  children: [
-                    Padding(padding: const EdgeInsets.all(8), child: Text(byId[id]?.title ?? id)),
-                    Padding(
-                      padding: const EdgeInsets.all(8),
-                      child: Text([for (final p in ps) byId[p]?.title ?? p].join(', ')),
-                    ),
-                  ],
-                ),
-          ],
+        ReadingColumn(
+          child: Panel(
+            children: [
+              Table(
+                // Lines between rows only; the card is the outer edge.
+                border: TableBorder(horizontalInside: BorderSide(color: t.border)),
+                children: [
+                  TableRow(
+                    children: [
+                      for (final column in ['Cell', 'Derives from'])
+                        Padding(
+                          padding: const EdgeInsets.all(Space.s),
+                          child: Text(column, style: Theme.of(context).textTheme.titleMedium),
+                        ),
+                    ],
+                  ),
+                  for (final MapEntry(key: id, value: ps) in parents.entries)
+                    if (ps.isNotEmpty)
+                      TableRow(
+                        children: [
+                          Padding(padding: const EdgeInsets.all(Space.s), child: Text(byId[id]?.title ?? id)),
+                          Padding(
+                            padding: const EdgeInsets.all(Space.s),
+                            child: Text([for (final p in ps) byId[p]?.title ?? p].join(', ')),
+                          ),
+                        ],
+                      ),
+                ],
+              ),
+            ],
+          ),
         ),
       ],
     );

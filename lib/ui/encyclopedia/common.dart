@@ -4,6 +4,7 @@ library;
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/entry.dart';
+import '../theme/components.dart';
 import '../theme/theme.dart';
 
 /// Display names for entry types.
@@ -50,14 +51,26 @@ class Heading extends StatelessWidget {
     return Semantics(
       header: true,
       child: Padding(
-        padding: EdgeInsets.only(top: large ? 0 : 20, bottom: 8),
+        padding: EdgeInsets.only(top: large ? 0 : Space.xl, bottom: Space.s),
         child: Text(text, style: large ? styles.headlineMedium : styles.titleLarge),
       ),
     );
   }
 }
 
-/// A tinted note box with a bold label, used for draft, simplified and disease notices.
+/// The icon and tone for a notice label.
+(IconData, Color) noticeStyle(String label, Tokens t) => switch (label) {
+  'Draft' || 'Review status' => (Icons.edit_note, t.warning),
+  'Limitations' => (Icons.warning_amber, t.warning),
+  'Sources differ' => (Icons.call_split, t.danger),
+  'Educational only' || 'Educational use' => (Icons.health_and_safety_outlined, t.secondary),
+  'Offline' => (Icons.cloud_off, t.secondary),
+  'Correct' => (Icons.check_circle_outline, t.success),
+  _ when label.endsWith(' correct') => (Icons.cancel_outlined, t.danger),
+  _ => (Icons.info_outline, t.primary),
+};
+
+/// A tinted note box with an icon and a bold label, used for draft, simplified and disease notices.
 class Notice extends StatelessWidget {
   const Notice({super.key, required this.label, required this.text});
 
@@ -67,25 +80,31 @@ class Notice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = tokensOf(context);
+    final (icon, tone) = noticeStyle(label, t);
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: t.surface2,
-        border: Border.all(color: t.border),
-        borderRadius: BorderRadius.circular(Tokens.radius),
-      ),
-      child: Text.rich(
-        TextSpan(
-          children: [
-            TextSpan(
-              text: '$label: ',
-              style: const TextStyle(fontWeight: FontWeight.bold),
+      margin: const EdgeInsets.symmetric(vertical: Space.xs),
+      padding: const EdgeInsets.all(Space.m),
+      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(Radii.medium)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 20, color: tone),
+          const SizedBox(width: Space.s),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: '$label: ',
+                    style: TextStyle(fontWeight: FontWeight.bold, color: tone),
+                  ),
+                  TextSpan(text: text),
+                ],
+              ),
             ),
-            TextSpan(text: text),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -103,36 +122,22 @@ class EntryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final family = cellFamily(entry, tokensOf(context));
-    final small = Theme.of(context).textTheme.bodySmall;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onOpen,
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(entry.title, style: Theme.of(context).textTheme.titleMedium),
-              subtitle ?? Text(entry.oneLine.text),
-              if (family case (final name, final color))
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 12,
-                        height: 12,
-                        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-                      ),
-                      const SizedBox(width: 6),
-                      Flexible(child: Text(name, style: small)),
-                    ],
-                  ),
-                ),
-            ],
-          ),
+    return LiftCard(
+      onTap: onOpen,
+      child: Padding(
+        padding: const EdgeInsets.all(Space.l),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(entry.title, style: Theme.of(context).textTheme.titleMedium),
+            subtitle ?? Text(entry.oneLine.text),
+            if (family case (final name, final color))
+              Padding(
+                padding: const EdgeInsets.only(top: Space.s),
+                child: DotBadge(color: color, label: name),
+              ),
+          ],
         ),
       ),
     );

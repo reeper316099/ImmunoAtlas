@@ -9,6 +9,7 @@ import '../../domain/models/bundle.dart';
 import '../../domain/models/diagram.dart';
 import '../../domain/models/entry.dart';
 import '../encyclopedia/common.dart';
+import '../theme/components.dart';
 import '../theme/theme.dart';
 import 'export.dart';
 import 'painter.dart';
@@ -94,46 +95,70 @@ class _DiagramViewerPageState extends State<DiagramViewerPage> {
     };
     // Not a lazy list: every control and hotspot must exist for keyboard and screen-reader order.
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(Space.xl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Heading(d.title, large: true),
           Notice(label: 'Simplified', text: d.simplified),
+          // Controls sit in groups: layers, steps, view, then text and export.
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: Space.xxl,
+            runSpacing: Space.m,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              for (final layer in d.layers)
-                FilterChip(
-                  label: Text('Layer: $layer'),
-                  selected: !_hidden.contains(layer),
-                  onSelected: (on) => setState(() => on ? _hidden.remove(layer) : _hidden.add(layer)),
+              _group([
+                for (final layer in d.layers)
+                  FilterChip(
+                    label: Text('Layer: $layer'),
+                    selected: !_hidden.contains(layer),
+                    onSelected: (on) => setState(() => on ? _hidden.remove(layer) : _hidden.add(layer)),
+                  ),
+              ]),
+              if (d.steps.isNotEmpty)
+                _group([
+                  OutlinedButton(
+                    onPressed: _step > 1 ? () => setState(() => _step--) : null,
+                    child: const Text('Previous step'),
+                  ),
+                  OutlinedButton(
+                    onPressed: _step < d.steps.length ? () => setState(() => _step++) : null,
+                    child: const Text('Next step'),
+                  ),
+                ]),
+              _group([
+                TextButton.icon(
+                  icon: const Icon(Icons.zoom_in),
+                  onPressed: () => _scaleBy(1.25),
+                  label: const Text('Zoom in'),
                 ),
-              if (d.steps.isNotEmpty) ...[
+                TextButton.icon(
+                  icon: const Icon(Icons.zoom_out),
+                  onPressed: () => _scaleBy(0.8),
+                  label: const Text('Zoom out'),
+                ),
+                TextButton.icon(
+                  icon: const Icon(Icons.restart_alt),
+                  onPressed: () => _zoom.value = Matrix4.identity(),
+                  label: const Text('Reset view'),
+                ),
+              ]),
+              _group([
                 OutlinedButton(
-                  onPressed: _step > 1 ? () => setState(() => _step--) : null,
-                  child: const Text('Previous step'),
+                  onPressed: () => setState(() => _showText = !_showText),
+                  child: Text(_showText ? 'Hide text description' : 'Show text description'),
                 ),
-                OutlinedButton(
-                  onPressed: _step < d.steps.length ? () => setState(() => _step++) : null,
-                  child: const Text('Next step'),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.image_outlined),
+                  onPressed: _export,
+                  label: const Text('Export PNG'),
                 ),
-              ],
-              OutlinedButton(onPressed: () => _scaleBy(1.25), child: const Text('Zoom in')),
-              OutlinedButton(onPressed: () => _scaleBy(0.8), child: const Text('Zoom out')),
-              OutlinedButton(onPressed: () => _zoom.value = Matrix4.identity(), child: const Text('Reset view')),
-              OutlinedButton(
-                onPressed: () => setState(() => _showText = !_showText),
-                child: Text(_showText ? 'Hide text description' : 'Show text description'),
-              ),
-              OutlinedButton(onPressed: _export, child: const Text('Export PNG')),
+              ]),
             ],
           ),
           if (d.steps.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.only(top: Space.s),
               child: Semantics(
                 liveRegion: true,
                 child: Text('Step $_step of ${d.steps.length}: ${d.steps[_step - 1]}'),
@@ -142,16 +167,17 @@ class _DiagramViewerPageState extends State<DiagramViewerPage> {
           if (_showText) ...[
             const Heading('Text description'),
             Text(d.description),
-            const SizedBox(height: 8),
+            const SizedBox(height: Space.s),
             const Text('Facts shown:'),
             for (final id in d.descriptionFactIds)
               if (facts[id] case final f?) Text('• ${f.statement}'),
           ],
-          const SizedBox(height: 12),
-          _canvas(context),
+          const SizedBox(height: Space.m),
+          // On a very large window the whole drawing still fits on screen.
+          ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1200), child: _canvas(context)),
           const Heading('Legend'),
-          for (final line in d.legend) Text('• $line'),
-          const SizedBox(height: 8),
+          Panel(children: [for (final line in d.legend) Text('• $line')]),
+          const SizedBox(height: Space.s),
           Text(
             'Original schematic drawn for ImmunoAtlas with AI help. Draft: not yet checked by a person. '
             'Shapes, sizes and movement are not literal.',
@@ -161,6 +187,10 @@ class _DiagramViewerPageState extends State<DiagramViewerPage> {
       ),
     );
   }
+
+  /// Controls that belong together.
+  Widget _group(List<Widget> children) =>
+      Wrap(spacing: Space.s, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: children);
 
   /// The zoomable drawing with hotspot buttons laid over it in reading order.
   Widget _canvas(BuildContext context) {
@@ -183,7 +213,7 @@ class _DiagramViewerPageState extends State<DiagramViewerPage> {
                     child: ExcludeSemantics(
                       child: TweenAnimationBuilder<double>(
                         tween: Tween(end: _step.toDouble()),
-                        duration: still ? Duration.zero : const Duration(milliseconds: 200),
+                        duration: still ? Duration.zero : Motion.base,
                         builder: (context, progress, _) => CustomPaint(
                           painter: DiagramPainter(
                             diagram: d,
@@ -232,14 +262,14 @@ class _DiagramViewerPageState extends State<DiagramViewerPage> {
       border: Border(left: BorderSide(color: tokensOf(context).border)),
     ),
     child: ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(Space.l),
       children: [
         Text(h.label, style: Theme.of(context).textTheme.bodySmall),
         Heading(entry.title),
         Text(entry.oneLine.text),
-        const SizedBox(height: 8),
+        const SizedBox(height: Space.s),
         Text(entry.summary.text),
-        const SizedBox(height: 12),
+        const SizedBox(height: Space.m),
         OutlinedButton(onPressed: () => widget.onOpenEntry(entry.id), child: const Text('Open entry')),
         TextButton(onPressed: () => setState(() => _selected = null), child: const Text('Close panel')),
       ],

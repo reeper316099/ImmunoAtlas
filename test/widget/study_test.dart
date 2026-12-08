@@ -24,6 +24,10 @@ Future<void> openStudy(WidgetTester tester, String tab) async {
   await press(tester, find.widgetWithText(ChoiceChip, tab));
 }
 
+/// The number on the "Reviews in total" card.
+Finder reviewsInTotal(String count) =>
+    find.descendant(of: find.byKey(const ValueKey('stat-reviews')), matching: find.text(count));
+
 /// Runs the tests.
 void main() {
   WidgetController.hitTestWarningShouldBeFatal = true;
@@ -72,10 +76,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Next review in 1 day.'), findsOneWidget);
     await press(tester, find.widgetWithText(ChoiceChip, 'Progress'));
-    expect(find.textContaining('Reviews in total: 1.'), findsOneWidget);
+    expect(reviewsInTotal('1'), findsOneWidget);
     await press(tester, find.text('Reset progress'));
     await press(tester, find.text('Erase'));
-    expect(find.textContaining('Reviews in total: 0.'), findsOneWidget);
+    expect(reviewsInTotal('0'), findsOneWidget);
   });
 
   testWidgets('a whole quiz can be answered and reaches a summary', (tester) async {

@@ -15,10 +15,10 @@ import '../about/about_page.dart';
 import '../diagrams/gallery_page.dart';
 import '../diagrams/viewer_page.dart';
 import '../encyclopedia/browse_page.dart';
-import '../encyclopedia/common.dart';
 import '../encyclopedia/entry_page.dart';
 import '../encyclopedia/glossary_page.dart';
 import '../encyclopedia/search_results.dart';
+import '../theme/components.dart';
 import '../theme/theme.dart';
 import '../study/study_page.dart';
 import '../topics/topic_pages.dart';
@@ -132,21 +132,18 @@ class _ShellState extends State<Shell> {
                   SizedBox(
                     width: MediaQuery.textScalerOf(context).scale(190).clamp(190, 300),
                     child: ListView(
-                      padding: const EdgeInsets.all(8),
-                      children: [
-                        for (final d in Destination.values)
-                          ListTile(
-                            title: Text(d.title),
-                            selected: d == _destination,
-                            selectedTileColor: tokensOf(context).surface2,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Tokens.radius)),
-                            onTap: () => _go(PlaceRoute(d)),
-                          ),
-                      ],
+                      padding: const EdgeInsets.symmetric(horizontal: Space.s, vertical: Space.m),
+                      children: [for (final d in Destination.values) _navItem(context, d)],
                     ),
                   ),
-                  const VerticalDivider(width: 1),
-                  Expanded(child: _page()),
+                  Expanded(
+                    // A new page fades in. Same route, same key: nothing restarts and no state is lost.
+                    child: Appear(
+                      key: ValueKey<Object>(_search.text.trim().isEmpty ? _history.current : 'search'),
+                      duration: Motion.panel,
+                      child: _page(),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -156,33 +153,85 @@ class _ShellState extends State<Shell> {
     ),
   );
 
+  /// One sidebar row.
+  Widget _navItem(BuildContext context, Destination d) {
+    final t = tokensOf(context);
+    final selected = d == _destination;
+    return FocusRing(
+      radius: Radii.pill,
+      child: Padding(
+        // Leaves a gap so the focus ring sits outside the filled pill.
+        padding: const EdgeInsets.all(Space.xs - 1),
+        child: ListTile(
+          leading: Icon(_navIcons[d], size: 20),
+          title: Text(d.title),
+          selected: selected,
+          selectedColor: t.onPrimary,
+          selectedTileColor: t.primary,
+          shape: const StadiumBorder(),
+          minTileHeight: 40,
+          minVerticalPadding: 0,
+          minLeadingWidth: 20,
+          horizontalTitleGap: Space.m,
+          contentPadding: const EdgeInsets.symmetric(horizontal: Space.l),
+          onTap: () => _go(PlaceRoute(d)),
+        ),
+      ),
+    );
+  }
+
+  static const Map<Destination, IconData> _navIcons = {
+    Destination.encyclopedia: Icons.menu_book_outlined,
+    Destination.topics: Icons.layers_outlined,
+    Destination.diagrams: Icons.schema_outlined,
+    Destination.walkthroughs: Icons.play_circle_outline,
+    Destination.study: Icons.style_outlined,
+    Destination.about: Icons.info_outline,
+  };
+
   /// Gradient bar with the name, history buttons, search and theme toggle.
   Widget _header(BuildContext context) {
-    final white = TextButton.styleFrom(foregroundColor: Colors.white, disabledForegroundColor: Colors.white54);
+    final white = ButtonStyle(
+      foregroundColor: WidgetStateProperty.resolveWith(
+        (s) => Tokens.onHeader.withValues(alpha: s.contains(WidgetState.disabled) ? 0.65 : 1),
+      ),
+      side: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.focused) ? const BorderSide(color: Tokens.onHeader, width: 3) : null,
+      ),
+    );
     final t = tokensOf(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    OutlineInputBorder pill(BorderSide side) =>
+        OutlineInputBorder(borderRadius: BorderRadius.circular(Radii.pill), borderSide: side);
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(gradient: LinearGradient(colors: Tokens.header)),
-      padding: const EdgeInsets.all(10),
+      padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 10),
       // A Wrap lets the controls flow onto a second line at large text sizes.
       child: Wrap(
-        spacing: 12,
-        runSpacing: 8,
+        spacing: Space.s,
+        runSpacing: Space.s,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          const Text(
-            'ImmunoAtlas',
-            style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+          const Padding(
+            padding: EdgeInsets.only(right: Space.l),
+            child: Text(
+              'ImmunoAtlas',
+              style: TextStyle(color: Tokens.onHeader, fontSize: 19, fontWeight: FontWeight.w800),
+            ),
           ),
-          TextButton(
+          TextButton.icon(
             style: white,
             onPressed: _history.canGoBack ? () => _move(_history.back) : null,
-            child: const Text('‹ Back'),
+            icon: const Icon(Icons.chevron_left, size: 20),
+            label: const Text('Back'),
           ),
-          TextButton(
+          TextButton.icon(
             style: white,
             onPressed: _history.canGoForward ? () => _move(_history.forward) : null,
-            child: const Text('Forward ›'),
+            icon: const Icon(Icons.chevron_right, size: 20),
+            iconAlignment: IconAlignment.end,
+            label: const Text('Forward'),
           ),
           SizedBox(
             width: 440,
@@ -192,18 +241,21 @@ class _ShellState extends State<Shell> {
               onChanged: (_) => setState(() {}),
               style: TextStyle(color: t.text),
               decoration: InputDecoration(
-                filled: true,
-                fillColor: t.surface,
                 isDense: true,
+                prefixIcon: Icon(Icons.search, size: 20, color: t.textMuted),
+                prefixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 36),
                 hintText: defaultTargetPlatform == TargetPlatform.macOS ? 'Search (Cmd+K)' : 'Search (Ctrl+K)',
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(Tokens.radius)),
+                border: pill(BorderSide.none),
+                enabledBorder: pill(BorderSide.none),
+                focusedBorder: pill(const BorderSide(color: Tokens.onHeader, width: 3)),
               ),
             ),
           ),
-          TextButton(
+          TextButton.icon(
             style: white,
             onPressed: widget.onToggleDark,
-            child: Text(Theme.of(context).brightness == Brightness.dark ? 'Light mode' : 'Dark mode'),
+            icon: Icon(dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined, size: 18),
+            label: Text(dark ? 'Light mode' : 'Dark mode'),
           ),
         ],
       ),
@@ -211,8 +263,9 @@ class _ShellState extends State<Shell> {
   }
 
   /// A heading and a message, for empty and not-yet-available states.
-  Widget _message(String title, String text) =>
-      ListView(padding: const EdgeInsets.all(24), children: [Heading(title, large: true), Text(text)]);
+  Widget _message(IconData icon, String title, String text) => SingleChildScrollView(
+    child: EmptyState(icon: icon, title: title, text: text),
+  );
 
   /// Chooses the page for the current route or search.
   Widget _page() {
@@ -220,6 +273,7 @@ class _ShellState extends State<Shell> {
     switch (widget.content) {
       case ContentFailed(:final details):
         return _message(
+          Icons.error_outline,
           'Content could not be loaded',
           kDebugMode ? details : 'ImmunoAtlas could not load its content. Please reinstall the app.',
         );
@@ -234,7 +288,7 @@ class _ShellState extends State<Shell> {
       case EntryRoute(:final entryId):
         final entry = bundle.entries.where((e) => e.id == entryId).firstOrNull;
         return entry == null
-            ? _message('Not found', 'That entry is not in this version.')
+            ? _message(Icons.search_off, 'Not found', 'That entry is not in this version.')
             // The key resets scroll position for each entry.
             : EntryPage(
                 key: ValueKey(entryId),
@@ -247,7 +301,7 @@ class _ShellState extends State<Shell> {
       case DiagramRoute(:final diagramId):
         final diagram = bundle.diagrams.where((d) => d.id == diagramId).firstOrNull;
         return diagram == null
-            ? _message('Not found', 'That diagram is not in this version.')
+            ? _message(Icons.search_off, 'Not found', 'That diagram is not in this version.')
             : DiagramViewerPage(
                 key: ValueKey(diagramId),
                 diagram: diagram,
@@ -258,7 +312,7 @@ class _ShellState extends State<Shell> {
       case TopicRoute(:final topicId):
         final topic = bundle.topics.where((t) => t.id == topicId).firstOrNull;
         return topic == null
-            ? _message('Not found', 'That topic is not in this version.')
+            ? _message(Icons.search_off, 'Not found', 'That topic is not in this version.')
             : TopicPage(
                 key: ValueKey(topicId),
                 topic: topic,
@@ -270,7 +324,7 @@ class _ShellState extends State<Shell> {
       case WalkthroughRoute(:final walkthroughId):
         final walkthrough = bundle.walkthroughs.where((w) => w.id == walkthroughId).firstOrNull;
         return walkthrough == null
-            ? _message('Not found', 'That walkthrough is not in this version.')
+            ? _message(Icons.search_off, 'Not found', 'That walkthrough is not in this version.')
             : WalkthroughPlayerPage(
                 key: ValueKey(walkthroughId),
                 walkthrough: walkthrough,

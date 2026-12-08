@@ -9,6 +9,7 @@ import '../../domain/models/topic.dart';
 import '../diagrams/painter.dart';
 import '../encyclopedia/common.dart';
 import '../encyclopedia/sources_panel.dart';
+import '../theme/components.dart';
 import '../theme/theme.dart';
 
 /// All topics in reading order.
@@ -21,13 +22,14 @@ class TopicListPage extends StatelessWidget {
   /// Builds one row per topic.
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(24),
+    padding: const EdgeInsets.all(Space.xxl),
     children: [
       const Heading('Topics', large: true),
+      if (topics.isEmpty)
+        const EmptyState(icon: Icons.layers_outlined, title: 'No topics yet', text: 'Topics appear here once added.'),
       for (final t in topics)
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: ListTile(title: Text(t.title), onTap: () => onOpen(t.id)),
+        ReadingColumn(
+          child: RowCard(icon: Icons.layers_outlined, title: Text(t.title), onTap: () => onOpen(t.id)),
         ),
     ],
   );
@@ -67,105 +69,97 @@ class TopicPage extends StatelessWidget {
       }),
     );
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Align(
-        alignment: Alignment.topLeft,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 760),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Heading(topic.title, large: true),
+      padding: const EdgeInsets.all(Space.xxl),
+      child: ReadingColumn(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Heading(topic.title, large: true),
+            const Notice(
+              label: 'Draft',
+              text: 'Written with AI help from the cited source and not yet checked by a person.',
+            ),
+            if (disease)
               const Notice(
-                label: 'Draft',
-                text: 'Written with AI help from the cited source and not yet checked by a person.',
+                label: 'Educational only',
+                text: 'This is not medical advice and cannot be used to diagnose or treat anything.',
               ),
-              if (disease)
-                const Notice(
-                  label: 'Educational only',
-                  text: 'This is not medical advice and cannot be used to diagnose or treat anything.',
-                ),
-              for (final b in topic.blocks)
-                ...switch (b.kind) {
-                  BlockKind.heading => [Heading(b.text)],
-                  BlockKind.facts => [
-                    for (final id in b.ids)
-                      if (facts[id] case (_, final f)?)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 6),
+            for (final b in topic.blocks)
+              ...switch (b.kind) {
+                BlockKind.heading => [Heading(b.text)],
+                BlockKind.facts => [
+                  for (final id in b.ids)
+                    if (facts[id] case (_, final f)?)
+                      Panel(
+                        children: [
+                          Text(f.statement),
+                          if (f.simplified) Notice(label: 'Simplified', text: f.note ?? ''),
+                          if (f.differs case final differs?) Notice(label: 'Sources differ', text: differs),
+                          const SizedBox(height: Space.s),
+                          Wrap(
+                            spacing: Space.s,
+                            runSpacing: Space.s,
+                            children: [
+                              for (final key in f.citations)
+                                if (citations[key] case final c?)
+                                  ActionChip(
+                                    avatar: const Icon(Icons.menu_book_outlined, size: 18),
+                                    label: Text('Source: ${c.locator}'),
+                                    onPressed: () => showSources(context, [c], openLink),
+                                  ),
+                            ],
+                          ),
+                        ],
+                      ),
+                ],
+                BlockKind.diagram => [
+                  for (final id in b.ids)
+                    if (diagrams[id] case final d?)
+                      LiftCard(
+                        onTap: () => onOpenDiagram(d.id),
+                        child: Padding(
+                          padding: const EdgeInsets.all(Space.m),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(f.statement),
-                              if (f.simplified) Notice(label: 'Simplified', text: f.note ?? ''),
-                              if (f.differs case final differs?) Notice(label: 'Sources differ', text: differs),
-                              Wrap(
-                                spacing: 6,
-                                children: [
-                                  for (final key in f.citations)
-                                    if (citations[key] case final c?)
-                                      TextButton(
-                                        onPressed: () => showSources(context, [c], openLink),
-                                        child: Text('Source: ${c.locator}'),
-                                      ),
-                                ],
+                              Semantics(
+                                label: d.description,
+                                image: true,
+                                child: AspectRatio(
+                                  aspectRatio: d.width / d.height,
+                                  child: CustomPaint(
+                                    painter: DiagramPainter(
+                                      diagram: d,
+                                      tokens: tokensOf(context),
+                                      hidden: const {},
+                                      progress: d.steps.length.toDouble(),
+                                      textScaler: MediaQuery.textScalerOf(context),
+                                      fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily,
+                                    ),
+                                  ),
+                                ),
                               ),
+                              const SizedBox(height: Space.s),
+                              Text('Open diagram: ${d.title}'),
+                              Notice(label: 'Simplified', text: d.simplified),
                             ],
                           ),
                         ),
-                  ],
-                  BlockKind.diagram => [
-                    for (final id in b.ids)
-                      if (diagrams[id] case final d?)
-                        Card(
-                          clipBehavior: Clip.antiAlias,
-                          child: InkWell(
-                            onTap: () => onOpenDiagram(d.id),
-                            child: Padding(
-                              padding: const EdgeInsets.all(12),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Semantics(
-                                    label: d.description,
-                                    image: true,
-                                    child: AspectRatio(
-                                      aspectRatio: d.width / d.height,
-                                      child: CustomPaint(
-                                        painter: DiagramPainter(
-                                          diagram: d,
-                                          tokens: tokensOf(context),
-                                          hidden: const {},
-                                          progress: d.steps.length.toDouble(),
-                                          textScaler: MediaQuery.textScalerOf(context),
-                                          fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text('Open diagram: ${d.title}'),
-                                  Notice(label: 'Simplified', text: d.simplified),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                  ],
-                  BlockKind.entries => [
-                    const Heading('Related entries'),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final id in b.ids)
-                          if (entries[id] case final e?) ActionChip(label: Text(e.title), onPressed: () => onOpen(id)),
-                      ],
-                    ),
-                  ],
-                },
-            ],
-          ),
+                      ),
+                ],
+                BlockKind.entries => [
+                  const Heading('Related entries'),
+                  Wrap(
+                    spacing: Space.s,
+                    runSpacing: Space.s,
+                    children: [
+                      for (final id in b.ids)
+                        if (entries[id] case final e?) ActionChip(label: Text(e.title), onPressed: () => onOpen(id)),
+                    ],
+                  ),
+                ],
+              },
+          ],
         ),
       ),
     );

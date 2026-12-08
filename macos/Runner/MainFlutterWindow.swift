@@ -39,6 +39,25 @@ class MainFlutterWindow: NSWindow {
       }
     }
 
+    // Flutter's macOS engine does not report "Reduce motion", so the app asks for it here and is
+    // told when it changes. See lib/ui/theme/motion_preference.dart.
+    let motionChannel = FlutterMethodChannel(
+      name: "immunoatlas/motion", binaryMessenger: flutterViewController.engine.binaryMessenger)
+    motionChannel.setMethodCallHandler { call, result in
+      guard call.method == "get" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      result(NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
+    }
+    // The window lives as long as the app, so the observer is never removed.
+    NSWorkspace.shared.notificationCenter.addObserver(
+      forName: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification, object: nil, queue: .main
+    ) { _ in
+      motionChannel.invokeMethod(
+        "changed", arguments: NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
+    }
+
     super.awakeFromNib()
   }
 }

@@ -161,7 +161,7 @@ class _GalleryAppState extends State<GalleryApp> {
           SizedBox(
             width: 380,
             child: RowCard(
-              icon: Icons.topic_outlined,
+              icon: Icons.layers_outlined,
               title: const Text('Row that opens something'),
               subtitle: const Text('With a second line'),
               onTap: () {},

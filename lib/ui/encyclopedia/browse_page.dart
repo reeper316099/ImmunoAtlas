@@ -159,9 +159,8 @@ class _BrowsePageState extends State<BrowsePage> {
           )
         else
           for (final e in shown)
-            FocusRing(
-              radius: Radii.medium,
-              child: ListTile(title: Text(e.title), subtitle: Text(e.oneLine.text), onTap: () => widget.onOpen(e.id)),
+            ReadingColumn(
+              child: RowCard(title: Text(e.title), subtitle: Text(e.oneLine.text), onTap: () => widget.onOpen(e.id)),
             ),
       ],
     );

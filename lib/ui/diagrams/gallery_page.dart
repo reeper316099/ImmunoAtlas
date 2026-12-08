@@ -22,7 +22,12 @@ class DiagramGalleryPage extends StatelessWidget {
     padding: const EdgeInsets.all(Space.xxl),
     children: [
       const Heading('Diagrams', large: true),
-      if (diagrams.isEmpty) const Text('No diagrams yet.'),
+      if (diagrams.isEmpty)
+        const EmptyState(
+          icon: Icons.schema_outlined,
+          title: 'No diagrams yet',
+          text: 'Diagrams appear here once added.',
+        ),
       Wrap(
         spacing: Space.m,
         runSpacing: Space.m,

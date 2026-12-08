@@ -25,9 +25,11 @@ class TopicListPage extends StatelessWidget {
     padding: const EdgeInsets.all(Space.xxl),
     children: [
       const Heading('Topics', large: true),
+      if (topics.isEmpty)
+        const EmptyState(icon: Icons.layers_outlined, title: 'No topics yet', text: 'Topics appear here once added.'),
       for (final t in topics)
         ReadingColumn(
-          child: RowCard(icon: Icons.topic_outlined, title: Text(t.title), onTap: () => onOpen(t.id)),
+          child: RowCard(icon: Icons.layers_outlined, title: Text(t.title), onTap: () => onOpen(t.id)),
         ),
     ],
   );

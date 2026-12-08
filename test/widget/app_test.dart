@@ -58,6 +58,11 @@ void main() {
     expect(find.text('Search results'), findsOneWidget);
     expect(find.text('Molecules'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('another name for this entry')), findsOneWidget);
+    // The explanation also opens from its button, without opening the entry.
+    await tester.tap(find.text('Why?').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('another name for this entry'), findsOneWidget);
+    expect(find.text('Search results'), findsOneWidget);
     await searchFor(tester, 'qqqqqq');
     expect(find.textContaining('No results for "qqqqqq"'), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);

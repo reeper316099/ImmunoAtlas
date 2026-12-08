@@ -83,20 +83,7 @@ class SearchResults extends StatelessWidget {
                 subtitle: Text.rich(
                   TextSpan(children: highlight(hit.entry.oneLine.text, hit.matches.keys.toSet(), marked)),
                 ),
-                trailing: Tooltip(
-                  message: explain(hit),
-                  triggerMode: TooltipTriggerMode.tap,
-                  child: Semantics(
-                    label: 'Why this result: ${explain(hit)}',
-                    child: Padding(
-                      padding: const EdgeInsets.all(Space.s),
-                      child: Text(
-                        'Why?',
-                        style: TextStyle(color: t.primary, fontWeight: FontWeight.w600),
-                      ),
-                    ),
-                  ),
-                ),
+                trailing: _Why(explain(hit)),
                 onTap: () => onOpen(hit.entry.id),
               ),
             ),
@@ -104,4 +91,32 @@ class SearchResults extends StatelessWidget {
       ],
     );
   }
+}
+
+/// "Why this result?". A button, so the explanation can be opened by keyboard as well as by pointer.
+class _Why extends StatefulWidget {
+  const _Why(this.reason);
+
+  final String reason;
+
+  /// Creates the state.
+  @override
+  State<_Why> createState() => _WhyState();
+}
+
+/// Holds the handle that opens the tooltip.
+class _WhyState extends State<_Why> {
+  final GlobalKey<TooltipState> _tooltip = GlobalKey();
+
+  /// Builds the button; hovering still shows the tooltip too.
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    key: _tooltip,
+    message: widget.reason,
+    triggerMode: TooltipTriggerMode.manual,
+    child: TextButton(
+      onPressed: () => _tooltip.currentState?.ensureTooltipVisible(),
+      child: Text('Why?', semanticsLabel: 'Why this result: ${widget.reason}'),
+    ),
+  );
 }

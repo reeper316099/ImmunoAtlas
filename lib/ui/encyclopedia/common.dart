@@ -51,7 +51,7 @@ class Heading extends StatelessWidget {
     return Semantics(
       header: true,
       child: Padding(
-        padding: EdgeInsets.only(top: large ? 0 : 20, bottom: Space.s),
+        padding: EdgeInsets.only(top: large ? 0 : Space.xl, bottom: Space.s),
         child: Text(text, style: large ? styles.headlineMedium : styles.titleLarge),
       ),
     );
@@ -125,7 +125,7 @@ class EntryCard extends StatelessWidget {
     return LiftCard(
       onTap: onOpen,
       child: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(Space.l),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,

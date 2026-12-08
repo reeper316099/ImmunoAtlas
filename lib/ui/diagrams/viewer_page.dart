@@ -173,7 +173,8 @@ class _DiagramViewerPageState extends State<DiagramViewerPage> {
               if (facts[id] case final f?) Text('• ${f.statement}'),
           ],
           const SizedBox(height: Space.m),
-          _canvas(context),
+          // On a very large window the whole drawing still fits on screen.
+          ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1200), child: _canvas(context)),
           const Heading('Legend'),
           Panel(children: [for (final line in d.legend) Text('• $line')]),
           const SizedBox(height: Space.s),

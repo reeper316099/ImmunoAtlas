@@ -87,14 +87,17 @@ class _QuizViewState extends State<QuizView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label),
-        DropdownButton<String>(
-          key: ValueKey('pick-$key'),
-          isExpanded: true,
-          itemHeight: null,
-          value: _pairs[key],
-          hint: const Text('Choose'),
-          items: [for (final c in _choices) DropdownMenuItem(value: c, child: Text(c))],
-          onChanged: _grade != null ? null : (v) => setState(() => v == null ? _pairs.remove(key) : _pairs[key] = v),
+        FocusRing(
+          radius: Radii.small,
+          child: DropdownButton<String>(
+            key: ValueKey('pick-$key'),
+            isExpanded: true,
+            itemHeight: null,
+            value: _pairs[key],
+            hint: const Text('Choose'),
+            items: [for (final c in _choices) DropdownMenuItem(value: c, child: Text(c))],
+            onChanged: _grade != null ? null : (v) => setState(() => v == null ? _pairs.remove(key) : _pairs[key] = v),
+          ),
         ),
       ],
     ),
@@ -129,7 +132,12 @@ class _QuizViewState extends State<QuizView> {
                     Positioned(
                       left: rectOf(e).center.dx * scale - 12,
                       top: rectOf(e).center.dy * scale - 12,
-                      child: CircleAvatar(radius: 12, child: Text('${i + 1}')),
+                      child: CircleAvatar(
+                        radius: 12,
+                        backgroundColor: tokensOf(context).primary,
+                        foregroundColor: tokensOf(context).onPrimary,
+                        child: Text('${i + 1}'),
+                      ),
                     ),
               ],
             );

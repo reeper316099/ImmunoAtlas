@@ -96,7 +96,7 @@ class DashboardView extends StatelessWidget {
               children: [
                 Text(d.title, style: styles.titleMedium),
                 Text(
-                  '${s.mastered} of ${s.total} mastered, ${s.seen} seen, ${s.reviews} reviews',
+                  '${s.mastered} of ${s.total} mastered, ${s.seen} seen, ${s.reviews} ${s.reviews == 1 ? 'review' : 'reviews'}',
                   style: styles.bodySmall?.copyWith(fontFeatures: tabular),
                 ),
                 const SizedBox(height: Space.s),
@@ -112,7 +112,12 @@ class DashboardView extends StatelessWidget {
             ),
           const Heading('Weak areas'),
           if (weak.isEmpty) const Text('Nothing rated Again or Hard yet.'),
-          for (final (d, s) in weak.take(3)) Text('${d.title}: ${s.hard} of ${s.reviews} reviews were Again or Hard'),
+          for (final (d, s) in weak.take(3))
+            Text(
+              s.reviews == 1
+                  ? '${d.title}: the only review was Again or Hard'
+                  : '${d.title}: ${s.hard} of ${s.reviews} reviews were Again or Hard',
+            ),
           const SizedBox(height: Space.l),
           OutlinedButton(
             style: dangerOutlined(tokensOf(context)),

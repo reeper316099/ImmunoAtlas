@@ -2,6 +2,8 @@
 /// card, segmented control, badge, empty state, entrance motion and destructive button styles. See lib/dev/component_gallery.dart.
 library;
 
+import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'theme.dart';
@@ -171,6 +173,89 @@ class RowCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A ring around a whole area that takes keys itself, such as flashcard review. It shows only while
+/// [node] itself has focus and the last thing used was the keyboard, so mouse users never see it.
+class KeyAreaRing extends StatefulWidget {
+  const KeyAreaRing({super.key, required this.node, required this.child});
+
+  final FocusNode node;
+  final Widget child;
+
+  /// Creates the state.
+  @override
+  State<KeyAreaRing> createState() => _KeyAreaRingState();
+}
+
+/// Watches focus, keys and clicks without handling any of them.
+class _KeyAreaRingState extends State<KeyAreaRing> {
+  bool _keyboard = false;
+
+  /// Starts watching.
+  @override
+  void initState() {
+    super.initState();
+    widget.node.addListener(_refresh);
+    HardwareKeyboard.instance.addHandler(_onKey);
+    GestureBinding.instance.pointerRouter.addGlobalRoute(_onPointer);
+  }
+
+  /// Stops watching.
+  @override
+  void dispose() {
+    widget.node.removeListener(_refresh);
+    HardwareKeyboard.instance.removeHandler(_onKey);
+    GestureBinding.instance.pointerRouter.removeGlobalRoute(_onPointer);
+    super.dispose();
+  }
+
+  /// Redraws.
+  void _refresh() {
+    if (mounted) setState(() {});
+  }
+
+  /// Notes that the keyboard is in use, and leaves the key for others.
+  bool _onKey(KeyEvent event) {
+    if (!_keyboard) {
+      _keyboard = true;
+      _refresh();
+    }
+    return false;
+  }
+
+  /// Notes that the pointer is in use.
+  void _onPointer(PointerEvent event) {
+    if (_keyboard && event is PointerDownEvent) {
+      _keyboard = false;
+      _refresh();
+    }
+  }
+
+  /// Builds the child with the ring just outside it, so nothing moves.
+  @override
+  Widget build(BuildContext context) => Stack(
+    clipBehavior: Clip.none,
+    fit: StackFit.passthrough,
+    children: [
+      widget.child,
+      if (_keyboard && widget.node.hasPrimaryFocus)
+        Positioned(
+          left: -Space.s,
+          top: -Space.s,
+          right: -Space.s,
+          bottom: -Space.s,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border.all(color: tokensOf(context).accent, width: 3),
+                borderRadius: BorderRadius.circular(Radii.large),
+              ),
+            ),
+          ),
+        ),
+    ],
+  );
 }
 
 /// A whole-card button that rises a little under the pointer.

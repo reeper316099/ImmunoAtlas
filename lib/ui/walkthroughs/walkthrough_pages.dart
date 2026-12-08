@@ -28,6 +28,12 @@ class WalkthroughListPage extends StatelessWidget {
     padding: const EdgeInsets.all(Space.xxl),
     children: [
       const Heading('Walkthroughs', large: true),
+      if (walkthroughs.isEmpty)
+        const EmptyState(
+          icon: Icons.play_circle_outline,
+          title: 'No walkthroughs yet',
+          text: 'Walkthroughs appear here once added.',
+        ),
       for (final w in walkthroughs)
         ReadingColumn(
           child: RowCard(

@@ -17,21 +17,28 @@ Pictures and audits use the shipped demo content, with no personal data.
 | Colours from tokens only | PASS | No colour literals outside `lib/ui/theme/tokens.dart` |
 | Motion cost | PASS | Profile build: 5 of about 990 frames over 16.7 ms, the same with and without motion |
 | App size | PASS | Release app 47,856 KB before, 48,044 KB after (+0.4%) |
-| Startup time | **OPEN** | See below |
+| Startup time | PASS | Same as before within the spread; see below |
+| macOS integration test | PASS, one unexplained hang | `flutter test integration_test -d macos` on 2b3cbbe; see below |
 | No new packages | PASS | `pubspec.lock` has no added dependency |
 
-## Startup time (open)
+## Startup time
 
-Time to first frame, profile build, `flutter run --trace-startup`:
+Time to first frame, profile builds, `flutter run --trace-startup --use-application-binary`, both
+apps in sibling folders, run alternately, one copy at a time.
 
-| Build | Runs (ms) |
-|---|---|
-| Before the glow-up (adc71cb) | 202, 131, 219, 210, 206, 116 |
-| After (7e6642b) | 408, 377, 418, 392 |
+| Build | Runs 1 to 4 (ms) | Median |
+|---|---|---|
+| Before the glow-up (adc71cb) | 260, 142, 113, 147 | 145 |
+| After (2b3cbbe) | 191, 142, 141, 133 | 141 |
 
-The new build looks about 0.2 s slower. The cause is not known and the comparison was stopped early.
-The two builds also ran from different folders and one after the other, so part of the gap may come
-from the method. It needs alternating runs from matching folders before it is called a regression.
+An earlier comparison suggested the new build was about 0.2 s slower. It ran each version as one block
+from a different folder, and the result did not repeat with this method. Four runs each is a small sample.
+
+## Integration test
+
+The first run on 2b3cbbe stopped partway through the main journey and was killed after ten minutes. The
+cause is not known. The same steps passed in a headless replay, and an unchanged rerun passed in 17 s.
+Both real runs printed "Failed to foreground app", so a hidden test window is a guess, not a finding.
 
 ## Fixed during this pass
 

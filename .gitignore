@@ -56,3 +56,6 @@ __pycache__/
 
 # Installers built by scripts/package_*.sh
 /dist/
+
+# Design mockups, not part of the app
+/scratch/

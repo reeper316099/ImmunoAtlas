@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/models/entry.dart';
 import 'common.dart';
 import 'lineage_view.dart';
+import '../theme/theme.dart';
 
 /// Filter choices kept while the user moves around.
 class BrowseFilters {
@@ -50,12 +51,12 @@ class _BrowsePageState extends State<BrowsePage> {
     final shown = ofType.where((e) => f.tag == null || e.tags.contains(f.tag)).toList();
     final lineage = f.lineage && f.type == EntryType.cell;
     return ListView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(Space.xxl),
       children: [
         const Heading('Encyclopedia', large: true),
         Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: Space.s,
+          runSpacing: Space.s,
           children: [
             for (final t in EntryType.values)
               _chip(typeName(t), f.type == t, () {
@@ -64,10 +65,10 @@ class _BrowsePageState extends State<BrowsePage> {
               }),
           ],
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: Space.s),
         Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: Space.s,
+          runSpacing: Space.s,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             OutlinedButton(onPressed: widget.onGlossary, child: const Text('Glossary')),
@@ -83,32 +84,32 @@ class _BrowsePageState extends State<BrowsePage> {
           ],
         ),
         if (!lineage && tags.isNotEmpty) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: Space.s),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: Space.s,
+            runSpacing: Space.s,
             children: [
               _chip('All tags', f.tag == null, () => f.tag = null),
               for (final tag in tags) _chip(tag, f.tag == tag, () => f.tag = tag),
             ],
           ),
         ],
-        const SizedBox(height: 16),
+        const SizedBox(height: Space.l),
         if (lineage)
           LineageView(cells: ofType, onOpen: widget.onOpen)
         else if (shown.isEmpty)
           const Text('No entries in this category yet.')
         else ...[
           Text('${shown.length} ${shown.length == 1 ? 'entry' : 'entries'}'),
-          const SizedBox(height: 8),
+          const SizedBox(height: Space.s),
           if (f.grid)
             LayoutBuilder(
               builder: (context, box) {
                 final columns = (box.maxWidth / 300).floor().clamp(1, 4);
                 final width = (box.maxWidth - (columns - 1) * 8) / columns;
                 return Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                  spacing: Space.s,
+                  runSpacing: Space.s,
                   children: [
                     for (final e in shown)
                       SizedBox(

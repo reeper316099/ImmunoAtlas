@@ -44,7 +44,7 @@ class EntryPage extends StatelessWidget {
 
     return SelectionArea(
       child: ListView(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(Space.xxl),
         children: [
           Align(
             alignment: Alignment.topLeft,
@@ -61,9 +61,9 @@ class EntryPage extends StatelessWidget {
                     ].join(' · '),
                     style: styles.bodySmall,
                   ),
-                  const SizedBox(height: 8),
-                  Text(entry.oneLine.text, style: styles.titleMedium),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: Space.s),
+                  Text(entry.oneLine.text, style: styles.bodyLarge?.copyWith(fontSize: 18)),
+                  const SizedBox(height: Space.s),
                   if (entry.status == EntryStatus.draft)
                     const Notice(
                       label: 'Draft',
@@ -76,7 +76,7 @@ class EntryPage extends StatelessWidget {
                       label: 'Educational only',
                       text: 'This is not medical advice and cannot be used to diagnose or treat anything.',
                     ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: Space.s),
                   Text(entry.summary.text, style: styles.bodyLarge),
                   for (final s in entry.sections) ...[Heading(s.heading), Text(s.body.text)],
                   const Heading('Facts and sources'),
@@ -110,8 +110,8 @@ class EntryPage extends StatelessWidget {
                   if (relations.isNotEmpty) ...[
                     const Heading('Connections'),
                     Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
+                      spacing: Space.s,
+                      runSpacing: Space.s,
                       children: [
                         for (final (label, id) in relations)
                           if (byId[id] case final other?)
@@ -124,8 +124,8 @@ class EntryPage extends StatelessWidget {
                   if (diagrams.isNotEmpty) ...[
                     const Heading('Diagrams'),
                     Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
+                      spacing: Space.s,
+                      runSpacing: Space.s,
                       children: [
                         for (final d in diagrams)
                           SelectionContainer.disabled(
@@ -137,7 +137,7 @@ class EntryPage extends StatelessWidget {
                   if (term != null && definition != null) ...[
                     const Heading('Cell Ontology definition (quoted)'),
                     Container(
-                      padding: const EdgeInsets.only(left: 12),
+                      padding: const EdgeInsets.only(left: Space.m),
                       decoration: BoxDecoration(
                         border: Border(left: BorderSide(color: tokensOf(context).secondary, width: 4)),
                       ),

@@ -11,13 +11,12 @@ import '../theme/theme.dart';
 
 /// Turns a colour role into a colour for the current theme.
 Color roleColor(ColorRole role, Tokens t) {
-  final dark = t.bg.computeLuminance() < 0.2;
   return switch (role) {
     ColorRole.surface => t.surface,
     ColorRole.primary => t.primary,
-    ColorRole.primarySoft => dark ? const Color(0xFF262A5E) : const Color(0xFFE0E7FF),
+    ColorRole.primarySoft => t.primarySoft,
     ColorRole.secondary => t.secondary,
-    ColorRole.secondarySoft => dark ? const Color(0xFF10403C) : const Color(0xFFCCFBF1),
+    ColorRole.secondarySoft => t.secondarySoft,
     ColorRole.accent => t.accent,
     ColorRole.accentSoft => t.accentFill,
     ColorRole.ink => t.text,

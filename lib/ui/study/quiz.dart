@@ -80,9 +80,9 @@ class _QuizViewState extends State<QuizView> {
 
   /// A labelled drop-down for matching and labelling.
   Widget _picker(String key, String label) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 4),
+    padding: const EdgeInsets.symmetric(vertical: Space.xs),
     child: Wrap(
-      spacing: 12,
+      spacing: Space.m,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(label),
@@ -143,7 +143,7 @@ class _QuizViewState extends State<QuizView> {
       child: const Text('Check answer'),
     );
     Widget option(String text, Answer answer) => Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: Space.s),
       child: OutlinedButton(onPressed: _grade == null ? () => _answer(answer) : null, child: Text(text)),
     );
     switch (q.body) {
@@ -182,8 +182,8 @@ class _QuizViewState extends State<QuizView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: Space.s,
+          runSpacing: Space.s,
           children: [
             for (final d in widget.decks)
               OutlinedButton(
@@ -192,7 +192,7 @@ class _QuizViewState extends State<QuizView> {
               ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: Space.l),
         if (_questions.isEmpty)
           const Text('Choose a topic. Quiz results are not saved.')
         else if (done) ...[
@@ -213,14 +213,14 @@ class _QuizViewState extends State<QuizView> {
               ),
             ),
             Wrap(
-              spacing: 8,
+              spacing: Space.s,
               children: [
                 for (final id in _questions[_at].entryIds)
                   if (entries[id] case final e?)
                     ActionChip(label: Text(e.title), onPressed: () => widget.onOpenEntry(e.id)),
               ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: Space.s),
             FilledButton(
               onPressed: () => setState(() {
                 _at++;

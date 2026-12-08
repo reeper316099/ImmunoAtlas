@@ -16,6 +16,7 @@ import '../encyclopedia/common.dart';
 import 'dashboard.dart';
 import 'flashcards.dart';
 import 'quiz.dart';
+import '../theme/theme.dart';
 
 enum StudyTab {
   flashcards('Flashcards'),
@@ -69,20 +70,20 @@ class _StudyPageState extends State<StudyPage> {
     final decks = decksOf(widget.bundle);
     final today = dayNumber(DateTime.now());
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(Space.xxl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Heading('Study', large: true),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: Space.s,
+            runSpacing: Space.s,
             children: [
               for (final t in StudyTab.values)
                 ChoiceChip(label: Text(t.title), selected: _tab == t, onSelected: (_) => setState(() => _tab = t)),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: Space.l),
           switch (_tab) {
             StudyTab.flashcards => FlashcardsView(
               decks: decks,
@@ -111,7 +112,7 @@ class _StudyPageState extends State<StudyPage> {
                 const Heading('Study sheets (PDF)'),
                 for (final t in widget.bundle.topics)
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
+                    padding: const EdgeInsets.only(bottom: Space.s),
                     child: OutlinedButton(
                       onPressed: () {
                         final family = Theme.of(context).textTheme.bodyMedium?.fontFamily;

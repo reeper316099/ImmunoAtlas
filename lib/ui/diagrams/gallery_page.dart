@@ -18,13 +18,13 @@ class DiagramGalleryPage extends StatelessWidget {
   /// Builds one card per diagram.
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(24),
+    padding: const EdgeInsets.all(Space.xxl),
     children: [
       const Heading('Diagrams', large: true),
       if (diagrams.isEmpty) const Text('No diagrams yet.'),
       Wrap(
-        spacing: 12,
-        runSpacing: 12,
+        spacing: Space.m,
+        runSpacing: Space.m,
         children: [
           for (final d in diagrams)
             SizedBox(
@@ -34,7 +34,7 @@ class DiagramGalleryPage extends StatelessWidget {
                 child: InkWell(
                   onTap: () => onOpen(d.id),
                   child: Padding(
-                    padding: const EdgeInsets.all(12),
+                    padding: const EdgeInsets.all(Space.m),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -53,7 +53,7 @@ class DiagramGalleryPage extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: Space.s),
                         Text(d.title, style: Theme.of(context).textTheme.titleMedium),
                       ],
                     ),

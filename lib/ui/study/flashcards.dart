@@ -10,6 +10,7 @@ import '../../domain/progress/progress.dart';
 import '../../domain/srs/scheduler.dart';
 import '../../domain/study/study.dart';
 import '../encyclopedia/sources_panel.dart';
+import '../theme/theme.dart';
 
 /// Picks a deck, then runs through its queue.
 class FlashcardsView extends StatefulWidget {
@@ -119,8 +120,8 @@ class _FlashcardsViewState extends State<FlashcardsView> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Wrap(
-              spacing: 8,
-              runSpacing: 8,
+              spacing: Space.s,
+              runSpacing: Space.s,
               children: [
                 for (final d in widget.decks)
                   OutlinedButton(
@@ -129,7 +130,7 @@ class _FlashcardsViewState extends State<FlashcardsView> {
                   ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: Space.l),
             if (_last case final last?) Semantics(liveRegion: true, child: Text(last)),
             if (queue == null)
               const Text('Choose a deck. Press F to flip, then 1 to 4 to rate.')
@@ -140,7 +141,7 @@ class _FlashcardsViewState extends State<FlashcardsView> {
               Card(
                 child: Container(
                   width: 640,
-                  padding: const EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(Space.xxl),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -158,8 +159,8 @@ class _FlashcardsViewState extends State<FlashcardsView> {
                 FilledButton(onPressed: _flip, child: const Text('Show answer (F)'))
               else
                 Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                  spacing: Space.s,
+                  runSpacing: Space.s,
                   children: [
                     for (final (i, r) in Rating.values.indexed)
                       OutlinedButton(

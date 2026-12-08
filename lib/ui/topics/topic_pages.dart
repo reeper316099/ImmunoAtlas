@@ -21,7 +21,7 @@ class TopicListPage extends StatelessWidget {
   /// Builds one row per topic.
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(24),
+    padding: const EdgeInsets.all(Space.xxl),
     children: [
       const Heading('Topics', large: true),
       for (final t in topics)
@@ -67,7 +67,7 @@ class TopicPage extends StatelessWidget {
       }),
     );
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(Space.xxl),
       child: Align(
         alignment: Alignment.topLeft,
         child: ConstrainedBox(
@@ -122,7 +122,7 @@ class TopicPage extends StatelessWidget {
                           child: InkWell(
                             onTap: () => onOpenDiagram(d.id),
                             child: Padding(
-                              padding: const EdgeInsets.all(12),
+                              padding: const EdgeInsets.all(Space.m),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -143,7 +143,7 @@ class TopicPage extends StatelessWidget {
                                       ),
                                     ),
                                   ),
-                                  const SizedBox(height: 8),
+                                  const SizedBox(height: Space.s),
                                   Text('Open diagram: ${d.title}'),
                                   Notice(label: 'Simplified', text: d.simplified),
                                 ],
@@ -155,8 +155,8 @@ class TopicPage extends StatelessWidget {
                   BlockKind.entries => [
                     const Heading('Related entries'),
                     Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
+                      spacing: Space.s,
+                      runSpacing: Space.s,
                       children: [
                         for (final id in b.ids)
                           if (entries[id] case final e?) ActionChip(label: Text(e.title), onPressed: () => onOpen(id)),

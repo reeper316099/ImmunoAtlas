@@ -51,7 +51,7 @@ class LineageView extends StatelessWidget {
               'Only the links our current source states are drawn. Intermediate progenitor stages are left out, '
               'and cells whose origin it does not describe are not shown.',
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: Space.m),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: SizedBox(
@@ -79,7 +79,7 @@ class LineageView extends StatelessWidget {
                     child: OutlinedButton(
                       style: OutlinedButton.styleFrom(
                         backgroundColor: t.surface,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Tokens.radius)),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.large)),
                         padding: const EdgeInsets.all(6),
                       ),
                       onPressed: () => onOpen(n.id),
@@ -96,17 +96,17 @@ class LineageView extends StatelessWidget {
           children: [
             const TableRow(
               children: [
-                Padding(padding: EdgeInsets.all(8), child: Text('Cell')),
-                Padding(padding: EdgeInsets.all(8), child: Text('Derives from')),
+                Padding(padding: EdgeInsets.all(Space.s), child: Text('Cell')),
+                Padding(padding: EdgeInsets.all(Space.s), child: Text('Derives from')),
               ],
             ),
             for (final MapEntry(key: id, value: ps) in parents.entries)
               if (ps.isNotEmpty)
                 TableRow(
                   children: [
-                    Padding(padding: const EdgeInsets.all(8), child: Text(byId[id]?.title ?? id)),
+                    Padding(padding: const EdgeInsets.all(Space.s), child: Text(byId[id]?.title ?? id)),
                     Padding(
-                      padding: const EdgeInsets.all(8),
+                      padding: const EdgeInsets.all(Space.s),
                       child: Text([for (final p in ps) byId[p]?.title ?? p].join(', ')),
                     ),
                   ],

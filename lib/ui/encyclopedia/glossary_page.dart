@@ -7,6 +7,7 @@ import '../../domain/glossary.dart';
 import '../../domain/models/entry.dart';
 import '../../domain/search/tokenizer.dart';
 import 'common.dart';
+import '../theme/theme.dart';
 
 /// The glossary page.
 class GlossaryPage extends StatelessWidget {
@@ -21,7 +22,7 @@ class GlossaryPage extends StatelessWidget {
     final terms = buildGlossary(entries);
     String letter(String term) => fold(term).substring(0, 1).toUpperCase();
     return ListView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(Space.xxl),
       children: [
         const Heading('Glossary', large: true),
         if (terms.isEmpty) const Text('No terms yet.'),

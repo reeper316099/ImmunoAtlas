@@ -132,14 +132,14 @@ class _ShellState extends State<Shell> {
                   SizedBox(
                     width: MediaQuery.textScalerOf(context).scale(190).clamp(190, 300),
                     child: ListView(
-                      padding: const EdgeInsets.all(8),
+                      padding: const EdgeInsets.all(Space.s),
                       children: [
                         for (final d in Destination.values)
                           ListTile(
                             title: Text(d.title),
                             selected: d == _destination,
                             selectedTileColor: tokensOf(context).surface2,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Tokens.radius)),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.large)),
                             onTap: () => _go(PlaceRoute(d)),
                           ),
                       ],
@@ -158,7 +158,14 @@ class _ShellState extends State<Shell> {
 
   /// Gradient bar with the name, history buttons, search and theme toggle.
   Widget _header(BuildContext context) {
-    final white = TextButton.styleFrom(foregroundColor: Colors.white, disabledForegroundColor: Colors.white54);
+    final white = ButtonStyle(
+      foregroundColor: WidgetStateProperty.resolveWith(
+        (s) => Tokens.onHeader.withValues(alpha: s.contains(WidgetState.disabled) ? 0.65 : 1),
+      ),
+      side: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.focused) ? const BorderSide(color: Tokens.onHeader, width: 3) : null,
+      ),
+    );
     final t = tokensOf(context);
     return Container(
       width: double.infinity,
@@ -166,13 +173,13 @@ class _ShellState extends State<Shell> {
       padding: const EdgeInsets.all(10),
       // A Wrap lets the controls flow onto a second line at large text sizes.
       child: Wrap(
-        spacing: 12,
-        runSpacing: 8,
+        spacing: Space.m,
+        runSpacing: Space.s,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           const Text(
             'ImmunoAtlas',
-            style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+            style: TextStyle(color: Tokens.onHeader, fontSize: 20, fontWeight: FontWeight.bold),
           ),
           TextButton(
             style: white,
@@ -192,11 +199,12 @@ class _ShellState extends State<Shell> {
               onChanged: (_) => setState(() {}),
               style: TextStyle(color: t.text),
               decoration: InputDecoration(
-                filled: true,
-                fillColor: t.surface,
                 isDense: true,
                 hintText: defaultTargetPlatform == TargetPlatform.macOS ? 'Search (Cmd+K)' : 'Search (Ctrl+K)',
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(Tokens.radius)),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(Radii.medium),
+                  borderSide: const BorderSide(color: Tokens.onHeader, width: 3),
+                ),
               ),
             ),
           ),
@@ -212,7 +220,7 @@ class _ShellState extends State<Shell> {
 
   /// A heading and a message, for empty and not-yet-available states.
   Widget _message(String title, String text) =>
-      ListView(padding: const EdgeInsets.all(24), children: [Heading(title, large: true), Text(text)]);
+      ListView(padding: const EdgeInsets.all(Space.xxl), children: [Heading(title, large: true), Text(text)]);
 
   /// Chooses the page for the current route or search.
   Widget _page() {

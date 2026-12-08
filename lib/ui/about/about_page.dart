@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/bundle.dart';
 import '../encyclopedia/common.dart';
+import '../theme/theme.dart';
 
 /// Where the ontology data comes from (mirrors pipeline/release.json).
 const String ontologyRelease = 'v2026-11-13';
@@ -27,7 +28,7 @@ class AboutPage extends StatelessWidget {
     }
     Widget link(String url) => TextButton(onPressed: () => openLink(url), child: Text(url));
     return ListView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(Space.xxl),
       children: [
         const Heading('About ImmunoAtlas', large: true),
         const Notice(label: 'Educational use', text: 'This app teaches immunology. It is not medical advice.'),

@@ -57,7 +57,7 @@ class SearchResults extends StatelessWidget {
       groups.putIfAbsent(h.entry.type, () => []).add(h);
     }
     return ListView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(Space.xxl),
       children: [
         const Heading('Search results', large: true),
         if (hits.isEmpty)
@@ -78,7 +78,7 @@ class SearchResults extends StatelessWidget {
                   triggerMode: TooltipTriggerMode.tap,
                   child: Semantics(
                     label: 'Why this result: ${explain(hit)}',
-                    child: const Padding(padding: EdgeInsets.all(8), child: Text('Why?')),
+                    child: const Padding(padding: EdgeInsets.all(Space.s), child: Text('Why?')),
                   ),
                 ),
                 onTap: () => onOpen(hit.entry.id),

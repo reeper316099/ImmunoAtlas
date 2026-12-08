@@ -50,7 +50,7 @@ class Heading extends StatelessWidget {
     return Semantics(
       header: true,
       child: Padding(
-        padding: EdgeInsets.only(top: large ? 0 : 20, bottom: 8),
+        padding: EdgeInsets.only(top: large ? 0 : 20, bottom: Space.s),
         child: Text(text, style: large ? styles.headlineMedium : styles.titleLarge),
       ),
     );
@@ -69,12 +69,12 @@ class Notice extends StatelessWidget {
     final t = tokensOf(context);
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.symmetric(vertical: Space.xs),
+      padding: const EdgeInsets.all(Space.m),
       decoration: BoxDecoration(
         color: t.surface2,
         border: Border.all(color: t.border),
-        borderRadius: BorderRadius.circular(Tokens.radius),
+        borderRadius: BorderRadius.circular(Radii.large),
       ),
       child: Text.rich(
         TextSpan(
@@ -118,7 +118,7 @@ class EntryCard extends StatelessWidget {
               subtitle ?? Text(entry.oneLine.text),
               if (family case (final name, final color))
                 Padding(
-                  padding: const EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.only(top: Space.s),
                   child: Row(
                     children: [
                       Container(

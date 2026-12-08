@@ -24,7 +24,7 @@ class WalkthroughListPage extends StatelessWidget {
   /// Builds one row per walkthrough.
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(24),
+    padding: const EdgeInsets.all(Space.xxl),
     children: [
       const Heading('Walkthroughs', large: true),
       for (final w in walkthroughs)
@@ -106,7 +106,7 @@ class _WalkthroughPlayerPageState extends State<WalkthroughPlayerPage> {
     ];
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(Space.xl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -118,8 +118,8 @@ class _WalkthroughPlayerPageState extends State<WalkthroughPlayerPage> {
               text: 'This is not medical advice and cannot be used to diagnose or treat anything.',
             ),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: Space.s,
+            runSpacing: Space.s,
             children: [
               if (!still)
                 FilledButton(
@@ -141,9 +141,9 @@ class _WalkthroughPlayerPageState extends State<WalkthroughPlayerPage> {
             ],
           ),
           if (still) const Text('Reduced motion is on, so you step through by hand.'),
-          const SizedBox(height: 8),
+          const SizedBox(height: Space.s),
           LinearProgressIndicator(value: timeline.progress(_state), semanticsLabel: 'Walkthrough progress'),
-          const SizedBox(height: 8),
+          const SizedBox(height: Space.s),
           Semantics(
             liveRegion: true,
             child: Text(
@@ -182,7 +182,10 @@ class _WalkthroughPlayerPageState extends State<WalkthroughPlayerPage> {
           if (_transcript) ...[
             const Heading('Transcript'),
             for (final (i, s) in w.steps.indexed)
-              Padding(padding: const EdgeInsets.only(bottom: 8), child: Text('${i + 1}. ${s.text}')),
+              Padding(
+                padding: const EdgeInsets.only(bottom: Space.s),
+                child: Text('${i + 1}. ${s.text}'),
+              ),
           ],
         ],
       ),

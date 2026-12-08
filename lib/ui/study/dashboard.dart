@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/progress/progress.dart';
 import '../../domain/study/study.dart';
 import '../encyclopedia/common.dart';
+import '../theme/theme.dart';
 
 /// Streak, mastery per topic, weak areas and reset.
 class DashboardView extends StatelessWidget {
@@ -57,7 +58,7 @@ class DashboardView extends StatelessWidget {
         ),
         for (final (d, s) in stats)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: const EdgeInsets.symmetric(vertical: Space.s),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -78,7 +79,7 @@ class DashboardView extends StatelessWidget {
         const Heading('Weak areas'),
         if (weak.isEmpty) const Text('Nothing rated Again or Hard yet.'),
         for (final (d, s) in weak.take(3)) Text('${d.title}: ${s.hard} of ${s.reviews} reviews were Again or Hard'),
-        const SizedBox(height: 16),
+        const SizedBox(height: Space.l),
         OutlinedButton(
           onPressed: progress.history.isEmpty ? null : () => _reset(context),
           child: const Text('Reset progress'),

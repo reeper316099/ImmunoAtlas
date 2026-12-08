@@ -70,6 +70,8 @@ class _ImmunoAtlasAppState extends State<ImmunoAtlasApp> {
     builder: (context, progress, _) => MaterialApp(
       title: 'ImmunoAtlas',
       debugShowCheckedModeBanner: false,
+      themeAnimationDuration: (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : Motion.base,
+      themeAnimationCurve: Motion.ease,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
       themeMode: switch (progress.darkMode) {

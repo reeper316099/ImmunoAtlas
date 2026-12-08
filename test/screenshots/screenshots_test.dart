@@ -15,12 +15,25 @@ import '../support/app_harness.dart';
 
 /// Saves the current screen.
 Future<void> shoot(WidgetTester tester, String name) async {
+  // Tests draw shadows as solid outlines unless asked not to; turn real shadows on for the picture.
+  debugDisableShadows = false;
+  void repaint(RenderObject o) {
+    o.markNeedsPaint();
+    o.visitChildren(repaint);
+  }
+
+  repaint(tester.binding.renderViews.first);
+  await tester.pump();
   await tester.runAsync(() async {
     final boundary = tester.renderObject<RenderRepaintBoundary>(find.byType(RepaintBoundary).first);
     final image = await boundary.toImage();
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
-    if (data != null) File('docs/screenshots/$name.png').writeAsBytesSync(data.buffer.asUint8List());
+    if (data != null) {
+      final folder = Platform.environment['SHOTS_DIR'] ?? 'docs/screenshots';
+      File('$folder/$name.png').writeAsBytesSync(data.buffer.asUint8List());
+    }
   });
+  debugDisableShadows = true;
 }
 
 /// Captures light and dark versions of each screen.

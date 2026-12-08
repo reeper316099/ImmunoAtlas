@@ -33,6 +33,10 @@ Future<void> until(WidgetTester tester, bool Function() done) async {
   expect(done(), isTrue);
 }
 
+/// The number on the "Reviews in total" card.
+Finder reviewsInTotal(String count) =>
+    find.descendant(of: find.byKey(const ValueKey('stat-reviews')), matching: find.text(count));
+
 /// Runs the journeys.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -112,7 +116,7 @@ void main() {
     expect(Theme.of(tester.element(find.byType(Scaffold))).brightness, wasDark ? Brightness.light : Brightness.dark);
     await press(tester, nav('Study'));
     await press(tester, find.widgetWithText(ChoiceChip, 'Progress'));
-    expect(find.textContaining('Reviews in total: 1.'), findsOneWidget);
+    expect(reviewsInTotal('1'), findsOneWidget);
 
     // A damaged file is set aside and the app starts fresh.
     file.writeAsStringSync('{not json');

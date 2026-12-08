@@ -15,7 +15,6 @@ import '../about/about_page.dart';
 import '../diagrams/gallery_page.dart';
 import '../diagrams/viewer_page.dart';
 import '../encyclopedia/browse_page.dart';
-import '../encyclopedia/common.dart';
 import '../encyclopedia/entry_page.dart';
 import '../encyclopedia/glossary_page.dart';
 import '../encyclopedia/search_results.dart';
@@ -257,8 +256,9 @@ class _ShellState extends State<Shell> {
   }
 
   /// A heading and a message, for empty and not-yet-available states.
-  Widget _message(String title, String text) =>
-      ListView(padding: const EdgeInsets.all(Space.xxl), children: [Heading(title, large: true), Text(text)]);
+  Widget _message(IconData icon, String title, String text) => SingleChildScrollView(
+    child: EmptyState(icon: icon, title: title, text: text),
+  );
 
   /// Chooses the page for the current route or search.
   Widget _page() {
@@ -266,6 +266,7 @@ class _ShellState extends State<Shell> {
     switch (widget.content) {
       case ContentFailed(:final details):
         return _message(
+          Icons.error_outline,
           'Content could not be loaded',
           kDebugMode ? details : 'ImmunoAtlas could not load its content. Please reinstall the app.',
         );
@@ -280,7 +281,7 @@ class _ShellState extends State<Shell> {
       case EntryRoute(:final entryId):
         final entry = bundle.entries.where((e) => e.id == entryId).firstOrNull;
         return entry == null
-            ? _message('Not found', 'That entry is not in this version.')
+            ? _message(Icons.search_off, 'Not found', 'That entry is not in this version.')
             // The key resets scroll position for each entry.
             : EntryPage(
                 key: ValueKey(entryId),
@@ -293,7 +294,7 @@ class _ShellState extends State<Shell> {
       case DiagramRoute(:final diagramId):
         final diagram = bundle.diagrams.where((d) => d.id == diagramId).firstOrNull;
         return diagram == null
-            ? _message('Not found', 'That diagram is not in this version.')
+            ? _message(Icons.search_off, 'Not found', 'That diagram is not in this version.')
             : DiagramViewerPage(
                 key: ValueKey(diagramId),
                 diagram: diagram,
@@ -304,7 +305,7 @@ class _ShellState extends State<Shell> {
       case TopicRoute(:final topicId):
         final topic = bundle.topics.where((t) => t.id == topicId).firstOrNull;
         return topic == null
-            ? _message('Not found', 'That topic is not in this version.')
+            ? _message(Icons.search_off, 'Not found', 'That topic is not in this version.')
             : TopicPage(
                 key: ValueKey(topicId),
                 topic: topic,
@@ -316,7 +317,7 @@ class _ShellState extends State<Shell> {
       case WalkthroughRoute(:final walkthroughId):
         final walkthrough = bundle.walkthroughs.where((w) => w.id == walkthroughId).firstOrNull;
         return walkthrough == null
-            ? _message('Not found', 'That walkthrough is not in this version.')
+            ? _message(Icons.search_off, 'Not found', 'That walkthrough is not in this version.')
             : WalkthroughPlayerPage(
                 key: ValueKey(walkthroughId),
                 walkthrough: walkthrough,

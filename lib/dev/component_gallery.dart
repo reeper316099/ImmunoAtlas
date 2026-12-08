@@ -156,6 +156,18 @@ class _GalleryAppState extends State<GalleryApp> {
             ),
           ),
         ]),
+        _group('Panel and row card', [
+          const SizedBox(width: 380, child: Panel(children: [Text('A panel groups related things.')])),
+          SizedBox(
+            width: 380,
+            child: RowCard(
+              icon: Icons.topic_outlined,
+              title: const Text('Row that opens something'),
+              subtitle: const Text('With a second line'),
+              onTap: () {},
+            ),
+          ),
+        ]),
         _group('Progress, tooltip, toast and dialog', [
           const SizedBox(width: 240, child: LinearProgressIndicator(value: 0.4, semanticsLabel: 'Sample')),
           const Tooltip(message: 'Extra detail', child: Text('Hover for a tooltip')),

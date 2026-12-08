@@ -21,6 +21,7 @@ Future<void> showSources(BuildContext context, List<Citation> citations, Future<
       pageBuilder: (dialog, _, _) => Align(
         alignment: Alignment.centerRight,
         child: Material(
+          elevation: Elevations.dialog,
           child: SizedBox(
             width: 420,
             height: double.infinity,

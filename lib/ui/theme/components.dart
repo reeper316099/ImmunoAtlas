@@ -1,5 +1,5 @@
-/// Small building blocks shared by screens: focus ring, clickable card, segmented control,
-/// badge, empty state and the style for destructive buttons. See lib/dev/component_gallery.dart.
+/// Small building blocks shared by screens: focus ring, reading column, panel, row card, clickable
+/// card, segmented control, badge, empty state and the style for destructive buttons. See lib/dev/component_gallery.dart.
 library;
 
 import 'package:material_ui/material_ui.dart';
@@ -55,6 +55,74 @@ class _FocusRingState extends State<FocusRing> {
       ],
     ),
   );
+}
+
+/// Keeps long text at a comfortable line length, against the left edge.
+class ReadingColumn extends StatelessWidget {
+  const ReadingColumn({super.key, required this.child, this.maxWidth = 760});
+
+  final Widget child;
+  final double maxWidth;
+
+  /// Builds the column.
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.topLeft,
+    child: ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: maxWidth),
+      child: SizedBox(width: double.infinity, child: child),
+    ),
+  );
+}
+
+/// A full-width raised surface that groups related things. Lines up with notices.
+class Panel extends StatelessWidget {
+  const Panel({super.key, required this.children});
+
+  final List<Widget> children;
+
+  /// Builds the card with its contents stacked.
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: Card(
+      margin: const EdgeInsets.symmetric(vertical: Space.xs),
+      child: Padding(
+        padding: const EdgeInsets.all(Space.l),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: children),
+      ),
+    ),
+  );
+}
+
+/// One clickable row of a list, as its own card.
+class RowCard extends StatelessWidget {
+  const RowCard({super.key, required this.title, required this.onTap, this.subtitle, this.icon, this.trailing});
+
+  final Widget title;
+  final VoidCallback onTap;
+  final Widget? subtitle, trailing;
+  final IconData? icon;
+
+  /// Builds the row. A chevron shows it opens something unless another trailing widget is given.
+  @override
+  Widget build(BuildContext context) {
+    final t = tokensOf(context);
+    return FocusRing(
+      inset: const EdgeInsets.symmetric(vertical: Space.xs),
+      child: Card(
+        margin: const EdgeInsets.symmetric(vertical: Space.xs),
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          leading: icon == null ? null : Icon(icon, color: t.primary),
+          title: title,
+          subtitle: subtitle,
+          trailing: trailing ?? Icon(Icons.chevron_right, color: t.textMuted),
+          onTap: onTap,
+        ),
+      ),
+    );
+  }
 }
 
 /// A whole-card button that rises a little under the pointer.
@@ -180,7 +248,10 @@ class EmptyState extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: Space.m),
-              Text(title, style: styles.titleLarge, textAlign: TextAlign.center),
+              Semantics(
+                header: true,
+                child: Text(title, style: styles.titleLarge, textAlign: TextAlign.center),
+              ),
               const SizedBox(height: Space.xs),
               Text(text, textAlign: TextAlign.center),
               if (action case final action?) ...[const SizedBox(height: Space.l), action],

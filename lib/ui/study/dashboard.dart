@@ -52,45 +52,71 @@ class DashboardView extends StatelessWidget {
     final weak = stats.where((s) => s.$2.hard > 0).toList()
       ..sort((a, b) => (b.$2.hard / b.$2.reviews).compareTo(a.$2.hard / a.$2.reviews));
     final days = streak(progress, today);
-    const tabular = TextStyle(fontFeatures: [FontFeature.tabularFigures()]);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text('Streak: $days ${days == 1 ? 'day' : 'days'}. Reviews in total: ${progress.history.length}.'),
-        const Heading('Mastery by topic'),
-        Text(
-          'Mastered means the next review is at least $masteredIntervalDays days away. A card can be in two topics.',
-        ),
-        for (final (d, s) in stats)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: Space.s),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    const tabular = [FontFeature.tabularFigures()];
+    final styles = Theme.of(context).textTheme;
+    // A big number with its label; screen readers hear the two together.
+    Widget stat(String key, String label, String value, [String? unit]) => SizedBox(
+      key: ValueKey(key),
+      width: 232,
+      child: MergeSemantics(
+        child: Panel(
+          children: [
+            Text(label, style: styles.bodySmall),
+            Wrap(
+              spacing: Space.s,
+              crossAxisAlignment: WrapCrossAlignment.end,
               children: [
+                Text(value, style: styles.headlineMedium?.copyWith(fontFeatures: tabular)),
+                if (unit != null) Text(unit, style: styles.bodySmall),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+    return ReadingColumn(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: Space.s,
+            children: [
+              stat('stat-streak', 'Streak', '$days', days == 1 ? 'day' : 'days'),
+              stat('stat-reviews', 'Reviews in total', '${progress.history.length}'),
+            ],
+          ),
+          const Heading('Mastery by topic'),
+          Text(
+            'Mastered means the next review is at least $masteredIntervalDays days away. A card can be in two topics.',
+            style: styles.bodySmall,
+          ),
+          const SizedBox(height: Space.s),
+          for (final (d, s) in stats)
+            Panel(
+              children: [
+                Text(d.title, style: styles.titleMedium),
                 Text(
-                  '${d.title}: ${s.mastered} of ${s.total} mastered, ${s.seen} seen, ${s.reviews} reviews',
-                  style: tabular,
+                  '${s.mastered} of ${s.total} mastered, ${s.seen} seen, ${s.reviews} reviews',
+                  style: styles.bodySmall?.copyWith(fontFeatures: tabular),
                 ),
-                SizedBox(
-                  width: 480,
-                  child: LinearProgressIndicator(
-                    value: s.total == 0 ? 0 : s.mastered / s.total,
-                    semanticsLabel: '${d.title} mastery',
-                  ),
+                const SizedBox(height: Space.s),
+                LinearProgressIndicator(
+                  value: s.total == 0 ? 0 : s.mastered / s.total,
+                  semanticsLabel: '${d.title} mastery',
                 ),
               ],
             ),
+          const Heading('Weak areas'),
+          if (weak.isEmpty) const Text('Nothing rated Again or Hard yet.'),
+          for (final (d, s) in weak.take(3)) Text('${d.title}: ${s.hard} of ${s.reviews} reviews were Again or Hard'),
+          const SizedBox(height: Space.l),
+          OutlinedButton(
+            style: dangerOutlined(tokensOf(context)),
+            onPressed: progress.history.isEmpty ? null : () => _reset(context),
+            child: const Text('Reset progress'),
           ),
-        const Heading('Weak areas'),
-        if (weak.isEmpty) const Text('Nothing rated Again or Hard yet.'),
-        for (final (d, s) in weak.take(3)) Text('${d.title}: ${s.hard} of ${s.reviews} reviews were Again or Hard'),
-        const SizedBox(height: Space.l),
-        OutlinedButton(
-          style: dangerOutlined(tokensOf(context)),
-          onPressed: progress.history.isEmpty ? null : () => _reset(context),
-          child: const Text('Reset progress'),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

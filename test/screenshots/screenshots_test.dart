@@ -157,4 +157,31 @@ void main() {
       await shoot(tester, 'about-$mode');
     }, skip: !enabled);
   }
+
+  for (final dark in [false, true]) {
+    final mode = dark ? 'dark' : 'light';
+    testWidgets('lists, exports and empty states in $mode mode', (tester) async {
+      await pumpApp(tester, size: const Size(1280, 800), dark: dark);
+      Future<void> go(Finder finder) async {
+        await tester.ensureVisible(finder);
+        await tester.pumpAndSettle();
+        await tester.tap(finder);
+        await tester.pumpAndSettle();
+      }
+
+      await go(find.text('Glossary'));
+      await shoot(tester, 'glossary-$mode');
+      await searchFor(tester, 'qqqqqq');
+      await shoot(tester, 'search-empty-$mode');
+      await searchFor(tester, '');
+      await go(nav('Topics'));
+      await shoot(tester, 'topic-list-$mode');
+      await go(nav('Walkthroughs'));
+      await shoot(tester, 'walkthrough-list-$mode');
+      await go(nav('Study'));
+      await shoot(tester, 'study-start-$mode');
+      await go(find.widgetWithText(ChoiceChip, 'Exports'));
+      await shoot(tester, 'exports-$mode');
+    }, skip: !enabled);
+  }
 }

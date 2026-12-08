@@ -62,30 +62,42 @@ class SearchResults extends StatelessWidget {
       children: [
         const Heading('Search results', large: true),
         if (hits.isEmpty)
-          Text('No results for "$query". Try another spelling, or open the glossary.')
+          ReadingColumn(
+            child: EmptyState(
+              icon: Icons.search_off,
+              title: 'No results for "$query"',
+              text: 'Try another spelling, or open the glossary.',
+            ),
+          )
         else
-          Text('${hits.length} ${hits.length == 1 ? 'result' : 'results'}'),
+          Text(
+            '${hits.length} ${hits.length == 1 ? 'result' : 'results'}',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         for (final MapEntry(key: type, value: group) in groups.entries) ...[
-          Heading(typeName(type)),
+          ReadingColumn(child: Heading(typeName(type))),
           for (final hit in group)
-            FocusRing(
-              inset: const EdgeInsets.all(Space.xs),
-              child: Card(
-                child: ListTile(
-                  title: Text.rich(TextSpan(children: highlight(hit.entry.title, hit.matches.keys.toSet(), marked))),
-                  subtitle: Text.rich(
-                    TextSpan(children: highlight(hit.entry.oneLine.text, hit.matches.keys.toSet(), marked)),
-                  ),
-                  trailing: Tooltip(
-                    message: explain(hit),
-                    triggerMode: TooltipTriggerMode.tap,
-                    child: Semantics(
-                      label: 'Why this result: ${explain(hit)}',
-                      child: const Padding(padding: EdgeInsets.all(Space.s), child: Text('Why?')),
+            ReadingColumn(
+              child: RowCard(
+                title: Text.rich(TextSpan(children: highlight(hit.entry.title, hit.matches.keys.toSet(), marked))),
+                subtitle: Text.rich(
+                  TextSpan(children: highlight(hit.entry.oneLine.text, hit.matches.keys.toSet(), marked)),
+                ),
+                trailing: Tooltip(
+                  message: explain(hit),
+                  triggerMode: TooltipTriggerMode.tap,
+                  child: Semantics(
+                    label: 'Why this result: ${explain(hit)}',
+                    child: Padding(
+                      padding: const EdgeInsets.all(Space.s),
+                      child: Text(
+                        'Why?',
+                        style: TextStyle(color: t.primary, fontWeight: FontWeight.w600),
+                      ),
                     ),
                   ),
-                  onTap: () => onOpen(hit.entry.id),
                 ),
+                onTap: () => onOpen(hit.entry.id),
               ),
             ),
         ],

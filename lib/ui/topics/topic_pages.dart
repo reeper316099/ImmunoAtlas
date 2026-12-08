@@ -9,6 +9,7 @@ import '../../domain/models/topic.dart';
 import '../diagrams/painter.dart';
 import '../encyclopedia/common.dart';
 import '../encyclopedia/sources_panel.dart';
+import '../theme/components.dart';
 import '../theme/theme.dart';
 
 /// All topics in reading order.
@@ -25,9 +26,12 @@ class TopicListPage extends StatelessWidget {
     children: [
       const Heading('Topics', large: true),
       for (final t in topics)
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: ListTile(title: Text(t.title), onTap: () => onOpen(t.id)),
+        FocusRing(
+          inset: const EdgeInsets.all(Space.xs),
+          child: Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(title: Text(t.title), onTap: () => onOpen(t.id)),
+          ),
         ),
     ],
   );
@@ -117,37 +121,34 @@ class TopicPage extends StatelessWidget {
                   BlockKind.diagram => [
                     for (final id in b.ids)
                       if (diagrams[id] case final d?)
-                        Card(
-                          clipBehavior: Clip.antiAlias,
-                          child: InkWell(
-                            onTap: () => onOpenDiagram(d.id),
-                            child: Padding(
-                              padding: const EdgeInsets.all(Space.m),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Semantics(
-                                    label: d.description,
-                                    image: true,
-                                    child: AspectRatio(
-                                      aspectRatio: d.width / d.height,
-                                      child: CustomPaint(
-                                        painter: DiagramPainter(
-                                          diagram: d,
-                                          tokens: tokensOf(context),
-                                          hidden: const {},
-                                          progress: d.steps.length.toDouble(),
-                                          textScaler: MediaQuery.textScalerOf(context),
-                                          fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily,
-                                        ),
+                        LiftCard(
+                          onTap: () => onOpenDiagram(d.id),
+                          child: Padding(
+                            padding: const EdgeInsets.all(Space.m),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Semantics(
+                                  label: d.description,
+                                  image: true,
+                                  child: AspectRatio(
+                                    aspectRatio: d.width / d.height,
+                                    child: CustomPaint(
+                                      painter: DiagramPainter(
+                                        diagram: d,
+                                        tokens: tokensOf(context),
+                                        hidden: const {},
+                                        progress: d.steps.length.toDouble(),
+                                        textScaler: MediaQuery.textScalerOf(context),
+                                        fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily,
                                       ),
                                     ),
                                   ),
-                                  const SizedBox(height: Space.s),
-                                  Text('Open diagram: ${d.title}'),
-                                  Notice(label: 'Simplified', text: d.simplified),
-                                ],
-                              ),
+                                ),
+                                const SizedBox(height: Space.s),
+                                Text('Open diagram: ${d.title}'),
+                                Notice(label: 'Simplified', text: d.simplified),
+                              ],
                             ),
                           ),
                         ),

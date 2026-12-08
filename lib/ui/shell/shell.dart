@@ -19,6 +19,7 @@ import '../encyclopedia/common.dart';
 import '../encyclopedia/entry_page.dart';
 import '../encyclopedia/glossary_page.dart';
 import '../encyclopedia/search_results.dart';
+import '../theme/components.dart';
 import '../theme/theme.dart';
 import '../study/study_page.dart';
 import '../topics/topic_pages.dart';
@@ -135,12 +136,13 @@ class _ShellState extends State<Shell> {
                       padding: const EdgeInsets.all(Space.s),
                       children: [
                         for (final d in Destination.values)
-                          ListTile(
-                            title: Text(d.title),
-                            selected: d == _destination,
-                            selectedTileColor: tokensOf(context).surface2,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.large)),
-                            onTap: () => _go(PlaceRoute(d)),
+                          FocusRing(
+                            radius: Radii.medium,
+                            child: ListTile(
+                              title: Text(d.title),
+                              selected: d == _destination,
+                              onTap: () => _go(PlaceRoute(d)),
+                            ),
                           ),
                       ],
                     ),

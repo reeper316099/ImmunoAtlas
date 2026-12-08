@@ -12,6 +12,7 @@ import '../../domain/walkthrough/timeline.dart';
 import '../diagrams/painter.dart';
 import '../encyclopedia/common.dart';
 import '../encyclopedia/sources_panel.dart';
+import '../theme/components.dart';
 import '../theme/theme.dart';
 
 /// All walkthroughs.
@@ -28,9 +29,12 @@ class WalkthroughListPage extends StatelessWidget {
     children: [
       const Heading('Walkthroughs', large: true),
       for (final w in walkthroughs)
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: ListTile(title: Text(w.title), subtitle: Text('${w.steps.length} steps'), onTap: () => onOpen(w.id)),
+        FocusRing(
+          inset: const EdgeInsets.all(Space.xs),
+          child: Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(title: Text(w.title), subtitle: Text('${w.steps.length} steps'), onTap: () => onOpen(w.id)),
+          ),
         ),
     ],
   );

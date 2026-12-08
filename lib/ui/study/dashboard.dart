@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/progress/progress.dart';
 import '../../domain/study/study.dart';
 import '../encyclopedia/common.dart';
+import '../theme/components.dart';
 import '../theme/theme.dart';
 
 /// Streak, mastery per topic, weak areas and reset.
@@ -32,7 +33,11 @@ class DashboardView extends StatelessWidget {
         content: const Text('This erases every review and schedule. It cannot be undone.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Erase')),
+          FilledButton(
+            style: dangerFilled(tokensOf(context)),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Erase'),
+          ),
         ],
       ),
     );
@@ -81,6 +86,7 @@ class DashboardView extends StatelessWidget {
         for (final (d, s) in weak.take(3)) Text('${d.title}: ${s.hard} of ${s.reviews} reviews were Again or Hard'),
         const SizedBox(height: Space.l),
         OutlinedButton(
+          style: dangerOutlined(tokensOf(context)),
           onPressed: progress.history.isEmpty ? null : () => _reset(context),
           child: const Text('Reset progress'),
         ),

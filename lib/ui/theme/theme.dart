@@ -45,6 +45,10 @@ ThemeData buildTheme(Brightness brightness) {
   final ring = BorderSide(color: t.accent, width: 3);
   WidgetStateProperty<BorderSide?> edge(BorderSide? resting) =>
       WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.focused) ? ring : resting);
+  const pill = ButtonStyle(
+    shape: WidgetStatePropertyAll(StadiumBorder()),
+    minimumSize: WidgetStatePropertyAll(Size(64, 40)),
+  );
   final rounded = RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.large));
   OutlineInputBorder field(Color color, [double width = 1]) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(Radii.medium),
@@ -74,11 +78,44 @@ ThemeData buildTheme(Brightness brightness) {
       // Shadows barely show on a dark canvas, so dark cards also get an edge.
       shape: dark ? rounded.copyWith(side: BorderSide(color: t.border)) : rounded,
     ),
-    filledButtonTheme: FilledButtonThemeData(style: ButtonStyle(side: edge(null))),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: ButtonStyle(side: edge(BorderSide(color: t.control))),
+    // Primary: solid with a soft glow. Secondary: outlined. Ghost: text only. All are pills.
+    filledButtonTheme: FilledButtonThemeData(
+      style: pill.copyWith(
+        // Outside the button, so the ring stands against the page, not against the indigo fill.
+        side: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.focused) ? ring.copyWith(strokeAlign: BorderSide.strokeAlignOutside) : null,
+        ),
+        shadowColor: WidgetStatePropertyAll(t.glow),
+        elevation: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.disabled)
+              ? Elevations.flat
+              : s.contains(WidgetState.hovered)
+              ? Elevations.menu
+              : Elevations.raised,
+        ),
+      ),
     ),
-    textButtonTheme: TextButtonThemeData(style: ButtonStyle(side: edge(null))),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: pill.copyWith(
+        side: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.focused)
+              ? ring
+              : BorderSide(color: s.contains(WidgetState.disabled) ? t.border : t.control),
+        ),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(style: pill.copyWith(side: edge(null))),
+    listTileTheme: ListTileThemeData(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.medium)),
+      selectedColor: t.primary,
+      selectedTileColor: t.surface2,
+    ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: t.text,
+      contentTextStyle: styles.bodyMedium?.copyWith(color: t.surface),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.medium)),
+    ),
     chipTheme: base.chipTheme.copyWith(
       selectedColor: t.surface2,
       shape: const StadiumBorder(),
@@ -94,6 +131,7 @@ ThemeData buildTheme(Brightness brightness) {
       border: field(t.control),
       enabledBorder: field(t.control),
       focusedBorder: field(t.accent, 3),
+      errorMaxLines: 3,
     ),
     scrollbarTheme: ScrollbarThemeData(
       thickness: const WidgetStatePropertyAll(8),
@@ -103,7 +141,12 @@ ThemeData buildTheme(Brightness brightness) {
       ),
     ),
     dividerTheme: DividerThemeData(color: t.border),
-    progressIndicatorTheme: ProgressIndicatorThemeData(color: t.primary, linearTrackColor: t.surface3),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: t.primary,
+      linearTrackColor: t.surface3,
+      linearMinHeight: 8,
+      borderRadius: BorderRadius.circular(Radii.pill),
+    ),
     tooltipTheme: TooltipThemeData(
       decoration: BoxDecoration(color: t.text, borderRadius: BorderRadius.circular(Radii.small)),
       textStyle: styles.bodySmall?.copyWith(color: t.surface),

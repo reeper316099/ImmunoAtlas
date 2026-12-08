@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/models/entry.dart';
 import '../../domain/search/search_index.dart';
 import '../../domain/search/tokenizer.dart';
+import '../theme/components.dart';
 import '../theme/theme.dart';
 import 'common.dart';
 
@@ -67,21 +68,24 @@ class SearchResults extends StatelessWidget {
         for (final MapEntry(key: type, value: group) in groups.entries) ...[
           Heading(typeName(type)),
           for (final hit in group)
-            Card(
-              child: ListTile(
-                title: Text.rich(TextSpan(children: highlight(hit.entry.title, hit.matches.keys.toSet(), marked))),
-                subtitle: Text.rich(
-                  TextSpan(children: highlight(hit.entry.oneLine.text, hit.matches.keys.toSet(), marked)),
-                ),
-                trailing: Tooltip(
-                  message: explain(hit),
-                  triggerMode: TooltipTriggerMode.tap,
-                  child: Semantics(
-                    label: 'Why this result: ${explain(hit)}',
-                    child: const Padding(padding: EdgeInsets.all(Space.s), child: Text('Why?')),
+            FocusRing(
+              inset: const EdgeInsets.all(Space.xs),
+              child: Card(
+                child: ListTile(
+                  title: Text.rich(TextSpan(children: highlight(hit.entry.title, hit.matches.keys.toSet(), marked))),
+                  subtitle: Text.rich(
+                    TextSpan(children: highlight(hit.entry.oneLine.text, hit.matches.keys.toSet(), marked)),
                   ),
+                  trailing: Tooltip(
+                    message: explain(hit),
+                    triggerMode: TooltipTriggerMode.tap,
+                    child: Semantics(
+                      label: 'Why this result: ${explain(hit)}',
+                      child: const Padding(padding: EdgeInsets.all(Space.s), child: Text('Why?')),
+                    ),
+                  ),
+                  onTap: () => onOpen(hit.entry.id),
                 ),
-                onTap: () => onOpen(hit.entry.id),
               ),
             ),
         ],

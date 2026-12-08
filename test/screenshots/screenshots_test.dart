@@ -7,6 +7,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:immunoatlas/dev/component_gallery.dart';
 import 'package:immunoatlas/domain/models/diagram.dart';
 import 'package:immunoatlas/ui/diagrams/painter.dart';
 import 'package:material_ui/material_ui.dart';
@@ -48,6 +49,8 @@ void main() {
       loader.addFont(Future.value(ByteData.sublistView(bytes)));
     }
     await loader.load();
+    final icons = FontLoader('MaterialIcons')..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+    await icons.load();
   });
 
   test('how many diagram labels must shrink at larger text, with a real font', () {
@@ -69,6 +72,19 @@ void main() {
       );
     }
   }, skip: !enabled);
+
+  for (final dark in [false, true]) {
+    final mode = dark ? 'dark' : 'light';
+    testWidgets('component gallery in $mode mode', (tester) async {
+      tester.view
+        ..physicalSize = const Size(1280, 1500)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(RepaintBoundary(child: GalleryApp(dark: dark)));
+      await tester.pumpAndSettle();
+      await shoot(tester, 'components-$mode');
+    }, skip: !enabled);
+  }
 
   for (final dark in [false, true]) {
     final mode = dark ? 'dark' : 'light';

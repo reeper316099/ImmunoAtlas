@@ -10,6 +10,7 @@ import 'package:immunoatlas/data/content_loader.dart';
 import 'package:immunoatlas/data/progress_store.dart';
 import 'package:immunoatlas/domain/models/bundle.dart';
 import 'package:immunoatlas/domain/progress/progress.dart';
+import 'package:immunoatlas/ui/theme/motion_preference.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -40,6 +41,10 @@ Finder reviewsInTotal(String count) =>
 /// Runs the journeys.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('the macOS runner answers the motion setting', (tester) async {
+    expect(await reduceMotionChannel.invokeMethod<bool>('get'), isNotNull);
+  }, skip: !Platform.isMacOS);
 
   testWidgets('search, diagram, walkthrough, study, export, restart, damaged file', (tester) async {
     final dir = Directory.systemTemp.createTempSync('immunoatlas_it');

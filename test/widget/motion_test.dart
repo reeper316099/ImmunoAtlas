@@ -1,12 +1,14 @@
 /// Entrance motion: short, once, off when the system asks for less, and it never costs page state.
 library;
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:immunoatlas/domain/progress/progress.dart';
 import 'package:immunoatlas/domain/srs/scheduler.dart';
 import 'package:immunoatlas/domain/study/study.dart';
 import 'package:immunoatlas/ui/study/dashboard.dart';
 import 'package:immunoatlas/ui/theme/components.dart';
+import 'package:immunoatlas/ui/theme/motion_preference.dart';
 import 'package:immunoatlas/ui/theme/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -64,6 +66,34 @@ void main() {
     await tester.pumpAndSettle();
     await tapOnce(tester, find.text('Show answer (F)'));
     expect(opacity(tester), 1);
+  });
+
+  testWidgets('the macOS setting stills the app, at start and when it changes', (tester) async {
+    var reduce = true;
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(reduceMotionChannel, (call) async => call.method == 'get' ? reduce : null);
+    addTearDown(() => messenger.setMockMethodCallHandler(reduceMotionChannel, null));
+    await pumpApp(tester);
+    await tapOnce(tester, nav('Study'));
+    expect(opacity(tester, page: true), 1);
+
+    Future<void> systemChanges(bool value) async {
+      reduce = value;
+      await messenger.handlePlatformMessage(
+        reduceMotionChannel.name,
+        const StandardMethodCodec().encodeMethodCall(MethodCall('changed', value)),
+        (_) {},
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await systemChanges(false);
+    await tapOnce(tester, nav('Topics'));
+    expect(opacity(tester, page: true), lessThan(1));
+    await tester.pumpAndSettle();
+    await systemChanges(true);
+    await tapOnce(tester, nav('About'));
+    expect(opacity(tester, page: true), 1);
   });
 
   testWidgets('choosing the page you are on, or typing more of a search, restarts nothing', (tester) async {

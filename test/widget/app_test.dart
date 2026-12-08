@@ -47,7 +47,7 @@ void main() {
 
     await scrollTap(tester, find.widgetWithText(ActionChip, 'Presents antigen to: T cell'));
     expect(find.textContaining('also: T lymphocyte'), findsOneWidget);
-    await tester.tap(find.text('‹ Back'));
+    await tester.tap(find.text('Back'));
     await tester.pumpAndSettle();
     expect(title('Macrophage'), findsOneWidget);
   });

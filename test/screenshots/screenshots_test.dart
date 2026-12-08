@@ -104,6 +104,14 @@ void main() {
     }, skip: !enabled);
   }
 
+  testWidgets('smallest window, normal and large text', (tester) async {
+    for (final scale in [1.0, 2.0]) {
+      await pumpApp(tester, textScale: scale);
+      await shoot(tester, 'browse-min-window-text-${(scale * 100).round()}');
+      await tester.pumpWidget(const SizedBox());
+    }
+  }, skip: !enabled);
+
   for (final dark in [false, true]) {
     final mode = dark ? 'dark' : 'light';
     testWidgets('screens in $mode mode', (tester) async {

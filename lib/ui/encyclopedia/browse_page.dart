@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/models/entry.dart';
 import 'common.dart';
 import 'lineage_view.dart';
+import '../theme/components.dart';
 import '../theme/theme.dart';
 
 /// Filter choices kept while the user moves around.
@@ -54,34 +55,57 @@ class _BrowsePageState extends State<BrowsePage> {
       padding: const EdgeInsets.all(Space.xxl),
       children: [
         const Heading('Encyclopedia', large: true),
-        Wrap(
-          spacing: Space.s,
-          runSpacing: Space.s,
-          children: [
-            for (final t in EntryType.values)
-              _chip(typeName(t), f.type == t, () {
-                f.type = t;
-                f.tag = null;
-              }),
-          ],
+        // Align keeps the tray only as wide as its chips.
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Segmented(
+            children: [
+              for (final t in EntryType.values)
+                _chip(typeName(t), f.type == t, () {
+                  f.type = t;
+                  f.tag = null;
+                }),
+            ],
+          ),
         ),
         const SizedBox(height: Space.s),
-        Wrap(
-          spacing: Space.s,
-          runSpacing: Space.s,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            OutlinedButton(onPressed: widget.onGlossary, child: const Text('Glossary')),
-            OutlinedButton(
-              onPressed: () => setState(() => f.grid = !f.grid),
-              child: Text(f.grid ? 'Show as list' : 'Show as grid'),
-            ),
-            if (f.type == EntryType.cell)
-              OutlinedButton(
-                onPressed: () => setState(() => f.lineage = !f.lineage),
-                child: Text(f.lineage ? 'Hide lineage' : 'Show lineage'),
+        // The count on the left and the view actions on the right.
+        SizedBox(
+          width: double.infinity,
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: Space.m,
+            runSpacing: Space.s,
+            children: [
+              Text(
+                lineage || shown.isEmpty ? '' : '${shown.length} ${shown.length == 1 ? 'entry' : 'entries'}',
+                style: Theme.of(context).textTheme.bodySmall,
               ),
-          ],
+              Wrap(
+                spacing: Space.xs,
+                runSpacing: Space.xs,
+                children: [
+                  TextButton.icon(
+                    onPressed: widget.onGlossary,
+                    icon: const Icon(Icons.translate, size: 18),
+                    label: const Text('Glossary'),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => setState(() => f.grid = !f.grid),
+                    icon: Icon(f.grid ? Icons.view_list_outlined : Icons.grid_view, size: 18),
+                    label: Text(f.grid ? 'Show as list' : 'Show as grid'),
+                  ),
+                  if (f.type == EntryType.cell)
+                    TextButton.icon(
+                      onPressed: () => setState(() => f.lineage = !f.lineage),
+                      icon: const Icon(Icons.account_tree_outlined, size: 18),
+                      label: Text(f.lineage ? 'Hide lineage' : 'Show lineage'),
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
         if (!lineage && tags.isNotEmpty) ...[
           const SizedBox(height: Space.s),
@@ -94,36 +118,51 @@ class _BrowsePageState extends State<BrowsePage> {
             ],
           ),
         ],
-        const SizedBox(height: Space.l),
+        const SizedBox(height: Space.s),
         if (lineage)
           LineageView(cells: ofType, onOpen: widget.onOpen)
         else if (shown.isEmpty)
-          const Text('No entries in this category yet.')
-        else ...[
-          Text('${shown.length} ${shown.length == 1 ? 'entry' : 'entries'}'),
-          const SizedBox(height: Space.s),
-          if (f.grid)
-            LayoutBuilder(
-              builder: (context, box) {
-                final columns = (box.maxWidth / 300).floor().clamp(1, 4);
-                final width = (box.maxWidth - (columns - 1) * 8) / columns;
-                return Wrap(
-                  spacing: Space.s,
-                  runSpacing: Space.s,
-                  children: [
-                    for (final e in shown)
-                      SizedBox(
-                        width: width,
-                        child: EntryCard(entry: e, onOpen: () => widget.onOpen(e.id)),
+          const EmptyState(
+            icon: Icons.menu_book_outlined,
+            title: 'Nothing here yet',
+            text: 'No entries in this category yet.',
+          )
+        else if (f.grid)
+          LayoutBuilder(
+            builder: (context, box) {
+              final columns = (box.maxWidth / 300).floor().clamp(1, 4);
+              // Row by row, so cards in a row share one height.
+              return Column(
+                children: [
+                  for (var start = 0; start < shown.length; start += columns)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: Space.s),
+                      child: IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (var i = start; i < start + columns; i++) ...[
+                              if (i > start) const SizedBox(width: Space.s),
+                              Expanded(
+                                child: i < shown.length
+                                    ? EntryCard(entry: shown[i], onOpen: () => widget.onOpen(shown[i].id))
+                                    : const SizedBox.shrink(),
+                              ),
+                            ],
+                          ],
+                        ),
                       ),
-                  ],
-                );
-              },
-            )
-          else
-            for (final e in shown)
-              ListTile(title: Text(e.title), subtitle: Text(e.oneLine.text), onTap: () => widget.onOpen(e.id)),
-        ],
+                    ),
+                ],
+              );
+            },
+          )
+        else
+          for (final e in shown)
+            FocusRing(
+              radius: Radii.medium,
+              child: ListTile(title: Text(e.title), subtitle: Text(e.oneLine.text), onTap: () => widget.onOpen(e.id)),
+            ),
       ],
     );
   }

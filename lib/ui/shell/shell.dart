@@ -133,21 +133,10 @@ class _ShellState extends State<Shell> {
                   SizedBox(
                     width: MediaQuery.textScalerOf(context).scale(190).clamp(190, 300),
                     child: ListView(
-                      padding: const EdgeInsets.all(Space.s),
-                      children: [
-                        for (final d in Destination.values)
-                          FocusRing(
-                            radius: Radii.medium,
-                            child: ListTile(
-                              title: Text(d.title),
-                              selected: d == _destination,
-                              onTap: () => _go(PlaceRoute(d)),
-                            ),
-                          ),
-                      ],
+                      padding: const EdgeInsets.symmetric(horizontal: Space.s, vertical: Space.m),
+                      children: [for (final d in Destination.values) _navItem(context, d)],
                     ),
                   ),
-                  const VerticalDivider(width: 1),
                   Expanded(child: _page()),
                 ],
               ),
@@ -157,6 +146,42 @@ class _ShellState extends State<Shell> {
       ),
     ),
   );
+
+  /// One sidebar row.
+  Widget _navItem(BuildContext context, Destination d) {
+    final t = tokensOf(context);
+    final selected = d == _destination;
+    return FocusRing(
+      radius: Radii.pill,
+      child: Padding(
+        // Leaves a gap so the focus ring sits outside the filled pill.
+        padding: const EdgeInsets.all(Space.xs - 1),
+        child: ListTile(
+          leading: Icon(_navIcons[d], size: 20),
+          title: Text(d.title),
+          selected: selected,
+          selectedColor: t.onPrimary,
+          selectedTileColor: t.primary,
+          shape: const StadiumBorder(),
+          minTileHeight: 40,
+          minVerticalPadding: 0,
+          minLeadingWidth: 20,
+          horizontalTitleGap: Space.m,
+          contentPadding: const EdgeInsets.symmetric(horizontal: Space.l),
+          onTap: () => _go(PlaceRoute(d)),
+        ),
+      ),
+    );
+  }
+
+  static const Map<Destination, IconData> _navIcons = {
+    Destination.encyclopedia: Icons.menu_book_outlined,
+    Destination.topics: Icons.layers_outlined,
+    Destination.diagrams: Icons.schema_outlined,
+    Destination.walkthroughs: Icons.play_circle_outline,
+    Destination.study: Icons.style_outlined,
+    Destination.about: Icons.info_outline,
+  };
 
   /// Gradient bar with the name, history buttons, search and theme toggle.
   Widget _header(BuildContext context) {
@@ -169,29 +194,38 @@ class _ShellState extends State<Shell> {
       ),
     );
     final t = tokensOf(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    OutlineInputBorder pill(BorderSide side) =>
+        OutlineInputBorder(borderRadius: BorderRadius.circular(Radii.pill), borderSide: side);
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(gradient: LinearGradient(colors: Tokens.header)),
-      padding: const EdgeInsets.all(10),
+      padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 10),
       // A Wrap lets the controls flow onto a second line at large text sizes.
       child: Wrap(
-        spacing: Space.m,
+        spacing: Space.s,
         runSpacing: Space.s,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          const Text(
-            'ImmunoAtlas',
-            style: TextStyle(color: Tokens.onHeader, fontSize: 20, fontWeight: FontWeight.bold),
+          const Padding(
+            padding: EdgeInsets.only(right: Space.l),
+            child: Text(
+              'ImmunoAtlas',
+              style: TextStyle(color: Tokens.onHeader, fontSize: 19, fontWeight: FontWeight.w800),
+            ),
           ),
-          TextButton(
+          TextButton.icon(
             style: white,
             onPressed: _history.canGoBack ? () => _move(_history.back) : null,
-            child: const Text('‹ Back'),
+            icon: const Icon(Icons.chevron_left, size: 20),
+            label: const Text('Back'),
           ),
-          TextButton(
+          TextButton.icon(
             style: white,
             onPressed: _history.canGoForward ? () => _move(_history.forward) : null,
-            child: const Text('Forward ›'),
+            icon: const Icon(Icons.chevron_right, size: 20),
+            iconAlignment: IconAlignment.end,
+            label: const Text('Forward'),
           ),
           SizedBox(
             width: 440,
@@ -202,18 +236,20 @@ class _ShellState extends State<Shell> {
               style: TextStyle(color: t.text),
               decoration: InputDecoration(
                 isDense: true,
+                prefixIcon: Icon(Icons.search, size: 20, color: t.textMuted),
+                prefixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 36),
                 hintText: defaultTargetPlatform == TargetPlatform.macOS ? 'Search (Cmd+K)' : 'Search (Ctrl+K)',
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(Radii.medium),
-                  borderSide: const BorderSide(color: Tokens.onHeader, width: 3),
-                ),
+                border: pill(BorderSide.none),
+                enabledBorder: pill(BorderSide.none),
+                focusedBorder: pill(const BorderSide(color: Tokens.onHeader, width: 3)),
               ),
             ),
           ),
-          TextButton(
+          TextButton.icon(
             style: white,
             onPressed: widget.onToggleDark,
-            child: Text(Theme.of(context).brightness == Brightness.dark ? 'Light mode' : 'Dark mode'),
+            icon: Icon(dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined, size: 18),
+            label: Text(dark ? 'Light mode' : 'Dark mode'),
           ),
         ],
       ),

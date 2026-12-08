@@ -93,13 +93,33 @@ class Segmented extends StatelessWidget {
 
   /// Builds the tray. Chips wrap onto more lines when space runs out.
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(color: tokensOf(context).surface2, borderRadius: BorderRadius.circular(Radii.large + 8)),
-    child: Padding(
-      padding: const EdgeInsets.all(Space.xs),
-      child: Wrap(spacing: Space.xs, runSpacing: Space.xs, children: children),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final t = tokensOf(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(Radii.large + 8)),
+      child: Padding(
+        padding: const EdgeInsets.all(Space.xs),
+        // Each chip sits on its own Material painted in the canvas colour; make that see-through.
+        child: Theme(
+          data: Theme.of(context).copyWith(canvasColor: Colors.transparent),
+          child: ChipTheme(
+            data: Theme.of(context).chipTheme.copyWith(
+              color: WidgetStateProperty.resolveWith(
+                (s) => s.contains(WidgetState.selected) ? t.surface : Colors.transparent,
+              ),
+              // The edge, not only the fill, marks the picked chip.
+              side: WidgetStateBorderSide.resolveWith(
+                (s) => s.contains(WidgetState.focused)
+                    ? BorderSide(color: t.accent, width: 3)
+                    : BorderSide(color: s.contains(WidgetState.selected) ? t.primary : Colors.transparent),
+              ),
+            ),
+            child: Wrap(spacing: Space.xs, runSpacing: Space.xs, children: children),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// A coloured dot and its name in a pill, so colour is never the only clue.

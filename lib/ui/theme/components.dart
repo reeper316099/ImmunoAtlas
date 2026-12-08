@@ -1,5 +1,5 @@
 /// Small building blocks shared by screens: focus ring, reading column, panel, row card, clickable
-/// card, segmented control, badge, empty state and the style for destructive buttons. See lib/dev/component_gallery.dart.
+/// card, segmented control, badge, empty state, entrance motion and destructive button styles. See lib/dev/component_gallery.dart.
 library;
 
 import 'package:material_ui/material_ui.dart';
@@ -55,6 +55,54 @@ class _FocusRingState extends State<FocusRing> {
       ],
     ),
   );
+}
+
+/// Fades something in while it rises a few pixels, once, when it first appears. Only opacity and
+/// paint position change, so nothing is laid out again. Still when the system asks for less motion.
+class Appear extends StatelessWidget {
+  const Appear({super.key, required this.child, this.duration = Motion.base, this.rise = Space.s});
+
+  final Widget child;
+  final Duration duration;
+  final double rise;
+
+  /// Builds the entrance. The wrappers stay in place afterwards, so the child keeps its state.
+  @override
+  Widget build(BuildContext context) {
+    final still = MediaQuery.disableAnimationsOf(context);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: still ? 1 : 0, end: 1),
+      duration: still ? Duration.zero : duration,
+      curve: Motion.ease,
+      child: RepaintBoundary(child: child),
+      builder: (context, value, child) => Opacity(
+        opacity: value,
+        // Screen readers get the content at once, not when the fade ends.
+        alwaysIncludeSemantics: true,
+        child: Transform.translate(offset: Offset(0, rise * (1 - value)), child: child),
+      ),
+    );
+  }
+}
+
+/// Grows something into place with a slight overshoot, once. A small reward for finishing.
+class Pop extends StatelessWidget {
+  const Pop({super.key, required this.child});
+
+  final Widget child;
+
+  /// Builds the entrance, or the child at full size when the system asks for less motion.
+  @override
+  Widget build(BuildContext context) {
+    final still = MediaQuery.disableAnimationsOf(context);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: still ? 1 : 0.6, end: 1),
+      duration: still ? Duration.zero : Motion.base,
+      curve: Curves.easeOutBack,
+      child: child,
+      builder: (context, value, child) => Transform.scale(scale: value, child: child),
+    );
+  }
 }
 
 /// Keeps long text at a comfortable line length, against the left edge.
@@ -221,17 +269,34 @@ class DotBadge extends StatelessWidget {
 
 /// What a page shows when it has nothing to list: an icon, what happened and what to do next.
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key, required this.icon, required this.title, required this.text, this.action});
+  const EmptyState({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.text,
+    this.action,
+    this.pop = false,
+  });
 
   final IconData icon;
   final String title, text;
   final Widget? action;
+
+  /// Whether the icon pops in, for good news.
+  final bool pop;
 
   /// Builds the centred block.
   @override
   Widget build(BuildContext context) {
     final t = tokensOf(context);
     final styles = Theme.of(context).textTheme;
+    final badge = DecoratedBox(
+      decoration: BoxDecoration(color: t.surface2, shape: BoxShape.circle),
+      child: Padding(
+        padding: const EdgeInsets.all(Space.l),
+        child: Icon(icon, size: 32, color: t.primary),
+      ),
+    );
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
@@ -240,13 +305,7 @@ class EmptyState extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              DecoratedBox(
-                decoration: BoxDecoration(color: t.surface2, shape: BoxShape.circle),
-                child: Padding(
-                  padding: const EdgeInsets.all(Space.l),
-                  child: Icon(icon, size: 32, color: t.primary),
-                ),
-              ),
+              if (pop) Pop(child: badge) else badge,
               const SizedBox(height: Space.m),
               Semantics(
                 header: true,

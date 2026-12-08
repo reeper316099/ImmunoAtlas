@@ -100,9 +100,13 @@ class DashboardView extends StatelessWidget {
                   style: styles.bodySmall?.copyWith(fontFeatures: tabular),
                 ),
                 const SizedBox(height: Space.s),
-                LinearProgressIndicator(
-                  value: s.total == 0 ? 0 : s.mastered / s.total,
-                  semanticsLabel: '${d.title} mastery',
+                // The bar fills to its value; the number above is there from the first frame.
+                TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: s.total == 0 ? 0 : s.mastered / s.total),
+                  duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : Motion.base,
+                  curve: Motion.ease,
+                  builder: (context, value, _) =>
+                      LinearProgressIndicator(value: value, semanticsLabel: '${d.title} mastery'),
                 ),
               ],
             ),

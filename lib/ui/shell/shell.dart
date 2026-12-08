@@ -136,7 +136,14 @@ class _ShellState extends State<Shell> {
                       children: [for (final d in Destination.values) _navItem(context, d)],
                     ),
                   ),
-                  Expanded(child: _page()),
+                  Expanded(
+                    // A new page fades in. Same route, same key: nothing restarts and no state is lost.
+                    child: Appear(
+                      key: ValueKey<Object>(_search.text.trim().isEmpty ? _history.current : 'search'),
+                      duration: Motion.panel,
+                      child: _page(),
+                    ),
+                  ),
                 ],
               ),
             ),

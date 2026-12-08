@@ -238,13 +238,15 @@ class _QuizViewState extends State<QuizView> {
                     ],
                   ),
                   if (_grade case final result?) ...[
-                    Semantics(
-                      liveRegion: true,
-                      child: Notice(
-                        label: result.correct == result.total
-                            ? 'Correct'
-                            : '${result.correct} of ${result.total} correct',
-                        text: 'Answer: ${_solution(_questions[_at])}. ${_questions[_at].explanation}',
+                    Appear(
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Notice(
+                          label: result.correct == result.total
+                              ? 'Correct'
+                              : '${result.correct} of ${result.total} correct',
+                          text: 'Answer: ${_solution(_questions[_at])}. ${_questions[_at].explanation}',
+                        ),
                       ),
                     ),
                     const SizedBox(height: Space.s),

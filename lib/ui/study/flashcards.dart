@@ -149,6 +149,7 @@ class _FlashcardsViewState extends State<FlashcardsView> {
                 child: EmptyState(
                   icon: Icons.task_alt,
                   title: 'All done for today',
+                  pop: true,
                   text: 'Nothing left to review in this deck today.',
                 ),
               )
@@ -172,14 +173,23 @@ class _FlashcardsViewState extends State<FlashcardsView> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(queue.first.front, style: Theme.of(context).textTheme.titleLarge),
-                              if (_flipped) ...[
-                                const Divider(height: Space.xxl),
-                                Semantics(
-                                  liveRegion: true,
-                                  child: Text(queue.first.back, style: Theme.of(context).textTheme.bodyLarge),
+                              if (_flipped)
+                                Appear(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      const Divider(height: Space.xxl),
+                                      Semantics(
+                                        liveRegion: true,
+                                        child: Text(queue.first.back, style: Theme.of(context).textTheme.bodyLarge),
+                                      ),
+                                      TextButton(
+                                        onPressed: () => _source(queue.first),
+                                        child: const Text('Show source'),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                                TextButton(onPressed: () => _source(queue.first), child: const Text('Show source')),
-                              ],
                             ],
                           ),
                         ),
